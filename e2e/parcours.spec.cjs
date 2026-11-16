@@ -111,6 +111,31 @@ test('panne de programme : récupération après Réessayer',async({page})=>{
   expect(await page.locator('#panel [data-id]').count()).toBeGreaterThan(0);
 });
 
+test('accessibilité : recherche occupée puis zéro résultat annoncé',async({page})=>{
+  await ready(page);
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route('**/api/events?search=*',async route=>{await gate;await route.continue();});
+  await page.getByRole('button',{name:'Rechercher',exact:true}).click();
+  await page.getByRole('searchbox').fill('Sortie introuvable xyz');
+  await expect(page.locator('#panel')).toHaveAttribute('aria-busy','true');
+  release();
+  await expect(page.locator('#panel')).toHaveAttribute('aria-busy','false');
+  await expect(page.locator('#search-summary')).toBeVisible();
+  await expect(page.locator('#search-summary')).toContainText('0 résultat');
+  await expect(page.locator('#panel')).toContainText('Aucun résultat');
+});
+
+test('accessibilité : cibles tactiles confortables sur une tablette large',async({page})=>{
+  await ready(page);
+  if(!await page.evaluate(()=>matchMedia('(pointer: coarse)').matches))return;
+  await page.setViewportSize({width:820,height:900});
+  for(const selector of ['#search-toggle','#tastes-open','#filter-forme','.seg button','.tab']){
+    const box=await page.locator(selector).first().boundingBox();expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+  await page.getByRole('button',{name:'Mes goûts',exact:true}).click();
+  const choice=await page.locator('.choice').first().boundingBox();expect(choice.height).toBeGreaterThanOrEqual(44);
+});
+
 test('retour sur un onglet ancien : actualisation unique et bornée',async({page})=>{
   await page.addInitScript(()=>{window.__testNow=1_000_000;Date.now=()=>window.__testNow;});
   let requests=0;

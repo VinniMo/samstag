@@ -1,5 +1,13 @@
 # Lausanne Samstag — dossier de reprise
 
+## 16 novembre 2026 — L6.8, audit et correctifs d'accessibilité
+
+- Audit technique mobile, zoom, clavier, lecteur d'écran, performance, thème et intégrité : score initial 16/20, puis 18/20 après correctifs bornés. Le design et les faits événementiels sont inchangés.
+- Recherche désormais annoncée même à zéro résultat ; chaque requête expose `aria-busy` jusqu'à sa résolution. Les affiches de fiche sans description fiable sont décoratives pour éviter un texte alternatif redondant.
+- Les contrôles principaux, choix et actions secondaires conservent 44 px sur tout pointeur grossier, y compris une tablette large. Le mode d'animations réduites est explicitement testé.
+- Vérification : `make check` avec 198 tests et matrice complète de 115 E2E sur Chromium, Firefox, WebKit et les deux profils mobiles. Le détecteur Impeccable confirme surtout la dette de tokens déjà prévue en L6.9 ; son avertissement de hiérarchie plate est un faux positif lié au template Jinja non rendu.
+- Aucun accès aux sources, à GitHub, au VPS, à Render ou à la production. Prochaine étape locale : L6.9.
+
 ## 16 novembre 2026 — L6.7, directives robots et sitemap
 
 - Ajout local de `/robots.txt` : pages autorisées, `/api/` écarté de l'indexation et adresse absolue du sitemap déclarée.

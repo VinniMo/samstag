@@ -451,14 +451,16 @@ button.row:focus-visible .t { text-decoration: underline; }
 .ev-note { max-width: 65ch; }
 .ev-title { overflow-wrap: anywhere; text-wrap: balance; }
 .row .v, .tile .vv { overflow-wrap: anywhere; }
-@media (max-width: 719px) {
+@media (max-width: 719px), (pointer: coarse) {
     .icon-btn { width: 44px; height: 44px; }
     .pill-btn, .chip, .seg button { min-height: 44px; height: auto; }
     .tab { min-height: 44px; }
+    .text-btn, .choice, .masked button, .toast button { min-height: 44px; }
+}
+@media (max-width: 719px) {
     .controls { gap: 8px; padding-top: 14px; padding-bottom: 14px; }
     .seg { margin-left: 0; }
     .sheet-inner { padding-top: 28px; }
-    .text-btn { min-height: 44px; }
 }
 @media (max-width: 479px) {
     .bar-inner { flex-wrap: wrap; gap: 10px; }

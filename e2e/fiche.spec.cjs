@@ -10,6 +10,7 @@ test('fiche : image compacte, texte original, actions après description et menu
  await page.route(event.image,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="150" height="200"><rect width="150" height="200" fill="#151515"/></svg>'}));
  const sheet=await open(page,event);
  await expect(sheet.locator('.ev-visual img')).toBeVisible();
+ await expect(sheet.locator('.ev-visual img')).toHaveAttribute('alt','');
  await expect(sheet.locator('.ev-prose')).toHaveText(event.description);
  await expect(sheet.locator('.ev-overnight')).toContainText('Dans la nuit');
  await expect(sheet.locator('.ev-date')).not.toContainText('Du ');
@@ -22,6 +23,13 @@ test('fiche : image compacte, texte original, actions après description et menu
  await expect(sheet).toBeVisible();
  await expect(sheet.locator('#event-options')).toBeHidden();
  await expect(sheet.getByRole('button',{name:'Autres actions',exact:true})).toBeFocused();
+});
+
+test('accessibilité : réduction des animations respectée',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const sheet=await open(page,snapshot[0]);
+ await expect(sheet).toBeVisible();
+ expect(await sheet.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
 });
 test('fiche : image en panne retirée sans espace vide',async({page})=>{
  const event=snapshot.find(e=>e.image);

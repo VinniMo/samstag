@@ -332,7 +332,7 @@
 
         const summary = $('#search-summary');
         const found = new Set(visible.flatMap((v) => v.shown.map((s) => s.evt.id))).size;
-        summary.hidden = !searching || found === 0;
+        summary.hidden = !searching;
         if (searching) {
             const n = found;
             summary.replaceChildren(
@@ -398,6 +398,7 @@
         const controller = new AbortController();
         state.controller = controller;
         state.lastAttemptAt = Date.now();
+        panel.setAttribute('aria-busy', 'true');
         if (!state.data) { state.status = 'loading'; render(); }
         try {
             const url = state.query ? `${API}?search=${encodeURIComponent(state.query)}` : API;
@@ -418,6 +419,8 @@
                 state.status = 'error';
                 render();
             }
+        } finally {
+            if (controller === state.controller) panel.setAttribute('aria-busy', 'false');
         }
     }
 
@@ -577,7 +580,7 @@
             h('button', { type: 'button', class: 'ev-option ev-report', onclick: () => openFeedback(evt) }, 'Signaler une erreur'));
         const paragraphs = reading.body.split(/\n\s*\n|\n/).map(t => t.trim()).filter(Boolean);
         const visual = /^https?:\/\//i.test(evt.image || '') ? h('figure', { class: 'ev-visual' },
-            h('img', { src: evt.image, alt: `Visuel de ${evt.title}`, decoding: 'async',
+            h('img', { src: evt.image, alt: '', decoding: 'async',
                 onerror: () => {
                     const summary = visual.closest('.ev-summary');
                     visual.remove();
