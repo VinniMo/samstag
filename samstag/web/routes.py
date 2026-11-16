@@ -18,6 +18,7 @@ from samstag.domain import agenda
 from samstag.storage import sqlite as db
 
 from .demo import build_demo_events
+from .http_delivery import prepare_events_response
 from .public_api import API_VERSION, public_programme
 
 logging.basicConfig(
@@ -141,7 +142,7 @@ def register_routes(app: Flask) -> None:
                      else agenda.build_night_programme(events))
         programme = public_programme(programme)
         last = db.last_scrape_time(successful_only=True)
-        return jsonify({
+        response = jsonify({
             **programme,
             "api_version": API_VERSION,
             "search": search,
@@ -152,6 +153,7 @@ def register_routes(app: Flask) -> None:
             "last_update": datetime.fromtimestamp(last, agenda.TZ).isoformat() if last else None,
             "source_count": len(config.SCRAPE_SOURCES),
         })
+        return prepare_events_response(response, request)
 
     @app.route("/api/categories")
     def api_categories():

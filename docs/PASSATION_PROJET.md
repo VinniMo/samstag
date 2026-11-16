@@ -637,3 +637,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Preuves, source, adaptateur, fraîcheur, identifiants techniques et drapeaux éditoriaux restent en stockage interne. L'interface reçoit `overnight`, fait d'affichage dérivé côté serveur, sans `event_kind` ni `end_at`.
 - Sur la fixture publique de 368 événements, le JSON compact passe de 578 939 à 337 377 octets, soit 241 562 octets et 41,7 % de moins avant compression.
 - Six tests dédiés, `make check` avec 184 tests et les 85 E2E multi-navigateurs/mobile réussissent. Aucun appel source, base publique, VPS, Render ou production modifiés. Suite locale : L6.3, mesure et stratégie de compression/cache. Preuve : `docs/audits/L6_2_CONTRAT_API_PUBLIQUE_2026-11-16.md`.
+
+## 16 novembre 2026 — L6.3, compression et cache
+
+- `/api/events` compresse en gzip les réponses d'au moins 1 024 octets si le client l'accepte, respecte `gzip;q=0` et envoie `Vary: Accept-Encoding`.
+- Chaque représentation reçoit un `ETag`; une revalidation identique répond `304` sans corps. Le cache public est frais 60 secondes et peut servir au plus cinq minutes pendant revalidation.
+- Sur la réponse Flask réelle de la fixture v1 (368 événements), le transfert passe de 358 488 à 86 228 octets, soit 272 260 octets et 75,9 % de moins. Le corps décompressé est identique ; le `304` transfère zéro octet.
+- Cinq tests dédiés, `make check` avec 189 tests et les 85 E2E multi-navigateurs/mobile réussissent. Aucun Nginx, appel source, base publique, VPS, Render ou production modifiés. Suite locale : L6.4, rafraîchissement borné d'un onglet ancien. Preuve : `docs/audits/L6_3_COMPRESSION_CACHE_2026-11-16.md`.

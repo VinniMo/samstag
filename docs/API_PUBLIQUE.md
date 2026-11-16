@@ -35,3 +35,9 @@ L'URL publique `url` reste la destination proposée par la fiche « Voir le site
 Avant sérialisation, le serveur vérifie que chaque identifiant référencé dans un jour du programme correspond à un événement projeté. Un événement sans identifiant ou sans titre ne satisfait pas le contrat.
 
 Les routes de diagnostic (`/api/sources` et `/api/health`) ont une fonction opérationnelle différente et ne relèvent pas de ce contrat d'affichage.
+
+## Livraison HTTP
+
+Les réponses d'au moins 1 024 octets sont compressées en gzip lorsque le client l'accepte. `Vary: Accept-Encoding` sépare correctement les représentations en cache.
+
+Chaque représentation possède son propre `ETag`. Une requête `If-None-Match` identique reçoit `304` sans retransmettre le programme. `Cache-Control` vaut `public, max-age=60, stale-while-revalidate=300` : fraîcheur directe d'une minute, puis tolérance bornée de cinq minutes pendant une revalidation. Les recherches restent séparées par leur URL et les petites réponses ne paient pas le coût de compression.
