@@ -11,10 +11,10 @@ import threading
 import time
 from datetime import datetime
 
-import db
 import scraper
 from agenda import TZ
 from config import config
+from samstag.storage import sqlite as db
 
 log = logging.getLogger("collection_worker")
 

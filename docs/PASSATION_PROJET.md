@@ -573,3 +573,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - `collection_quality.py` déplacé dans `samstag/domain/quality.py` ; le relais historique partage constantes et état de module.
 - Vingt-neuf scénarios ciblés, comparaison AST et `make check` réussissent avec 160 tests, registres et JavaScript valides.
 - Aucun appel réel, base, interface, VPS, Render ou production modifiés. Suite : stockage SQLite. Preuve : `docs/audits/REORGANISATION_R4_QUALITE_2026-11-16.md`.
+
+## 16 novembre 2026 — R4, stockage SQLite
+
+- `db.py` déplacé dans `samstag/storage/sqlite.py` ; le relais historique partage le même objet module et conserve les remplacements de `DB_PATH`.
+- Les 31 corps de fonctions/classes, le texte du schéma et le catalogue SQLite de 14 objets sont identiques à la référence Git.
+- Trente-cinq scénarios ciblés et `make check` réussissent avec 161 tests, registres et JavaScript valides.
+- Aucune base réelle, collecte distante, interface, VPS, Render ou production modifiés. Suite : publier les deux sous-lots R4, puis R5 web. Preuve : `docs/audits/REORGANISATION_R4_STOCKAGE_2026-11-16.md`.

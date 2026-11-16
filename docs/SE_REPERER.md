@@ -24,7 +24,7 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 - `app.py` reçoit les demandes du navigateur ; `samstag/domain/agenda.py` classe les sorties par période, avec `agenda.py` comme import historique compatible.
 - `samstag/collection/runner.py` organise la collecte. Le dossier `adapters/` contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
 - `samstag/domain/quality.py` vérifie si une sortie peut être publiée ; `collection_quality.py` reste l'import historique compatible.
-- `db.py` conserve les données ; `samstag/collection/registry.py` lit les registres de `data/`.
+- `samstag/storage/sqlite.py` conserve les données ; `db.py` reste l'import historique compatible. `samstag/collection/registry.py` lit les registres de `data/`.
 - `samstag/collection/worker.py` répète la collecte. La commande `collection_worker.py` reste disponible et `run_service.py` supervise le site et le worker.
 - `feedback.py` et `feedback_cli.py` gèrent les retours des utilisateurs.
 - `PRODUCT.md` décrit le produit ; `DESIGN.md` documente son apparence ; `AGENTS.md` donne les consignes de travail.

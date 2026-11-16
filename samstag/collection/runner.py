@@ -22,8 +22,8 @@ from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
-import db
 from config import config
+from samstag.storage import sqlite as db
 
 from .http import FetchError, _fetch
 from .parsers.common import CATEGORY_RULES, LOCAL_TZ, _gen_id, _parse_iso_date, categorize

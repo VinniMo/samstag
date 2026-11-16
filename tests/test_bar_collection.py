@@ -13,6 +13,7 @@ import scraper
 from config import config
 from samstag.domain import quality as domain_quality
 from samstag.collection.adapters import bars as packaged_bars
+from samstag.storage import sqlite as storage_db
 
 NOW = datetime.fromisoformat("2026-10-16T12:00:00+02:00")
 
@@ -147,6 +148,10 @@ class PersistenceTest(unittest.TestCase):
     def tearDown(self):
         self.patch.stop()
         self.temp.cleanup()
+
+    def test_legacy_import_shares_the_storage_module_state(self):
+        self.assertIs(db, storage_db)
+        self.assertEqual(storage_db.DB_PATH, self.temp.name + "/test.db")
 
     def test_approval_changed_data_and_legacy_records(self):
         # Use a future date relative to the real clock to exercise the DB validator.
