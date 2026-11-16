@@ -1,5 +1,12 @@
 # Lausanne Samstag — dossier de reprise
 
+## 16 novembre 2026 — L6.7, directives robots et sitemap
+
+- Ajout local de `/robots.txt` : pages autorisées, `/api/` écarté de l'indexation et adresse absolue du sitemap déclarée.
+- Ajout de `/sitemap.xml`, généré à partir de `list_public_events()` uniquement : accueil, URL événement dédupliquées et triées, échappement XML contrôlé. Les éléments internes et non publics n'y entrent pas.
+- Vérification : neuf tests ciblés puis `make check` réussi avec 198 tests Python, registres valides et syntaxe JavaScript valide. Aucun E2E supplémentaire n'est requis pour ces réponses serveur ; la matrice produit précédente reste à 100 parcours.
+- Aucun moteur externe contacté, aucune soumission de sitemap, aucun accès aux sources, à GitHub, au VPS, à Render ou à la production. Prochaine étape locale : L6.8, audit mobile, zoom, clavier et lecteur d'écran.
+
 ## 16 novembre 2026 — bilan d’orientation et état du lot L6.6
 
 - Bilan réalisé à partir de l’état courant, des audits et du diff local, sans accès aux sources ni au VPS. Le cap reste pertinent : fiabilité des données d’abord, puis exploitation et expérience de consultation ; le risque principal est le décalage entre la production `b593dc6`, les lots locaux validés jusqu’à L6.5 et le travail L6.6 non commité.

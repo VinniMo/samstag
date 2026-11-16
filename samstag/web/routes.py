@@ -8,6 +8,7 @@ import threading
 import time
 from collections import Counter
 from datetime import datetime
+from xml.etree import ElementTree
 
 from flask import Flask, Response, abort, jsonify, render_template, request, url_for
 
@@ -148,6 +149,32 @@ def register_routes(app: Flask) -> None:
             canonical_url=url_for("event_page", event_id=event_id, _external=True),
             social_image=metadata["image"],
         )
+
+    @app.route("/robots.txt")
+    def robots_txt() -> Response:
+        body = (
+            "User-agent: *\n"
+            "Allow: /\n"
+            "Disallow: /api/\n"
+            f"Sitemap: {url_for('sitemap_xml', _external=True)}\n"
+        )
+        return Response(body, content_type="text/plain; charset=utf-8")
+
+    @app.route("/sitemap.xml")
+    def sitemap_xml() -> Response:
+        namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+        root = ElementTree.Element("urlset", xmlns=namespace)
+        locations = [url_for("index", _external=True)]
+        event_ids = sorted({event["id"] for event in db.list_public_events()})
+        locations.extend(
+            url_for("event_page", event_id=event_id, _external=True)
+            for event_id in event_ids
+        )
+        for location in locations:
+            node = ElementTree.SubElement(root, "url")
+            ElementTree.SubElement(node, "loc").text = location
+        document = ElementTree.tostring(root, encoding="utf-8", xml_declaration=True)
+        return Response(document, content_type="application/xml; charset=utf-8")
 
     @app.route("/api/events")
     def api_events():

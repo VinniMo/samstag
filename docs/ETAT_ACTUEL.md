@@ -9,8 +9,8 @@
 | Site public | [samstagloz.ch](https://samstagloz.ch) |
 | Production de référence | application Flask sur VPS Infomaniak |
 | Dépôt | `https://github.com/VinniMo/samstag.git` |
-| Branche locale en cours | `codex/l6-6-share-pages` |
-| Dernier lot local validé | L6.6, URL événement et métadonnées sociales |
+| Branche locale en cours | `codex/l6-7-sitemap` |
+| Dernier lot local validé | L6.7, directives robots et sitemap public |
 | Commit déployé vérifié | `b593dc6`, livré et contrôlé le 2 novembre |
 | Autre application | `VinniMo/lausanne-events` / Vercel, hors production Samstag |
 
@@ -43,7 +43,7 @@ Bars, clubs, concerts, spectacles et cinéma ; Lausanne et communes immédiateme
 
 ## Validation disponible
 
-- 196 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
+- 198 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
 - 100 parcours E2E réussis sur cinq profils avec la base isolée et syntaxe JavaScript contrôlée ;
 - trois registres JSON validés par schéma, unicité et références croisées ;
 - CSS et JavaScript publics identiques aux fichiers locaux par empreinte ;
@@ -63,7 +63,7 @@ Les lots L0 à L3 sont terminés localement. L3 rapproche le cas Mike D vers la 
 
 L4 a livré son sous-lot applicatif le 2 novembre après sauvegarde et restauration isolée. La production exécute `b593dc6` : Nginx et Flask protègent la route administrative, 39 canaux sont visibles, 37 actifs et 23 automatiques. Le premier cycle complet a publié 414 sorties et la version est restée stable sans redémarrage pendant dix minutes. L'ancien dossier `ed42492` reste disponible pour retour arrière. Le calcul des trois fausses alertes découvertes après livraison a été fusionné dans `main` par la PR no 14 au commit `3708ba5`, sans activation ni envoi. La copie externe, la livraison VPS de cette correction et la réception d'une alerte de test restent à réaliser. Voir le [rapport de livraison](audits/L4_LIVRAISON_VPS_2026-11-02.md) et le [plan L4](PLAN_L4_EXPLOITATION.md).
 
-L6.1 à L6.6 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La réponse Flask négocie ensuite gzip, un `ETag` et un cache frais de 60 secondes ; la fixture HTTP passe de 358 488 à 86 228 octets, soit 75,9 % de moins. Un onglet redevenu visible se rafraîchit silencieusement après cinq minutes. « Plus tard » rend sept journées par bloc, soit 84 % d'occurrences en moins dans son DOM initial, sans limiter la recherche. Chaque sortie publique possède maintenant une URL `/events/<id>` avec métadonnées sociales issues des seuls faits publiés ; une sortie inconnue renvoie 404 et une sortie retirée n'est pas maintenue dans une fiche devenue obsolète. La prochaine étape locale est L6.7 : `robots.txt` et sitemap. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
+L6.1 à L6.7 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La réponse Flask négocie ensuite gzip, un `ETag` et un cache frais de 60 secondes ; la fixture HTTP passe de 358 488 à 86 228 octets, soit 75,9 % de moins. Un onglet redevenu visible se rafraîchit silencieusement après cinq minutes. « Plus tard » rend sept journées par bloc, soit 84 % d'occurrences en moins dans son DOM initial, sans limiter la recherche. Chaque sortie publique possède une URL `/events/<id>` avec métadonnées sociales issues des seuls faits publiés. `robots.txt` autorise les pages, écarte `/api/` de l'indexation et déclare un sitemap XML qui ne contient que l'accueil et les sorties publiques. La prochaine étape locale est L6.8 : audit mobile, zoom, clavier et lecteur d'écran. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
 
 ## Réorganisation locale — 16 novembre 2026
 

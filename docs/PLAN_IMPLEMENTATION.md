@@ -25,7 +25,7 @@ Ce plan découle de l’[audit du 1er novembre](audits/AUDIT_2026-11-01.md). Il 
 | L3 | Qualité des événements et dédoublonnage | L2 | Terminé |
 | L4 | Exploitation, sauvegardes et alertes prouvées | L1, L2 | En cours |
 | L5 | Architecture interne progressivement clarifiée | L1 à L4 | Terminé localement |
-| L6 | Performance, SEO et accessibilité mesurés | L3 | L6.1–L6.6 terminés localement |
+| L6 | Performance, SEO et accessibilité mesurés | L3 | L6.1–L6.7 terminés localement |
 
 Le suivi quotidien se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md). Les dépendances sont représentées dans [implementation-roadmap.mmd](diagrams/implementation-roadmap.mmd).
 
@@ -189,7 +189,7 @@ Inclure les événements diurnes dans les catégories déjà admises, à Lausann
 - [x] `L6.4` Actualiser les données au retour sur un onglet ancien, avec fréquence bornée. Seuil de cinq minutes, rechargement silencieux et panne sans boucle.
 - [x] `L6.5` Paginer ou charger progressivement « Plus tard » sans casser la recherche. Sept journées par bloc, focus conservé et recherche globale sur toutes les dates.
 - [x] `L6.6` Créer des URL événement partageables avec métadonnées sociales. Routes propres `/events/<id>`, partage natif ou copie, titre, description, image et URL canonique dérivés des seules données publiques ; événement inconnu refusé et événement retiré refermé côté client.
-- [ ] `L6.7` Ajouter `robots.txt` et un sitemap après validation du modèle d’URL.
+- [x] `L6.7` Ajouter `robots.txt` et un sitemap après validation du modèle d’URL. Les pages sont autorisées, `/api/` est écarté de l'indexation et le sitemap XML stable ne contient que l'accueil et les identifiants effectivement publics.
 - [ ] `L6.8` Réaliser un audit mobile, zoom, clavier et lecteur d’écran avec correctifs bornés.
 - [ ] `L6.9` Synchroniser les tokens de `DESIGN.md` avec les couleurs réellement approuvées.
 
