@@ -11,7 +11,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L2 — Diagnostics collecte | Codex | Terminé | Maintenir le tableau lors des évolutions de lecteurs | 114 tests et contrôle MAD ciblé du 2 novembre 2026 |
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
-| L5 — Architecture interne | Codex | R2–R3 fusionnés, R4 en cours localement | Publier agenda, puis qualité et stockage | 159 tests le 16 novembre 2026 |
+| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés, R4 qualité local | Publier qualité, puis extraire le stockage | 160 tests le 16 novembre 2026 |
 | L6 — Produit et performance | À attribuer | À faire | Livrer et mesurer la couverture diurne (`L6.1`) | Décision utilisateur du 1er novembre 2026 |
 
 ## En cours
@@ -23,6 +23,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 - [x] Terminer R2 avec La Brèche et Oblò sur fixtures.
 - [x] Extraire les lecteurs génériques et les outils de collecte R3.
 - [x] Extraire les règles de programme dans `samstag/domain/agenda.py`.
+- [x] Extraire les règles de qualité dans `samstag/domain/quality.py`.
 
 ## Bloqué ou soumis à décision
 

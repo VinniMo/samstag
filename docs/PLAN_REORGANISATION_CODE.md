@@ -1,6 +1,6 @@
 # Plan d’action — réorganisation du code Samstag
 
-**Préparé le 1er novembre 2026, actualisé le 16 novembre. Statut : R0 à R3 fusionnés ; R4 commence par les règles de programme.**
+**Préparé le 1er novembre 2026, actualisé le 16 novembre. Statut : R0 à R3 et agenda R4 fusionnés ; règles de qualité R4 validées localement.**
 
 ## Objectif pour vous
 
@@ -113,9 +113,9 @@ R1 à R6 ne nécessitent aucune modification du VPS. Pour R7, sauvegarder code e
 | R1 | Terminé localement | 109 tests ; équivalence Vidy avant/après |
 | R2 | Fusionné | La Brèche et Oblò extraits après les [agrégateurs](audits/REORGANISATION_R2_AGREGATEURS_2026-11-10.md) ; PR no 25, 156 tests |
 | R3 | Fusionné | [Lecteurs génériques et outils](audits/REORGANISATION_R3_OUTILS_COLLECTE_2026-11-16.md) extraits ; PR no 26 |
-| R4 | En cours localement | [Règles de programme](audits/REORGANISATION_R4_AGENDA_2026-11-16.md) extraites ; 159 tests |
+| R4 | En cours localement | [Règles de programme](audits/REORGANISATION_R4_AGENDA_2026-11-16.md) fusionnées ; [qualité](audits/REORGANISATION_R4_QUALITE_2026-11-16.md) extraite ; 160 tests |
 | R5 | À faire | — |
 | R6 | À faire | — |
 | R7 | À faire, autorisation requise | — |
 
-**Prochaine étape du plan : terminer R4 avec les règles de qualité puis le stockage SQLite, en lots séparés.**
+**Prochaine étape du plan : terminer R4 avec le stockage SQLite dans un lot séparé.**

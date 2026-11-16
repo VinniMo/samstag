@@ -567,3 +567,9 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - `agenda.py` déplacé dans `samstag/domain/agenda.py` ; le relais historique partage le même état de module et conserve les remplacements d'horloge.
 - Onze tests ciblés, comparaison AST et `make check` réussissent avec 159 tests, registres et JavaScript valides.
 - Aucun appel réel, base, interface, VPS, Render ou production modifiés. Suite : R4 règles de qualité, puis stockage. Preuve : `docs/audits/REORGANISATION_R4_AGENDA_2026-11-16.md`.
+
+## 16 novembre 2026 — R4, règles de qualité
+
+- `collection_quality.py` déplacé dans `samstag/domain/quality.py` ; le relais historique partage constantes et état de module.
+- Vingt-neuf scénarios ciblés, comparaison AST et `make check` réussissent avec 160 tests, registres et JavaScript valides.
+- Aucun appel réel, base, interface, VPS, Render ou production modifiés. Suite : stockage SQLite. Preuve : `docs/audits/REORGANISATION_R4_QUALITE_2026-11-16.md`.

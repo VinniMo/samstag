@@ -11,6 +11,7 @@ import collection_quality as quality
 import db
 import scraper
 from config import config
+from samstag.domain import quality as domain_quality
 from samstag.collection.adapters import bars as packaged_bars
 
 NOW = datetime.fromisoformat("2026-10-16T12:00:00+02:00")
@@ -25,6 +26,9 @@ def event(**changes):
 
 
 class QualityTest(unittest.TestCase):
+    def test_legacy_import_shares_the_domain_module_state(self):
+        self.assertIs(quality, domain_quality)
+
     def assess(self, **changes):
         return quality.assess(event(**changes), "https://tacos-bar.ch/events", NOW)
 
