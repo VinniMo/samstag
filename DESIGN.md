@@ -330,7 +330,7 @@ Pilule encre arrondie à 10px, texte blanc 600 à 14px, action en jaune soulign�
 
 ## 22 octobre 2026 — identité samstag adoptée
 
-Le nom public devient **samstag**. Logo approuvé : minuscules grasses, dernier a en miroir bleu outremer, autres lettres noires. Asset raster transparent `static/brand/samstag.png` issu de la référence approuvée par ImageGen (pas encore vectorisé). La police Archivo du contenu reste inchangée.
+Le nom public devient **samstag**. Logo approuvé : minuscules grasses, dernier a en miroir bleu outremer, autres lettres noires. Asset raster transparent `samstag/static/brand/samstag.png` issu de la référence approuvée par ImageGen (pas encore vectorisé). La police Archivo du contenu reste inchangée.
 
 En-tête papier blanc et commandes noires pour accueillir ce logo ; signature « Les sorties à Lausanne » en 11 px (10 px sous 370 px). Le bleu #243bdb remplace les anciens accents de marque roses pour onglet actif, curseur et focus. Les couleurs propres aux catégories, le jaune des sélections et le fond papier existant sont conservés. Ces règles remplacent les mentions historiques de barre noire et de marque rose ci-dessus.
 

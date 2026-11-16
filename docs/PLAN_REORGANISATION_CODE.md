@@ -1,6 +1,6 @@
 # Plan d’action — réorganisation du code Samstag
 
-**Préparé le 1er novembre 2026, actualisé le 16 novembre. Statut : R0 à R3 et agenda R4 fusionnés ; qualité et stockage R4 validés localement.**
+**Préparé le 1er novembre 2026, actualisé le 16 novembre. Statut : R0 à R3 et agenda R4 fusionnés ; fin de R4 et R5 validées localement.**
 
 ## Objectif pour vous
 
@@ -114,8 +114,8 @@ R1 à R6 ne nécessitent aucune modification du VPS. Pour R7, sauvegarder code e
 | R2 | Fusionné | La Brèche et Oblò extraits après les [agrégateurs](audits/REORGANISATION_R2_AGREGATEURS_2026-11-10.md) ; PR no 25, 156 tests |
 | R3 | Fusionné | [Lecteurs génériques et outils](audits/REORGANISATION_R3_OUTILS_COLLECTE_2026-11-16.md) extraits ; PR no 26 |
 | R4 | Terminé localement | [Règles de programme](audits/REORGANISATION_R4_AGENDA_2026-11-16.md) fusionnées ; [qualité](audits/REORGANISATION_R4_QUALITE_2026-11-16.md) et [stockage](audits/REORGANISATION_R4_STOCKAGE_2026-11-16.md) extraits ; 161 tests |
-| R5 | À faire | — |
+| R5 | Terminé localement | [Application web](audits/REORGANISATION_R5_WEB_2026-11-16.md) séparée ; 162 tests et 85 E2E |
 | R6 | À faire | — |
 | R7 | À faire, autorisation requise | — |
 
-**Prochaine étape du plan : publier les sous-lots R4 en attente, puis commencer R5 avec l'application web dans un lot séparé.**
+**Prochaine étape du plan : publier les sous-lots R4–R5 en attente, puis exécuter R6 dans un lot séparé.**

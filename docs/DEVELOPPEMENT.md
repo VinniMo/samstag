@@ -72,8 +72,8 @@ Modifier un fichier `.in`, exécuter `make lock`, relire le diff puis lancer `ma
 
 - installation depuis les verrous ;
 - validation des trois registres JSON ;
-- contrôle de syntaxe de `static/js/main.js` ;
-- la suite Python complète, actuellement 107 tests ;
-- 17 parcours E2E Chromium sur la base isolée.
+- contrôle de syntaxe de `samstag/static/js/main.js` ;
+- la suite Python complète, actuellement 162 tests ;
+- 17 parcours E2E Chromium sur la base isolée, 85 dans la matrice locale complète.
 
 La suite E2E complète reste disponible localement pour Chromium, Firefox, WebKit et les deux profils mobiles émulés.

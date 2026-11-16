@@ -67,4 +67,4 @@ Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLA
 
 ## Réorganisation locale — 16 novembre 2026
 
-R2, R3 et les règles de programme R4 sont fusionnés par les PR no 25 à 27. Les règles de qualité et le stockage vivent localement dans `samstag/domain/quality.py` et `samstag/storage/sqlite.py`, avec imports historiques compatibles et schéma SQLite inchangé. `make check` réussit avec 161 tests, registres et JavaScript valides. Suite : publier les deux sous-lots R4, puis séparer l'application web R5 selon le [plan de réorganisation](PLAN_REORGANISATION_CODE.md).
+R2, R3 et les règles de programme R4 sont fusionnés par les PR no 25 à 27. La fin de R4 et R5 sont validées localement : qualité, stockage SQLite sans changement de schéma, factory Flask sans effet de bord, routes, retours, WSGI, template et ressources empaquetés. `make check` réussit avec 162 tests et la matrice complète avec 85 E2E. Suite : publier les trois sous-lots en attente, puis exécuter R6 selon le [plan de réorganisation](PLAN_REORGANISATION_CODE.md).

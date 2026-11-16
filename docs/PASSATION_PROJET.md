@@ -580,3 +580,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Les 31 corps de fonctions/classes, le texte du schéma et le catalogue SQLite de 14 objets sont identiques à la référence Git.
 - Trente-cinq scénarios ciblés et `make check` réussissent avec 161 tests, registres et JavaScript valides.
 - Aucune base réelle, collecte distante, interface, VPS, Render ou production modifiés. Suite : publier les deux sous-lots R4, puis R5 web. Preuve : `docs/audits/REORGANISATION_R4_STOCKAGE_2026-11-16.md`.
+
+## 16 novembre 2026 — R5, application web
+
+- Factory, routes, retours et instance WSGI séparés dans `samstag/web/` ; l'import de la factory ne crée aucune base.
+- Template et ressources déplacés sous `samstag/` avec chemins Flask explicites ; empreintes du logo et des polices inchangées.
+- Trente-six tests ciblés, `make check` (162 tests), `make report` et les 85 E2E multi-navigateurs/mobile réussissent.
+- Aucun appel aux sources, base réelle, VPS, Render ou production modifiés. Suite : publier R4–R5, puis R6. Preuve : `docs/audits/REORGANISATION_R5_WEB_2026-11-16.md`.

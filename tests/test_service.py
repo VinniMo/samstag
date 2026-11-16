@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import threading
@@ -10,6 +11,18 @@ from run_service import runtime_settings, supervise
 
 
 class ServiceTest(unittest.TestCase):
+    def test_importing_packaged_factory_does_not_initialize_database(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            database = Path(tmp) / "import-only.sqlite3"
+            environment = {**os.environ, "SAMSTAG_DB": str(database)}
+            subprocess.run(
+                [sys.executable, "-c", "import samstag.web.app"],
+                cwd=Path(__file__).resolve().parents[1],
+                env=environment,
+                check=True,
+            )
+            self.assertFalse(database.exists())
+
     def test_runtime_requires_explicit_storage_and_overrides_demo_and_visit_collection(self):
         for env in [{},{'SAMSTAG_DB':'relative.sqlite3'}]:
             with self.assertRaises(ValueError):

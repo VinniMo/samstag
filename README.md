@@ -24,9 +24,9 @@ Au 1er novembre 2026, l’instantané public contrôlé contient 322 événement
 
 | Couche | Éléments principaux |
 |---|---|
-| Web | Flask, `app.py`, `templates/`, `static/` |
+| Web | Flask, `samstag/web/`, `samstag/templates/`, `samstag/static/` |
 | Collecte | `samstag/collection/adapters/` (lecteurs par source ou format), `scraper.py`, autres modules `*_adapters.py`, worker et CLI |
-| Données | SQLite via `db.py`; registres dans `data/` |
+| Données | SQLite via `samstag/storage/sqlite.py`; registres dans `data/` |
 | Exploitation | VPS Infomaniak, Gunicorn, Nginx, unités systemd documentées dans `deploy/infomaniak/` |
 
 Le flux général est : sources officielles → lecteurs → observations et décisions qualité → SQLite → API Flask → interface mobile. Une source inventoriée n’est pas nécessairement lisible ni autorisée à publier.

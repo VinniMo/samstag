@@ -13,8 +13,8 @@ class ReleasePreparationTests(unittest.TestCase):
             "requirements.lock",
             "data/sources.json",
             "samstag/collection/adapters/vidy.py",
-            "static/js/main.js",
-            "templates/index.html",
+            "samstag/static/js/main.js",
+            "samstag/templates/index.html",
             "deploy/infomaniak/backup.py",
             "deploy/infomaniak/verify_release.py",
             "tests/test_app_security.py",
@@ -29,8 +29,8 @@ class ReleasePreparationTests(unittest.TestCase):
             "deploy/infomaniak/verify_release.py",
             "requirements.lock",
             "samstag/collection/adapters/vidy.py",
-            "static/js/main.js",
-            "templates/index.html",
+            "samstag/static/js/main.js",
+            "samstag/templates/index.html",
         ])
 
     def test_verifier_detects_a_modified_payload(self):

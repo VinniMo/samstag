@@ -128,7 +128,7 @@ def command_check() -> None:
     node = shutil.which("node")
     if not node:
         raise SystemExit("Node.js est requis pour contrôler la syntaxe JavaScript.")
-    run([node, "--check", "static/js/main.js"], env=env)
+    run([node, "--check", "samstag/static/js/main.js"], env=env)
     command_test()
 
 

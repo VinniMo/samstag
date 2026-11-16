@@ -11,7 +11,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L2 — Diagnostics collecte | Codex | Terminé | Maintenir le tableau lors des évolutions de lecteurs | 114 tests et contrôle MAD ciblé du 2 novembre 2026 |
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
-| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés, R4 terminé localement | Publier les deux sous-lots R4, puis commencer R5 | 161 tests le 16 novembre 2026 |
+| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés, R4–R5 terminés localement | Publier les trois sous-lots, puis exécuter R6 | 162 tests et 85 E2E le 16 novembre 2026 |
 | L6 — Produit et performance | À attribuer | À faire | Livrer et mesurer la couverture diurne (`L6.1`) | Décision utilisateur du 1er novembre 2026 |
 
 ## En cours
@@ -25,6 +25,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 - [x] Extraire les règles de programme dans `samstag/domain/agenda.py`.
 - [x] Extraire les règles de qualité dans `samstag/domain/quality.py`.
 - [x] Extraire le stockage dans `samstag/storage/sqlite.py` sans changer le schéma.
+- [x] Séparer factory, routes, retours, WSGI, template et ressources dans le paquet.
 
 ## Bloqué ou soumis à décision
 

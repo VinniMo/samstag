@@ -11,7 +11,7 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 | `docs/audits/` | audit daté et mesures qui l’accompagnent | pour vérifier les constats |
 | `docs/diagrams/` | schémas de travail et architecture cible | pour voir la suite prévue |
 | `data/` | listes des lieux, bars et sources | pour savoir ce qui est recensé |
-| `templates/` et `static/` | page, textes, styles, images et interactions | pour comprendre l’interface |
+| `samstag/templates/` et `samstag/static/` | page, textes, styles, images et interactions | pour comprendre l’interface |
 | `samstag/collection/adapters/` | collecteurs déjà réorganisés, de Vidy aux agrégateurs | pour trouver leur implémentation |
 | fichiers Python à la racine | reste du moteur, migration progressive | pour les modifications techniques |
 | `tests/` | vérifications du moteur | pour contrôler les règles et collecteurs |
@@ -21,15 +21,16 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 
 ## Les fichiers techniques, en langage simple
 
-- `app.py` reçoit les demandes du navigateur ; `samstag/domain/agenda.py` classe les sorties par période, avec `agenda.py` comme import historique compatible.
+- `samstag/web/app.py` crée l'application sans effet de bord à l'import ; `routes.py`, `feedback.py` et `wsgi.py` séparent routes, retours et instance servie. `app.py` reste le point d'entrée historique compatible.
+- `samstag/domain/agenda.py` classe les sorties par période, avec `agenda.py` comme import historique compatible.
 - `samstag/collection/runner.py` organise la collecte. Le dossier `adapters/` contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
 - `samstag/domain/quality.py` vérifie si une sortie peut être publiée ; `collection_quality.py` reste l'import historique compatible.
 - `samstag/storage/sqlite.py` conserve les données ; `db.py` reste l'import historique compatible. `samstag/collection/registry.py` lit les registres de `data/`.
 - `samstag/collection/worker.py` répète la collecte. La commande `collection_worker.py` reste disponible et `run_service.py` supervise le site et le worker.
-- `feedback.py` et `feedback_cli.py` gèrent les retours des utilisateurs.
+- `samstag/web/feedback.py` et `feedback_cli.py` gèrent les retours des utilisateurs ; `feedback.py` reste l'import historique compatible.
 - `PRODUCT.md` décrit le produit ; `DESIGN.md` documente son apparence ; `AGENTS.md` donne les consignes de travail.
 
-Les noms techniques historiques sont conservés pour éviter de casser le fonctionnement. Les lecteurs traités jusqu'aux agrégateurs sont maintenant dans `samstag/collection/adapters/`. La Brèche et Oblò restent à extraire de `expanded_adapters.py` avant R3 ; les anciens modules gardent les imports compatibles et le dispatch.
+Les noms techniques historiques sont conservés pour éviter de casser le fonctionnement. Les lecteurs, les outils de collecte, le domaine, le stockage et le web ont été déplacés jusqu'à R5 ; les anciens modules gardent temporairement les imports compatibles.
 
 ## Dossiers masqués : généralement rien à faire
 
@@ -48,7 +49,7 @@ Les sauvegardes serveur ne sont pas gérées depuis ce guide. Voir [Exploitation
 
 ## La vision d’ensemble proposée
 
-Le rangement documentaire est en place. Le paquet `samstag/` est créé et contient le lecteur Vidy ; les autres branches ci-dessous restent une cible progressive.
+Le rangement documentaire est en place. Le paquet `samstag/` contient maintenant les couches collection, domaine, stockage et web jusqu'à R5.
 
 ```text
 Samstag/
@@ -79,6 +80,6 @@ Samstag/
 └── .artifacts/           ← résultats temporaires, ignorés par Git
 ```
 
-Les trois étapes conseillées : rendre la documentation lisible, nettoyer seulement ce qui est confirmé inutile, puis réorganiser progressivement le code avec des tests à chaque déplacement. La réorganisation a atteint R3.
+Les trois étapes conseillées : rendre la documentation lisible, nettoyer seulement ce qui est confirmé inutile, puis réorganiser progressivement le code avec des tests à chaque déplacement. La réorganisation a atteint R5 localement.
 
-Le [plan d’action de réorganisation du code](PLAN_REORGANISATION_CODE.md) détaille le troisième point : étapes R0 à R7, fichiers à déplacer, tests et livraison séparée. R2 s’est terminé avec La Brèche et Oblò. R3 a regroupé les outils de collecte dans le paquet.
+Le [plan d’action de réorganisation du code](PLAN_REORGANISATION_CODE.md) détaille le troisième point : étapes R0 à R7, fichiers à déplacer, tests et livraison séparée. R6 doit maintenant faire adopter les nouveaux chemins aux commandes et retirer les relais devenus inutiles.
