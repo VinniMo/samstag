@@ -9,22 +9,6 @@ from samstag.storage import sqlite as db
 
 feedback = Blueprint('feedback', __name__)
 KINDS = {'idea', 'bug', 'event'}
-SCHEMA = '''CREATE TABLE IF NOT EXISTS feedback (
- id INTEGER PRIMARY KEY AUTOINCREMENT,
- created_at REAL NOT NULL,
- kind TEXT NOT NULL,
- message TEXT NOT NULL,
- event_id TEXT NOT NULL DEFAULT '',
- client_key TEXT NOT NULL,
- status TEXT NOT NULL DEFAULT 'new'
-);
-CREATE INDEX IF NOT EXISTS feedback_created ON feedback(created_at);
-'''
-
-
-def init_feedback():
-    with db.get_conn() as conn:
-        conn.executescript(SCHEMA)
 
 
 @feedback.get('/api/feedback/token')

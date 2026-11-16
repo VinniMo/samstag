@@ -12,116 +12,9 @@ from contextlib import contextmanager
 from typing import Iterator
 
 from samstag.config import config
+from .migrations import SCHEMA, migrate_connection
 
 DB_PATH = config.DB_PATH
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS events (
-    id          TEXT PRIMARY KEY,
-    title       TEXT NOT NULL,
-    date        TEXT,
-    time        TEXT,
-    end_date    TEXT,
-    location    TEXT,
-    address     TEXT,
-    category    TEXT,
-    subcategory TEXT,
-    description TEXT,
-    image       TEXT,
-    price       TEXT,
-    url         TEXT,
-    tags        TEXT,
-    featured    INTEGER DEFAULT 0,
-    source      TEXT DEFAULT 'fallback',
-    scraped_at  REAL,
-    updated_at  REAL
-);
-
-CREATE INDEX IF NOT EXISTS idx_events_category ON events(category);
-CREATE INDEX IF NOT EXISTS idx_events_date     ON events(date);
-CREATE INDEX IF NOT EXISTS idx_events_featured ON events(featured);
-
-CREATE TABLE IF NOT EXISTS scrape_log (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    source     TEXT,
-    url        TEXT,
-    status     TEXT,
-    count      INTEGER,
-    message    TEXT,
-    timestamp  REAL
-);
-
-CREATE TABLE IF NOT EXISTS collection_items (
-    id TEXT PRIMARY KEY,
-    payload TEXT NOT NULL,
-    status TEXT NOT NULL,
-    reason TEXT NOT NULL,
-    evidence_urls TEXT NOT NULL,
-    reviewed_at REAL
-);
-CREATE TABLE IF NOT EXISTS collection_observations (
-    source_url TEXT NOT NULL,
-    event_id TEXT NOT NULL,
-    payload TEXT NOT NULL,
-    status TEXT NOT NULL,
-    reason TEXT NOT NULL,
-    checked_at REAL NOT NULL,
-    PRIMARY KEY(source_url,event_id)
-);
-CREATE TABLE IF NOT EXISTS collection_locks (
-    name TEXT PRIMARY KEY,
-    owner TEXT NOT NULL,
-    expires_at REAL NOT NULL
-);
-CREATE TABLE IF NOT EXISTS collection_presence (
-    source_url TEXT NOT NULL,
-    event_id TEXT NOT NULL,
-    missing_runs INTEGER NOT NULL DEFAULT 0,
-    PRIMARY KEY(source_url,event_id)
-);
-CREATE TABLE IF NOT EXISTS collection_matches (
-    member_id TEXT PRIMARY KEY,
-    canonical_id TEXT NOT NULL,
-    decision TEXT NOT NULL,
-    reason TEXT NOT NULL,
-    evidence_urls TEXT NOT NULL,
-    active INTEGER NOT NULL DEFAULT 1,
-    created_at REAL NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_collection_matches_canonical
-    ON collection_matches(canonical_id,active);
-CREATE TABLE IF NOT EXISTS collection_runs (
-    run_id TEXT PRIMARY KEY,
-    started_at REAL NOT NULL,
-    finished_at REAL,
-    status TEXT NOT NULL,
-    sources_expected INTEGER NOT NULL,
-    sources_checked INTEGER NOT NULL DEFAULT 0,
-    message TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS collection_source_runs (
-    run_id TEXT NOT NULL,
-    source_url TEXT NOT NULL,
-    source_id TEXT,
-    access_status TEXT NOT NULL,
-    parse_status TEXT NOT NULL,
-    completeness_status TEXT NOT NULL,
-    editorial_status TEXT NOT NULL,
-    pages_expected INTEGER,
-    pages_read INTEGER,
-    observations INTEGER NOT NULL DEFAULT 0,
-    candidates INTEGER NOT NULL DEFAULT 0,
-    rejected INTEGER NOT NULL DEFAULT 0,
-    published INTEGER NOT NULL DEFAULT 0,
-    withdrawn INTEGER NOT NULL DEFAULT 0,
-    message TEXT NOT NULL DEFAULT '',
-    checked_at REAL NOT NULL,
-    PRIMARY KEY(run_id,source_url),
-    FOREIGN KEY(run_id) REFERENCES collection_runs(run_id) ON DELETE CASCADE
-);
-CREATE INDEX IF NOT EXISTS idx_collection_source_runs_url
-    ON collection_source_runs(source_url,checked_at);
-"""
 
 
 @contextmanager
@@ -137,9 +30,9 @@ def get_conn() -> Iterator[sqlite3.Connection]:
 
 
 def init_db() -> None:
-    """Create tables and indexes if they don't exist."""
+    """Bring the database to the latest supported schema version."""
     with get_conn() as conn:
-        conn.executescript(SCHEMA)
+        migrate_connection(conn)
 
 
 def upsert_event(evt: dict, source: str = "scraper") -> None:

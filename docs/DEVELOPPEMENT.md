@@ -32,6 +32,14 @@ make setup PYTHON=/chemin/vers/python3.12
 | `make report` | produit un rapport de la base locale sans lancer de collecte |
 | `make lock` | régénère les verrous après modification des fichiers `.in` |
 
+Le schéma SQLite est versionné. Pour inspecter une base sans la modifier :
+
+```sh
+.venv/bin/python -m samstag.storage.migrations --database /chemin/base.sqlite3
+```
+
+`--apply` applique toutes les versions en attente dans une transaction unique. Sur une base non jetable, créer et restaurer d’abord une sauvegarde isolée avec les outils Infomaniak ; le retour arrière restaure la sauvegarde préalable avec le code compatible. Une version de schéma plus récente que le code est refusée au lieu d’être rétrogradée.
+
 Pour une passe E2E rapide :
 
 ```sh

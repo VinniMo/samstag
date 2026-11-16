@@ -10,7 +10,7 @@ from flask_cors import CORS
 
 from samstag.config import config
 
-from .feedback import feedback, init_feedback
+from .feedback import feedback
 from .routes import bootstrap_database, register_routes
 
 
@@ -43,7 +43,6 @@ def create_app() -> Flask:
     )
 
     bootstrap_database()
-    init_feedback()
     app.register_blueprint(feedback)
     register_routes(app)
     return app

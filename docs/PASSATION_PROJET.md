@@ -616,3 +616,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Les sources génériques, non prises en charge ou désactivées gardent leur parcours actuel. Lausanne Tourisme conserve son parcours borné de pages de détail et son parseur nommé.
 - Trois tests fixent le contenu du registre, l’existence et l’activation des identifiants, le repli générique et la résolution dynamique. 38 tests ciblés puis `make check` réussissent avec 165 tests.
 - Aucun site relancé, aucune base réelle, sortie éditoriale, migration, interface, VPS ou Render modifiés. Suite locale L5 : migrations SQLite versionnées L5.6. Preuve : `docs/audits/L5_5_REGISTRE_ADAPTATEURS_2026-11-16.md`.
+
+## 16 novembre 2026 — L5.6, migrations SQLite
+
+- Cinq migrations transactionnelles couvrent le schéma existant et `PRAGMA user_version`; le schéma des retours est centralisé avec le stockage. Base neuve, base historique, schéma courant non versionné, version future et échec atomique sont testés.
+- Exercice sur une copie de la mesure L6.1 : version 0 → 5, 947 éléments et 958 observations inchangés, intégrité `ok`. La sauvegarde préalable restaurée revient à la version 0 avec mêmes comptages, taille et empreinte.
+- Commande d’inspection sans écriture et option `--apply` documentées. Le retour arrière restaure code et sauvegarde compatibles ; aucune pseudo-rétrogradation destructive.
+- 43 tests ciblés, `make check` avec 170 tests et 17 E2E Chromium réussissent. Aucune base réelle, VPS, Render ou production modifiés. Suite locale L5 : contrats de données L5.7. Preuve : `docs/audits/L5_6_MIGRATIONS_SQLITE_2026-11-16.md`.

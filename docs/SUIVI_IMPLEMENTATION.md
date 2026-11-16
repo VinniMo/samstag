@@ -11,7 +11,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L2 — Diagnostics collecte | Codex | Terminé | Maintenir le tableau lors des évolutions de lecteurs | 114 tests et contrôle MAD ciblé du 2 novembre 2026 |
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
-| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés ; R4–R7 et L5.5 terminés/préparés localement | L5.6 migrations SQLite, puis L5.7 contrats ; publication séparée après autorisation | Registre de 29 sources, 165 tests ; archive R7 et 85 E2E le 16 novembre 2026 |
+| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés ; R4–R7, L5.5–L5.6 terminés/préparés localement | L5.7 contrats de données ; publication séparée après autorisation | Migration réelle isolée, 170 tests et 17 E2E Chromium le 16 novembre 2026 |
 | L6 — Produit et performance | Codex | L6.1 terminé localement | Préparer L6.2, contrat API public allégé ; livraison diurne séparée | 67 sorties diurnes sur base isolée, 162 tests et 85 E2E le 16 novembre 2026 |
 
 ## En cours
@@ -28,6 +28,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 - [x] Séparer factory, routes, retours, WSGI, template et ressources dans le paquet.
 - [x] Migrer les scripts, tests et modèle Infomaniak vers le paquet, puis retirer les relais racine R6.
 - [x] Remplacer la chaîne de dispatch par un registre explicite des adaptateurs L5.5.
+- [x] Versionner et tester les migrations SQLite transactionnelles L5.6 avec sauvegarde et restauration.
 
 ## Bloqué ou soumis à décision
 
@@ -89,6 +90,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | 2026-11-16 | L5/R7 préparation locale : archive du commit R6 et retour arrière | 73 fichiers d’exécution, 74 empreintes vérifiées, smoke test de l’archive, sauvegarde/restauration SQLite identiques et lisibles | Aucune publication GitHub ni livraison ; contrôles publics et prochain cycle soumis à autorisation VPS |
 | 2026-11-16 | L6.1 mesure réelle des événements diurnes sur base isolée | 37 sources contrôlées, 947 observations, 311 sorties publiables dont 67 diurnes ; cinq canaux contributeurs | Une passe ponctuelle, non exhaustive ; MAD en erreur de lecture, six sources sans adaptateur ; aucune production modifiée |
 | 2026-11-16 | L5.5 registre explicite d’adaptateurs | 29 identifiants de sources reliés à cinq familles ; résolution dynamique ; `make check` avec 165 tests | Aucun site relancé, schéma, règle éditoriale, VPS ou Render modifiés |
+| 2026-11-16 | L5.6 migrations SQLite versionnées | Cinq versions atomiques ; copie L6 migrée de 0 à 5 avec 947 éléments et 958 observations conservés ; restauration pré-migration valide ; 170 tests et 17 E2E | Aucune base réelle ni production migrée ; livraison exige sauvegarde et autorisation VPS |
 
 ## Modèle d’entrée de journal
 
