@@ -594,3 +594,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Les anciens relais Python applicatifs de la racine ont été supprimés. Le chemin SQLite par défaut reste `events.db` à la racine et les nouveaux tests empêchent sa dérive ainsi que le retour des anciens points d’entrée.
 - `make check` réussit avec 162 tests ; `make report`, les aides CLI/worker, la vérification de configuration du service et le démarrage HTTP local sont valides. `/api/health` répond 200 et les 85 E2E multi-navigateurs/mobile réussissent.
 - Aucun appel de source, base réelle, VPS, Render ou production modifiés. Les sous-lots R4–R6 restent locaux ; leur publication GitHub et toute livraison R7 nécessitent les autorisations correspondantes. Preuve : `docs/audits/REORGANISATION_R6_FINALISATION_2026-11-16.md`.
+
+## 16 novembre 2026 — R7, préparation locale
+
+- Archive d’exécution construite depuis le commit R6 `6498cc3ffa26375ed3b72e03a609dec5e2a346f9` : 73 fichiers, 74 empreintes internes vérifiées, SHA-256 d’archive `e2125d5ebfe579093d081158ba66240a7a4ce96860be19dbe454e5dbafd65383`.
+- Le candidat extrait démarre avec une base temporaire et répond 200 sur l’accueil, les événements et la santé. Tests, documentation, E2E, secrets et bases sont absents de l’archive.
+- Exercice isolé de sauvegarde/restauration : intégrité `ok`, neuf tables lisibles, taille et empreinte identiques, puis lecture applicative réussie sur la copie restaurée.
+- Aucun envoi GitHub, accès VPS, appel de source, changement Render ou production. R7 reste à livrer après autorisation explicite ; version publique, contrôles publics et prochain cycle de collecte ne sont pas revendiqués. Preuve : `docs/audits/REORGANISATION_R7_PREPARATION_2026-11-16.md`.

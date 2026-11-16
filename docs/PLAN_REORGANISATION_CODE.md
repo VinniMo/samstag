@@ -116,6 +116,6 @@ R1 à R6 ne nécessitent aucune modification du VPS. Pour R7, sauvegarder code e
 | R4 | Terminé localement | [Règles de programme](audits/REORGANISATION_R4_AGENDA_2026-11-16.md) fusionnées ; [qualité](audits/REORGANISATION_R4_QUALITE_2026-11-16.md) et [stockage](audits/REORGANISATION_R4_STOCKAGE_2026-11-16.md) extraits ; 161 tests |
 | R5 | Terminé localement | [Application web](audits/REORGANISATION_R5_WEB_2026-11-16.md) séparée ; 162 tests et 85 E2E |
 | R6 | Terminé localement | [Points d’entrée et retrait des relais](audits/REORGANISATION_R6_FINALISATION_2026-11-16.md) ; 162 tests, démarrage HTTP et 85 E2E |
-| R7 | À faire, autorisation requise | — |
+| R7 | Préparation locale terminée ; livraison autorisée requise | [Archive, sauvegarde et retour arrière](audits/REORGANISATION_R7_PREPARATION_2026-11-16.md) vérifiés localement |
 
-**Prochaine étape du plan : publier les sous-lots locaux R4–R6 après autorisation GitHub, puis préparer R7 sans intervenir sur le VPS avant une autorisation de production distincte.**
+**Prochaine étape du plan : publier les sous-lots locaux R4–R7 après autorisation GitHub. La livraison VPS, les contrôles publics et l’observation du cycle de collecte restent une opération distincte soumise à autorisation de production.**
