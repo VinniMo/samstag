@@ -11,7 +11,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L2 — Diagnostics collecte | Codex | Terminé | Maintenir le tableau lors des évolutions de lecteurs | 114 tests et contrôle MAD ciblé du 2 novembre 2026 |
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
-| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés, R4–R6 terminés ; R7 préparé localement | Publier les cinq sous-lots locaux après autorisation ; livraison VPS séparée | Archive R7, restauration isolée, 162 tests et 85 E2E le 16 novembre 2026 |
+| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés ; R4–R7 et L5.5 terminés/préparés localement | L5.6 migrations SQLite, puis L5.7 contrats ; publication séparée après autorisation | Registre de 29 sources, 165 tests ; archive R7 et 85 E2E le 16 novembre 2026 |
 | L6 — Produit et performance | Codex | L6.1 terminé localement | Préparer L6.2, contrat API public allégé ; livraison diurne séparée | 67 sorties diurnes sur base isolée, 162 tests et 85 E2E le 16 novembre 2026 |
 
 ## En cours
@@ -27,6 +27,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 - [x] Extraire le stockage dans `samstag/storage/sqlite.py` sans changer le schéma.
 - [x] Séparer factory, routes, retours, WSGI, template et ressources dans le paquet.
 - [x] Migrer les scripts, tests et modèle Infomaniak vers le paquet, puis retirer les relais racine R6.
+- [x] Remplacer la chaîne de dispatch par un registre explicite des adaptateurs L5.5.
 
 ## Bloqué ou soumis à décision
 
@@ -87,6 +88,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | 2026-11-16 | L5/R6 finalisation locale : points d’entrée empaquetés et relais racine retirés | `make check` avec 162 tests ; `make report` ; lancement HTTP et santé 200 ; 85 E2E | Branches locales non publiées ; aucun appel réel, VPS, Render ou production modifiés |
 | 2026-11-16 | L5/R7 préparation locale : archive du commit R6 et retour arrière | 73 fichiers d’exécution, 74 empreintes vérifiées, smoke test de l’archive, sauvegarde/restauration SQLite identiques et lisibles | Aucune publication GitHub ni livraison ; contrôles publics et prochain cycle soumis à autorisation VPS |
 | 2026-11-16 | L6.1 mesure réelle des événements diurnes sur base isolée | 37 sources contrôlées, 947 observations, 311 sorties publiables dont 67 diurnes ; cinq canaux contributeurs | Une passe ponctuelle, non exhaustive ; MAD en erreur de lecture, six sources sans adaptateur ; aucune production modifiée |
+| 2026-11-16 | L5.5 registre explicite d’adaptateurs | 29 identifiants de sources reliés à cinq familles ; résolution dynamique ; `make check` avec 165 tests | Aucun site relancé, schéma, règle éditoriale, VPS ou Render modifiés |
 
 ## Modèle d’entrée de journal
 

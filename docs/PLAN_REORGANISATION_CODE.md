@@ -94,7 +94,7 @@ Les vérifications doivent conserver les règles diurnes, les soirées après mi
 
 ## Ce qui reste hors de ce rangement
 
-Les migrations de schéma SQLite (L5.6), nouveaux contrats de données (L5.7), changement de dispatch (L5.5), allègement API, correctifs de collecteurs et nouvelles sources sont des évolutions séparées. Le rangement n’exige ni changement de framework ni changement de base. Le registre d’adaptateurs pourra être introduit après les extractions, dans une PR dédiée.
+Les migrations de schéma SQLite (L5.6), nouveaux contrats de données (L5.7), allègement API, correctifs de collecteurs et nouvelles sources sont des évolutions séparées. Le rangement n’exige ni changement de framework ni changement de base. Le registre d’adaptateurs L5.5 a été introduit après les extractions dans un lot local dédié, sans relancer les sources.
 
 Le déplacement du code ne doit pas servir à livrer implicitement les autres modifications locales. La livraison devra préciser exactement ce qu’elle contient, notamment l’évolution diurne si elle est encore non déployée.
 

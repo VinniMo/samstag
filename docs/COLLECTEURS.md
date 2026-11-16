@@ -77,7 +77,7 @@ Aucune publication automatique attribuée à ces canaux dans l’instantané.
 
 ## Où modifier et vérifier ?
 
-Le [registre des sources](../data/sources.json) contient les URL et autorisations ; les [lieux](../data/venues.json) et [bars](../data/bars.json) sont des inventaires distincts. `samstag/collection/runner.py` répartit la lecture entre les modules nommés de `samstag/collection/adapters/`. Les familles partagées vivent dans `venues.py`, `bars.py`, `hango.py`, `expanded.py` et `programme.py`, avec les lecteurs génériques de `samstag/collection/parsers/` en complément.
+Le [registre des sources](../data/sources.json) contient les URL et autorisations ; les [lieux](../data/venues.json) et [bars](../data/bars.json) sont des inventaires distincts. `samstag/collection/adapters/registry.py` relie explicitement les identifiants configurés aux familles `venues.py`, `bars.py`, `hango.py`, `expanded.py` et `programme.py`. `samstag/collection/runner.py` appelle cette famille unique, puis les lecteurs génériques de `samstag/collection/parsers/` lorsqu’aucun adaptateur spécialisé ne s’applique.
 
 Pour consulter un rapport local sans contacter les sites : `make report`. Pour développer : [guide de développement](DEVELOPPEMENT.md). Pour les constats détaillés : [audit](audits/AUDIT_2026-11-01.md) et [mesures datées](audits/2026-11-01-mesures.json).
 

@@ -609,3 +609,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - L’ancienne règle aurait exclu ces 67 séances uniquement à cause de leur horaire diurne. Les règles actuelles conservent les contrôles de date, heure, lieu, catégorie, preuve, annulation et source.
 - Limites : passe ponctuelle et non exhaustive ; six sources restent sans adaptateur, MAD en erreur d’analyse, plusieurs calendriers partiels ou de complétude inconnue. Aucun drapeau éditorial changé.
 - `L6.1` est terminé localement ; aucune base publique, VPS ou Render modifiés et aucune livraison. Preuve : `docs/audits/L6_1_COUVERTURE_DIURNE_2026-11-16.md`.
+
+## 16 novembre 2026 — L5.5, registre d’adaptateurs
+
+- `samstag/collection/adapters/registry.py` associe explicitement 29 identifiants configurés à une seule des cinq familles de lecteurs. Le runner ne parcourt plus séquentiellement toutes les familles.
+- Les sources génériques, non prises en charge ou désactivées gardent leur parcours actuel. Lausanne Tourisme conserve son parcours borné de pages de détail et son parseur nommé.
+- Trois tests fixent le contenu du registre, l’existence et l’activation des identifiants, le repli générique et la résolution dynamique. 38 tests ciblés puis `make check` réussissent avec 165 tests.
+- Aucun site relancé, aucune base réelle, sortie éditoriale, migration, interface, VPS ou Render modifiés. Suite locale L5 : migrations SQLite versionnées L5.6. Preuve : `docs/audits/L5_5_REGISTRE_ADAPTATEURS_2026-11-16.md`.

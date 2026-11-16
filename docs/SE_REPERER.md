@@ -23,7 +23,7 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 
 - `samstag/web/app.py` crée l'application sans effet de bord à l'import ; `routes.py`, `feedback.py` et `wsgi.py` séparent routes, retours et instance servie.
 - `samstag/domain/agenda.py` classe les sorties par période.
-- `samstag/collection/runner.py` organise la collecte. Le dossier `adapters/` contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
+- `samstag/collection/runner.py` organise la collecte. `adapters/registry.py` relie chaque source spécialisée à sa famille ; le reste du dossier contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
 - `samstag/domain/quality.py` vérifie si une sortie peut être publiée.
 - `samstag/storage/sqlite.py` conserve les données ; `samstag/collection/registry.py` lit les registres de `data/`.
 - `samstag/collection/worker.py` répète la collecte ; `run_service.py` supervise le site et le worker via leurs points d'entrée empaquetés.

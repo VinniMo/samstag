@@ -166,6 +166,8 @@ Le [plan détaillé de réorganisation](PLAN_REORGANISATION_CODE.md) découpe ce
 7. `L5.7` Définir des objets de contrat pour événement brut, décision qualité et occurrence publique.
 8. `L5.8` Séparer l’instance WSGI des effets de bord d’initialisation.
 
+État au 16 novembre 2026 : `L5.1` à `L5.5` et `L5.8` sont terminés localement. Le registre explicite relie 29 sources configurées à cinq familles d’adaptateurs ; les autres sources passent par les lecteurs génériques ou restent diagnostiquées sans adaptateur. `L5.6` et `L5.7` restent des lots fonctionnels séparés.
+
 ### Critères de fin
 
 - Les anciennes commandes restent fonctionnelles pendant la transition.

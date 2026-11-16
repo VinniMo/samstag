@@ -26,6 +26,7 @@ from samstag.config import config
 from samstag.storage import sqlite as db
 
 from .http import FetchError, _fetch
+from .adapters.registry import adapter_for
 from .parsers.common import CATEGORY_RULES, LOCAL_TZ, _gen_id, _parse_iso_date, categorize
 from .parsers.html import _detail_links, _detail_pattern, _extract_html_events, _parse_card
 from .parsers.ical import _ics_date, _ics_value, _unfold_ics, parse_ics
@@ -55,21 +56,9 @@ def scrape_one(url: str) -> tuple[list[dict], str] | CollectionResult:
         return parse_ics(text, url), "ical"
 
     soup = BeautifulSoup(text, "lxml")
-    from .adapters.bars import collect_bar
-    from .adapters.expanded import collect_expanded
-    from .adapters.hango import collect_hango
-    from .adapters.programme import collect_programme
-    from .adapters.venues import collect_venue
     try:
-        specialized = collect_programme(url, soup, _fetch)
-        if specialized is None:
-            specialized = collect_expanded(url, soup, _fetch)
-        if specialized is None:
-            specialized = collect_venue(url, soup, _fetch)
-        if specialized is None:
-            specialized = collect_hango(url, soup, _fetch)
-        if specialized is None:
-            specialized = collect_bar(url, soup, _fetch)
+        adapter = adapter_for(url)
+        specialized = adapter(url, soup, _fetch) if adapter else None
     except (ValueError, TypeError, KeyError) as exc:
         raise ParseError(str(exc)) from exc
     if specialized is not None:
