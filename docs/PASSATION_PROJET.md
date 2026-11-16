@@ -601,3 +601,11 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Le candidat extrait démarre avec une base temporaire et répond 200 sur l’accueil, les événements et la santé. Tests, documentation, E2E, secrets et bases sont absents de l’archive.
 - Exercice isolé de sauvegarde/restauration : intégrité `ok`, neuf tables lisibles, taille et empreinte identiques, puis lecture applicative réussie sur la copie restaurée.
 - Aucun envoi GitHub, accès VPS, appel de source, changement Render ou production. R7 reste à livrer après autorisation explicite ; version publique, contrôles publics et prochain cycle de collecte ne sont pas revendiqués. Preuve : `docs/audits/REORGANISATION_R7_PREPARATION_2026-11-16.md`.
+
+## 16 novembre 2026 — L6.1, mesure réelle diurne isolée
+
+- Une seule passe des 37 sources actives a été lancée vers `.artifacts/l6-coverage-2026-11-16.sqlite3`, base locale ignorée par Git. Résultat : 947 observations et 311 sorties publiables.
+- 67 séances qualifiées ont un début entre 6 h et 16 h 59. Elles forment 68 associations source–séance : 31 Naftule, 24 Vidy, 8 CityClub, 3 L’Agenda et 2 Arsenic ; « First Date » est vu par Naftule et L’Agenda mais reste une seule sortie. Répartition : 29 Humour, 18 Théâtre, 11 Cinéma, 5 Musique et 4 Danse.
+- L’ancienne règle aurait exclu ces 67 séances uniquement à cause de leur horaire diurne. Les règles actuelles conservent les contrôles de date, heure, lieu, catégorie, preuve, annulation et source.
+- Limites : passe ponctuelle et non exhaustive ; six sources restent sans adaptateur, MAD en erreur d’analyse, plusieurs calendriers partiels ou de complétude inconnue. Aucun drapeau éditorial changé.
+- `L6.1` est terminé localement ; aucune base publique, VPS ou Render modifiés et aucune livraison. Preuve : `docs/audits/L6_1_COUVERTURE_DIURNE_2026-11-16.md`.

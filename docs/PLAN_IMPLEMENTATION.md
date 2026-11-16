@@ -181,7 +181,7 @@ Inclure les événements diurnes dans les catégories déjà admises, à Lausann
 
 ### Tâches
 
-- [ ] `L6.1` Inclure les événements diurnes : retirer le rejet systématique de 6 h à 16 h 59, vérifier les filtres propres aux adaptateurs et aux registres, tester les frontières de journée et les périodes d’affichage, puis mesurer la couverture sur une base isolée. Conserver les preuves et les contrôles de qualité ; livraison de production séparée et autorisée.
+- [x] `L6.1` Inclure les événements diurnes : code, filtres, frontières et affichage testés ; mesure réelle du 16 novembre sur base isolée (947 observations, 311 sorties publiables, dont 67 diurnes). Preuves conservées dans [l’audit L6.1](audits/L6_1_COUVERTURE_DIURNE_2026-11-16.md). Livraison de production séparée et autorisée.
 - [ ] `L6.2` Définir un contrat API public allégé, distinct des preuves internes.
 - [ ] `L6.3` Mesurer puis activer la compression et une stratégie de cache adaptée.
 - [ ] `L6.4` Actualiser les données au retour sur un onglet ancien, avec fréquence bornée.
@@ -191,9 +191,9 @@ Inclure les événements diurnes dans les catégories déjà admises, à Lausann
 - [ ] `L6.8` Réaliser un audit mobile, zoom, clavier et lecteur d’écran avec correctifs bornés.
 - [ ] `L6.9` Synchroniser les tokens de `DESIGN.md` avec les couleurs réellement approuvées.
 
-### Avancement diurne au 1er novembre 2026
+### Avancement diurne au 16 novembre 2026
 
-Code local adapté : validation sans exclusion horaire, confirmation Vidy et enrichissement JazzOnze+ en journée, période « Aujourd’hui » de 6 h à 6 h le lendemain. Contrôles synthétiques sur base isolée ; aucune mesure de couverture des programmes réels et aucune livraison en production. `L6.1` reste ouvert pour ces deux étapes.
+Code local adapté : validation sans exclusion horaire, confirmation Vidy et enrichissement JazzOnze+ en journée, période « Aujourd’hui » de 6 h à 6 h le lendemain. Contrôles synthétiques et 85 E2E réussis. Une passe réelle unique sur base isolée a contrôlé les 37 sources actives et publié 67 séances diurnes qualifiées issues de cinq canaux. La mesure ne prouve pas l’exhaustivité et n’a pas été livrée en production. `L6.1` est terminé localement ; sa livraison reste une opération séparée.
 
 ### Critères de fin
 

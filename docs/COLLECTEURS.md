@@ -12,6 +12,8 @@ La configuration versionnée lance une passe au démarrage, puis attend 3 600 se
 
 Le code local accepte aussi les événements diurnes et les affiche dans « Aujourd’hui » ; cette évolution n’est pas encore livrée en production. Les exclusions de lieux et les exigences de preuves restent applicables.
 
+Une passe locale isolée du 16 novembre a contrôlé les 37 sources actives : 947 observations, 311 sorties publiables, dont 67 entre 6 h et 16 h 59. Ces séances proviennent de Naftule, Vidy, CityClub, Arsenic et L’Agenda. Il s’agit d’une mesure ponctuelle, pas d’un taux d’exhaustivité ; voir [l’audit L6.1](audits/L6_1_COUVERTURE_DIURNE_2026-11-16.md).
+
 ## Sources autorisées à publier sous conditions
 
 « OK » signifie que la lecture a fonctionné au contrôle, pas que tous les événements futurs sont couverts. Le nombre de sorties est attribué à la source retenue, et ne correspond pas forcément au total du lieu.

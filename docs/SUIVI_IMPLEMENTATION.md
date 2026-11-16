@@ -12,7 +12,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
 | L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés, R4–R6 terminés ; R7 préparé localement | Publier les cinq sous-lots locaux après autorisation ; livraison VPS séparée | Archive R7, restauration isolée, 162 tests et 85 E2E le 16 novembre 2026 |
-| L6 — Produit et performance | À attribuer | À faire | Livrer et mesurer la couverture diurne (`L6.1`) | Décision utilisateur du 1er novembre 2026 |
+| L6 — Produit et performance | Codex | L6.1 terminé localement | Préparer L6.2, contrat API public allégé ; livraison diurne séparée | 67 sorties diurnes sur base isolée, 162 tests et 85 E2E le 16 novembre 2026 |
 
 ## En cours
 
@@ -31,7 +31,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 ## Bloqué ou soumis à décision
 
 - [ ] Toute modification du VPS reste soumise à une nouvelle autorisation explicite.
-- Décision `L6.1` actée : inclure les événements diurnes ; code local implémenté, livraison et mesure réelle à faire.
+- Décision `L6.1` actée et terminée localement : code, tests et mesure réelle sur base isolée ; livraison de production à faire séparément.
 
 ## Terminé
 
@@ -86,6 +86,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | 2026-11-10 | L5/R2 agrégateurs : Lausanne Tourisme et L’Agenda extraits | Imports identiques ; quatre scénarios ciblés ; `make check` avec 152 tests | Aucun appel réel, VPS, base ou comportement modifié |
 | 2026-11-16 | L5/R6 finalisation locale : points d’entrée empaquetés et relais racine retirés | `make check` avec 162 tests ; `make report` ; lancement HTTP et santé 200 ; 85 E2E | Branches locales non publiées ; aucun appel réel, VPS, Render ou production modifiés |
 | 2026-11-16 | L5/R7 préparation locale : archive du commit R6 et retour arrière | 73 fichiers d’exécution, 74 empreintes vérifiées, smoke test de l’archive, sauvegarde/restauration SQLite identiques et lisibles | Aucune publication GitHub ni livraison ; contrôles publics et prochain cycle soumis à autorisation VPS |
+| 2026-11-16 | L6.1 mesure réelle des événements diurnes sur base isolée | 37 sources contrôlées, 947 observations, 311 sorties publiables dont 67 diurnes ; cinq canaux contributeurs | Une passe ponctuelle, non exhaustive ; MAD en erreur de lecture, six sources sans adaptateur ; aucune production modifiée |
 
 ## Modèle d’entrée de journal
 

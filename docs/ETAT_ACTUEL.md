@@ -39,7 +39,7 @@ Les responsabilités sont encore concentrées dans quelques gros modules. Leur s
 
 ## Périmètre et règles actives
 
-Bars, clubs, concerts, spectacles et cinéma ; Lausanne et communes immédiatement voisines ; plusieurs semaines de programme. Décision du 1er novembre : inclure les événements diurnes dans les catégories déjà admises (tâche `L6.1` : code local adapté et testé ; livraison et mesure réelle de couverture à faire). Instagram est reporté. Buzz Club, Satellite et les bibliothèques sont exclus. Une annonce de location de salle sans événement public est rejetée. Aucune information manquante ne doit être inventée.
+Bars, clubs, concerts, spectacles et cinéma ; Lausanne et communes immédiatement voisines ; plusieurs semaines de programme. Décision du 1er novembre : inclure les événements diurnes dans les catégories déjà admises. `L6.1` est terminé localement : code testé et mesure réelle sur base isolée, avec 67 séances diurnes publiables sur une passe de 311 sorties. La livraison de production reste séparée. Instagram est reporté. Buzz Club, Satellite et les bibliothèques sont exclus. Une annonce de location de salle sans événement public est rejetée. Aucune information manquante ne doit être inventée.
 
 ## Validation disponible
 
