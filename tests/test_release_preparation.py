@@ -9,7 +9,7 @@ from deploy.infomaniak.verify_release import file_sha256, verify_release
 class ReleasePreparationTests(unittest.TestCase):
     def test_runtime_selection_excludes_private_and_development_files(self):
         selected = release_paths([
-            "app.py",
+            "samstag/web/wsgi.py",
             "requirements.lock",
             "data/sources.json",
             "samstag/collection/adapters/vidy.py",
@@ -23,7 +23,6 @@ class ReleasePreparationTests(unittest.TestCase):
             ".env",
         ])
         self.assertEqual(selected, [
-            "app.py",
             "data/sources.json",
             "deploy/infomaniak/backup.py",
             "deploy/infomaniak/verify_release.py",
@@ -31,6 +30,7 @@ class ReleasePreparationTests(unittest.TestCase):
             "samstag/collection/adapters/vidy.py",
             "samstag/static/js/main.js",
             "samstag/templates/index.html",
+            "samstag/web/wsgi.py",
         ])
 
     def test_verifier_detects_a_modified_payload(self):

@@ -2,7 +2,7 @@
 from datetime import date
 from urllib.parse import urljoin
 
-from venue_adapters import clock, set_start, text
+from .venues import clock, set_start, text
 
 from .common import event_at
 

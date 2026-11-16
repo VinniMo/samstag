@@ -25,7 +25,7 @@ Au 1er novembre 2026, l’instantané public contrôlé contient 322 événement
 | Couche | Éléments principaux |
 |---|---|
 | Web | Flask, `samstag/web/`, `samstag/templates/`, `samstag/static/` |
-| Collecte | `samstag/collection/adapters/` (lecteurs par source ou format), `scraper.py`, autres modules `*_adapters.py`, worker et CLI |
+| Collecte | `samstag/collection/runner.py`, lecteurs dans `adapters/` et `parsers/`, worker, rapport et CLI dans `samstag/collection/` |
 | Données | SQLite via `samstag/storage/sqlite.py`; registres dans `data/` |
 | Exploitation | VPS Infomaniak, Gunicorn, Nginx, unités systemd documentées dans `deploy/infomaniak/` |
 

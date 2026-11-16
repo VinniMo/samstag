@@ -2,8 +2,9 @@
 import re
 from datetime import date
 
-from agenda import fold
-from venue_adapters import MONTHS, clock, set_start, text
+from samstag.domain.agenda import fold
+
+from .venues import MONTHS, clock, set_start, text
 
 from .common import event_at
 

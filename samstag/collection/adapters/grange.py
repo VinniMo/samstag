@@ -5,10 +5,11 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import fold
-from collection_result import CollectionResult
-from config import config
-from venue_adapters import clock, dotted_day, set_start, text
+from samstag.config import config
+from samstag.domain.agenda import fold
+
+from ..result import CollectionResult
+from .venues import clock, dotted_day, set_start, text
 
 from .common import event_at
 
@@ -73,7 +74,7 @@ def collect_grange(soup, url, fetch):
                         continue
                     seen.add(key)
                     event = event_at(title,target,target,'La Grange UNIL',kind,category)
-                    from source_registry import VENUES
+                    from ..registry import VENUES
                     venue = next(v for v in VENUES if v['id'] == 'L029')
                     event['municipality'] = venue['commune']
                     event['municipality_proof'] = venue.get('preuve_commune', '')

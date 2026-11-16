@@ -1,9 +1,10 @@
-"""Explain measured overlap, never a claim of exhaustive platform coverage."""
+"""Explain measured overlap without claiming exhaustive coverage."""
 from collections import defaultdict
 
-import db
-from collection_quality import assess, normalized
-from source_registry import source_for
+from samstag.domain.quality import assess, normalized
+from samstag.storage import sqlite as db
+
+from .registry import source_for
 
 
 def coverage():

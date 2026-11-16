@@ -1,9 +1,9 @@
 import unittest
 from datetime import datetime,timedelta
 from bs4 import BeautifulSoup
-from expanded_adapters import parse_jazzonze,collect_jazzonze
+from samstag.collection.adapters.expanded import collect_jazzonze, parse_jazzonze
 from samstag.collection.adapters.jazzonze import parse_jazzonze as packaged_parse_jazzonze, collect_jazzonze as packaged_collect_jazzonze
-from venue_adapters import MONTHS,TZ
+from samstag.collection.adapters.venues import MONTHS, TZ
 
 class JazzOnzeBetaTest(unittest.TestCase):
     def test_legacy_imports_are_packaged_adapters(self):

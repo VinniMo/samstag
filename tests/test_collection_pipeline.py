@@ -7,12 +7,15 @@ from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
-import agenda
-import collection_quality as quality
-import db
-import scraper
-from collection_result import CollectionResult
-from venue_adapters import parse_docks, parse_jumeaux, parse_tourisme, parse_dclub, parse_chorus, parse_bellevaux, set_start
+from samstag.collection import runner as scraper
+from samstag.collection.adapters.venues import (
+    collect_dclub, collect_venue, parse_bellevaux, parse_chorus, parse_dclub,
+    parse_docks, parse_jumeaux, parse_tourisme, set_start,
+)
+from samstag.collection.result import CollectionResult
+from samstag.domain import agenda
+from samstag.domain import quality
+from samstag.storage import sqlite as db
 from samstag.collection.adapters.dclub import parse_dclub as packaged_parse_dclub
 from samstag.collection.adapters.docks import parse_docks as packaged_parse_docks
 from samstag.collection.adapters.docks_romandie import collect_docks_romandie
@@ -28,26 +31,22 @@ def soup(html):
 
 
 class ReaderTest(unittest.TestCase):
-    def test_tourisme_legacy_import_uses_packaged_adapter(self):
+    def test_venue_dispatch_exports_named_tourisme_adapter(self):
         self.assertIs(parse_tourisme, packaged_parse_tourisme)
 
-    def test_jumeaux_chorus_bellevaux_legacy_imports_use_packaged_adapters(self):
+    def test_venue_dispatch_exports_named_programme_adapters(self):
         self.assertIs(parse_jumeaux, packaged_parse_jumeaux)
         self.assertIs(parse_chorus, packaged_parse_chorus)
         self.assertIs(parse_bellevaux, packaged_parse_bellevaux)
 
-    def test_docks_romandie_dclub_legacy_imports_use_packaged_adapters(self):
-        from venue_adapters import collect_dclub, collect_docks_romandie as legacy_collect_docks_romandie
-
+    def test_venue_dispatch_exports_docks_and_dclub_adapters(self):
         from samstag.collection.adapters.dclub import collect_dclub as packaged_collect_dclub
 
         self.assertIs(parse_docks, packaged_parse_docks)
         self.assertIs(parse_dclub, packaged_parse_dclub)
         self.assertIs(collect_dclub, packaged_collect_dclub)
-        self.assertIs(legacy_collect_docks_romandie, collect_docks_romandie)
 
     def test_docks_detail_failures_report_all_failed_and_partial_passes(self):
-        from venue_adapters import collect_venue
         day = datetime.now(agenda.TZ).date() + timedelta(days=3)
         urls = [f"https://www.docks.ch/evenement/concerts/{day:%Y%m%d}/test-{i}/" for i in (1, 2)]
         listing = soup("".join(f'<a href="{url}">Concert</a>' for url in urls))
@@ -69,8 +68,6 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual(partial.parse_status, "partial")
 
     def test_romandie_jsonld_keeps_doors_role_and_dj_classification(self):
-        from venue_adapters import collect_venue
-
         target = "https://leromandie.ch/event/test-event/"
         listing = soup(f'<a href="{target}">Événement</a>')
         detail = '''<script type="application/ld+json">{
@@ -275,7 +272,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual({s["status"] for s in db.source_status()}, {"ok","error"})
 
     def test_every_active_channel_gets_four_dimension_diagnostic(self):
-        from source_registry import active_sources
+        from samstag.collection.registry import active_sources
         with patch.object(scraper, "scrape_one", return_value=CollectionResult([], "synthetic")):
             scraper.scrape_sources()
         rows = db.source_run_diagnostics()
@@ -288,7 +285,6 @@ class PipelineTest(unittest.TestCase):
             self.assertIn(row["editorial_status"], {"automatic", "review_required"})
 
     def test_partial_or_malformed_snapshot_never_withdraws_missing_events(self):
-        from collection_result import CollectionResult
         url = "https://tacos-bar.ch/events"
         for result in [CollectionResult([], "synthetic", complete_snapshot=True, partial=True),
                        CollectionResult([None], "synthetic", complete_snapshot=True)]:
@@ -298,51 +294,52 @@ class PipelineTest(unittest.TestCase):
                 self.assertEqual(db.source_status()[0]["status"], "partial")
 
     def test_flask_returns_collected_events_and_source_automation_status(self):
-        import app
+        from samstag.web import routes
+        from samstag.web.app import create_app
         db.stage_collection(quality.assess(self.raw, "https://tacos-bar.ch/events"))
-        with patch.object(app, "maybe_refresh_from_scraper"):
-            client = app.create_app().test_client()
+        with patch.object(routes, "maybe_refresh_from_scraper"):
+            client = create_app().test_client()
             payload = client.get("/api/events").get_json()
             self.assertFalse(payload["demo"])
             self.assertEqual(payload["total"], 1)
             diagnostic = client.get("/api/sources").get_json()
-            from source_registry import SOURCES
+            from samstag.collection.registry import SOURCES
             self.assertEqual(len(diagnostic["sources"]), len(SOURCES))
             self.assertEqual(sum(not s["enabled"] for s in diagnostic["sources"]), 2)
             self.assertTrue(any(s["publication"] == "automatique après contrôles" for s in diagnostic["sources"]))
 
     def test_worker_reports_missing_and_partial_checks_and_lease_contention(self):
-        from collection_worker import run_cycle
+        from samstag.collection.worker import run_cycle
         with db.collection_lease() as acquired:
             self.assertTrue(acquired)
             with patch.object(scraper, 'scrape_sources') as collect:
                 self.assertEqual(run_cycle()['status'], 'skipped')
                 collect.assert_not_called()
-        with patch('source_registry.active_sources', return_value=[{'canal':'https://example.test/'}]), patch.object(scraper, 'scrape_sources', return_value=[]):
+        with patch('samstag.collection.registry.active_sources', return_value=[{'canal':'https://example.test/'}]), patch.object(scraper, 'scrape_sources', return_value=[]):
             self.assertEqual(run_cycle()['status'], 'degraded')
         def partial():
             db.log_scrape('scraper', 'https://example.test/', 'partial', 0, 'truncated')
             return []
-        with patch('source_registry.active_sources', return_value=[{'canal':'https://example.test/'}]), patch.object(scraper, 'scrape_sources', side_effect=partial):
+        with patch('samstag.collection.registry.active_sources', return_value=[{'canal':'https://example.test/'}]), patch.object(scraper, 'scrape_sources', side_effect=partial):
             self.assertEqual(run_cycle()['partial'], ['https://example.test/'])
 
     def test_health_distinguishes_never_collected_fresh_and_stale(self):
-        from collection_health import health
+        from samstag.collection.health import health
         source = {'id':'test','nom':'Test','canal':'https://example.test/','auto_publish':False}
-        with patch('collection_health.active_sources', return_value=[source]):
+        with patch('samstag.collection.health.active_sources', return_value=[source]):
             self.assertEqual(health()['states'], {'never_collected':1})
             db.log_scrape('scraper', source['canal'], 'empty', 0, 'calendar empty')
             self.assertEqual(health()['status'], 'ok')
             self.assertEqual(health(now=db.source_status()[0]['timestamp']+86401)['states'], {'stale':1})
 
     def test_health_separates_known_limit_from_new_incident(self):
-        from collection_health import health
+        from samstag.collection.health import health
         source = {'id':'test','nom':'Test','canal':'https://example.test/','auto_publish':False}
         run_id = db.start_collection_run(1)
         db.log_source_run(run_id, source['canal'], access_status='ok', parse_status='ok',
                           completeness_status='limited', editorial_status='review_required')
         db.finish_collection_run(run_id, 'ok')
-        with patch('collection_health.active_sources', return_value=[source]):
+        with patch('samstag.collection.health.active_sources', return_value=[source]):
             limited = health()
             self.assertEqual(limited['status'], 'ok')
             self.assertEqual(limited['states'], {'limited':1})

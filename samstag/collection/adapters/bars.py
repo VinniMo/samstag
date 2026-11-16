@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlparse
 
 import json5
 
-from agenda import TZ, fold
+from samstag.domain.agenda import TZ, fold
 
 
 def base_event(title, page_url, evidence_url):

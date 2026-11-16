@@ -11,17 +11,18 @@ import threading
 import time
 from datetime import datetime
 
-import scraper
-from agenda import TZ
-from config import config
+from samstag.config import config
+from samstag.domain.agenda import TZ
 from samstag.storage import sqlite as db
+
+from . import runner as scraper
 
 log = logging.getLogger("collection_worker")
 
 
 def run_cycle():
     """Distinguish a skipped lease from an executed, possibly degraded run."""
-    from source_registry import active_sources
+    from .registry import active_sources
     started = time.time()
     with db.collection_lease() as acquired:
         if not acquired:

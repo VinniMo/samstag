@@ -6,10 +6,11 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import TZ, fold
-from collection_result import CollectionResult
-from config import config
-from venue_adapters import clock, set_start, text
+from samstag.config import config
+from samstag.domain.agenda import TZ, fold
+
+from ..result import CollectionResult
+from .venues import clock, set_start, text
 
 from .common import event_at, french_day
 

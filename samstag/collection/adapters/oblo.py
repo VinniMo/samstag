@@ -4,8 +4,9 @@ import re
 from datetime import date
 from urllib.parse import urljoin, urlparse
 
-from venue_adapters import clock, set_start
-from agenda import fold
+from samstag.domain.agenda import fold
+
+from .venues import clock, set_start
 from .common import event_at
 
 

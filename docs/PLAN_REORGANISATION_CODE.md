@@ -1,12 +1,12 @@
 # Plan d’action — réorganisation du code Samstag
 
-**Préparé le 1er novembre 2026, actualisé le 16 novembre. Statut : R0 à R3 et agenda R4 fusionnés ; fin de R4 et R5 validées localement.**
+**Préparé le 1er novembre 2026, actualisé le 16 novembre. Statut : R0 à R3 et agenda R4 fusionnés ; R4 à R6 terminés localement.**
 
 ## Objectif pour vous
 
 Pouvoir retrouver un collecteur par son nom, distinguer le site des règles de publication et comprendre où intervenir. Le [guide du dossier](SE_REPERER.md) restera l’entrée simple ; ce document décrit les travaux techniques du troisième point.
 
-Les deux premières étapes de rangement sont faites : documentation accessible et archives regroupées. La plupart du code Python reste à la racine ; les lecteurs réorganisés de R1 et R2 sont maintenant dans `samstag/collection/adapters/`.
+Les deux premières étapes de rangement sont faites : documentation accessible et archives regroupées. Le code applicatif est désormais dans le paquet `samstag/`; seuls les lanceurs et outils d’exploitation utiles restent à la racine.
 
 ## Périmètre et ordre de départ
 
@@ -115,7 +115,7 @@ R1 à R6 ne nécessitent aucune modification du VPS. Pour R7, sauvegarder code e
 | R3 | Fusionné | [Lecteurs génériques et outils](audits/REORGANISATION_R3_OUTILS_COLLECTE_2026-11-16.md) extraits ; PR no 26 |
 | R4 | Terminé localement | [Règles de programme](audits/REORGANISATION_R4_AGENDA_2026-11-16.md) fusionnées ; [qualité](audits/REORGANISATION_R4_QUALITE_2026-11-16.md) et [stockage](audits/REORGANISATION_R4_STOCKAGE_2026-11-16.md) extraits ; 161 tests |
 | R5 | Terminé localement | [Application web](audits/REORGANISATION_R5_WEB_2026-11-16.md) séparée ; 162 tests et 85 E2E |
-| R6 | À faire | — |
+| R6 | Terminé localement | [Points d’entrée et retrait des relais](audits/REORGANISATION_R6_FINALISATION_2026-11-16.md) ; 162 tests, démarrage HTTP et 85 E2E |
 | R7 | À faire, autorisation requise | — |
 
-**Prochaine étape du plan : publier les sous-lots R4–R5 en attente, puis exécuter R6 dans un lot séparé.**
+**Prochaine étape du plan : publier les sous-lots locaux R4–R6 après autorisation GitHub, puis préparer R7 sans intervenir sur le VPS avant une autorisation de production distincte.**

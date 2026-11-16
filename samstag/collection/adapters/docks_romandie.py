@@ -7,9 +7,10 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import TZ, fold
-from collection_result import CollectionResult
-from config import config
+from samstag.config import config
+from samstag.domain.agenda import TZ, fold
+
+from ..result import CollectionResult
 
 from .docks import parse_docks
 
@@ -17,7 +18,8 @@ log = logging.getLogger(__name__)
 
 
 def collect_docks_romandie(soup, url, fetch):
-    from scraper import _extract_jsonld_events, FetchError
+    from ..http import FetchError
+    from ..parsers.jsonld import _extract_jsonld_events
 
     host = (urlparse(url).hostname or "").removeprefix("www.")
     if host not in {"docks.ch", "leromandie.ch"}:

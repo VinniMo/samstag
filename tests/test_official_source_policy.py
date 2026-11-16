@@ -2,8 +2,9 @@
 import unittest
 from datetime import datetime
 from bs4 import BeautifulSoup
-import collection_quality as quality
-import venue_adapters
+from samstag.collection.adapters import venues as venue_adapters
+from samstag.domain import quality
+from samstag.storage import sqlite as db
 from tests import test_collection_pipeline as pipeline
 
 
@@ -16,7 +17,6 @@ class OfficialSourcePolicyTest(unittest.TestCase):
                'url': source+'test/', 'evidence_url': source+'test/'}
         item = quality.assess(raw, source)
         self.assertEqual(item['reason'], 'official_source_required_for_covered_venue')
-        db = __import__('db')
         db.stage_collection(item)
         self.assertEqual(db.list_public_events(), [])
         # Existing approvals are revalidated too: no migration window leaks links.

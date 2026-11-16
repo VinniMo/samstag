@@ -106,7 +106,7 @@ def command_setup() -> None:
 
 
 def command_dev() -> None:
-    run([sys.executable, "app.py"], env=local_environment())
+    run([sys.executable, "-m", "samstag.web.app"], env=local_environment())
 
 
 def command_test() -> None:
@@ -133,7 +133,7 @@ def command_check() -> None:
 
 
 def command_report() -> None:
-    run([sys.executable, "collection_cli.py", "report"], env=local_environment())
+    run([sys.executable, "-m", "samstag.collection.cli", "report"], env=local_environment())
 
 
 def main() -> int:

@@ -4,7 +4,11 @@ from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
-from expanded_adapters import parse_folklor, parse_cityclub, parse_naftule, parse_boulimie, parse_arsenic, parse_mad_ticket, parse_pulloff, collect_grange, collect_lagenda, parse_lagenda, collect_expanded
+from samstag.collection.adapters.expanded import (
+    collect_expanded, collect_grange, collect_lagenda, parse_arsenic,
+    parse_boulimie, parse_cityclub, parse_folklor, parse_lagenda,
+    parse_mad_ticket, parse_naftule, parse_pulloff,
+)
 from samstag.collection.adapters.arsenic import parse_arsenic as packaged_parse_arsenic
 from samstag.collection.adapters.boulimie import parse_boulimie as packaged_parse_boulimie
 from samstag.collection.adapters.cityclub import parse_cityclub as packaged_parse_cityclub
@@ -14,7 +18,7 @@ from samstag.collection.adapters.pulloff import parse_pulloff as packaged_parse_
 from samstag.collection.adapters.folklor import parse_folklor as packaged_parse_folklor
 from samstag.collection.adapters.mad import parse_mad_ticket as packaged_parse_mad_ticket
 from samstag.collection.adapters.lagenda import collect_lagenda as packaged_collect_lagenda, parse_lagenda as packaged_parse_lagenda
-from collection_worker import serve
+from samstag.collection.worker import serve
 
 
 def soup(value):

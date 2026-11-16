@@ -11,7 +11,7 @@ from datetime import datetime
 from contextlib import contextmanager
 from typing import Iterator
 
-from config import config
+from samstag.config import config
 
 DB_PATH = config.DB_PATH
 
@@ -356,7 +356,7 @@ def clear_events() -> None:
 
 def stage_collection(item: dict) -> None:
     """Store each source's evidence and select the most authoritative fresh one."""
-    from source_registry import source_for
+    from samstag.collection.registry import source_for
     event = item["event"]
     with get_conn() as conn:
         conn.execute("""INSERT INTO collection_observations VALUES(?,?,?,?,?,?)
@@ -420,7 +420,7 @@ def duplicate_matches(active_only: bool = True) -> list[dict]:
 
 def apply_safe_duplicate_matches(report=None) -> dict:
     """Record only conservative L3 decisions; original items stay untouched."""
-    from collection_report import duplicate_candidates
+    from samstag.collection.report import duplicate_candidates
     report = duplicate_candidates() if report is None else report
     matched_groups = matched_records = 0
     with get_conn() as conn:
@@ -499,7 +499,7 @@ def reconcile_source_snapshot(source_url: str, seen_ids: set[str]) -> int:
 
 
 def approve_collection(event_id: str) -> None:
-    from collection_quality import publicly_visible
+    from samstag.domain.quality import publicly_visible
     item = next((i for i in collection_items() if i["event"]["id"] == event_id), None)
     if not item or item["status"] != "candidate":
         raise ValueError("Seul un candidat complet peut être validé.")
@@ -512,7 +512,7 @@ def approve_collection(event_id: str) -> None:
 
 
 def list_public_events() -> list[dict]:
-    from collection_quality import publicly_visible
+    from samstag.domain.quality import publicly_visible
     visible = {item["event"]["id"]: item for item in collection_items() if publicly_visible(item)}
     suppressed = set()
     extra_evidence = {}

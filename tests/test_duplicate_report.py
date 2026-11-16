@@ -5,10 +5,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import db
-import agenda
-import collection_quality as quality
-from collection_report import duplicate_candidates
+from samstag.collection.report import duplicate_candidates
+from samstag.domain import agenda
+from samstag.domain import quality
+from samstag.storage import sqlite as db
 from datetime import datetime, timedelta
 
 

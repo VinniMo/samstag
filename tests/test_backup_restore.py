@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import db
+from samstag.storage import sqlite as db
 from deploy.infomaniak.backup import create_backup, prune_backups
 from deploy.infomaniak.restore_check import restore_backup
 

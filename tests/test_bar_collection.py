@@ -5,15 +5,14 @@ import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
-import agenda
-import bar_adapters
-import collection_quality as quality
-import db
-import scraper
-from config import config
-from samstag.domain import quality as domain_quality
-from samstag.collection.adapters import bars as packaged_bars
+from samstag.collection import runner as scraper
+from samstag.collection.adapters import bars as bar_adapters
+from samstag.config import config
+from samstag.domain import agenda
+from samstag.domain import quality
 from samstag.storage import sqlite as storage_db
+
+db = storage_db
 
 NOW = datetime.fromisoformat("2026-10-16T12:00:00+02:00")
 
@@ -27,9 +26,6 @@ def event(**changes):
 
 
 class QualityTest(unittest.TestCase):
-    def test_legacy_import_shares_the_domain_module_state(self):
-        self.assertIs(quality, domain_quality)
-
     def assess(self, **changes):
         return quality.assess(event(**changes), "https://tacos-bar.ch/events", NOW)
 
@@ -77,13 +73,6 @@ class QualityTest(unittest.TestCase):
 
 
 class AdapterTest(unittest.TestCase):
-    def test_legacy_bar_imports_use_packaged_adapters(self):
-        self.assertIs(bar_adapters.base_event, packaged_bars.base_event)
-        self.assertIs(bar_adapters.tacos_array, packaged_bars.tacos_array)
-        self.assertIs(bar_adapters.parse_tacos, packaged_bars.parse_tacos)
-        self.assertIs(bar_adapters.parse_captain, packaged_bars.parse_captain)
-        self.assertIs(bar_adapters.collect_bar, packaged_bars.collect_bar)
-
     def test_tacos_preserves_explicit_atypical_source_time(self):
         raw = "window.TACOS_EVENTS=[{date:'2026-11-18',time:'20:26',title:'Test synthétique',tag:'Impro'}];"
         [row] = bar_adapters.parse_tacos(raw, "https://tacos-bar.ch/events", "https://tacos-bar.ch/events-data.js")
@@ -149,8 +138,7 @@ class PersistenceTest(unittest.TestCase):
         self.patch.stop()
         self.temp.cleanup()
 
-    def test_legacy_import_shares_the_storage_module_state(self):
-        self.assertIs(db, storage_db)
+    def test_db_path_patch_uses_the_packaged_storage_module(self):
         self.assertEqual(storage_db.DB_PATH, self.temp.name + "/test.db")
 
     def test_approval_changed_data_and_legacy_records(self):
@@ -176,9 +164,10 @@ class PersistenceTest(unittest.TestCase):
         self.assertEqual(db.list_public_events(), [])
 
     def test_flask_empty_response_contains_no_demo_or_legacy_events(self):
-        import app
-        with patch.object(app, "maybe_refresh_from_scraper"):
-            response = app.create_app().test_client().get("/api/events").get_json()
+        from samstag.web import routes
+        from samstag.web.app import create_app
+        with patch.object(routes, "maybe_refresh_from_scraper"):
+            response = create_app().test_client().get("/api/events").get_json()
         self.assertFalse(response["demo"])
         self.assertEqual(response["events"], [])
 

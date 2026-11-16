@@ -11,12 +11,13 @@ from datetime import datetime
 
 from flask import Flask, Response, jsonify, render_template, request
 
-from config import config
-from seed_data import build_demo_events
 from samstag.collection import runner as scraper
 from samstag.collection.registry import SOURCES
+from samstag.config import config
 from samstag.domain import agenda
 from samstag.storage import sqlite as db
+
+from .demo import build_demo_events
 
 logging.basicConfig(
     level=logging.INFO,
@@ -232,7 +233,7 @@ def register_routes(app: Flask) -> None:
 
     @app.route("/api/health")
     def api_health():
-        from collection_health import health
+        from samstag.collection.health import health
         collection = health()
         return jsonify({
             "status": collection["status"],

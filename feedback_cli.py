@@ -3,7 +3,7 @@ import argparse
 import json
 import sqlite3
 import datetime
-from config import config
+from samstag.config import config
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--limit',type=int,default=50)

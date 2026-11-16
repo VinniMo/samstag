@@ -35,9 +35,9 @@ def runtime_settings(environ=None):
     env.update(SAMSTAG_DB=str(Path(database).resolve()), FLASK_DEBUG='0',
                DEMO_ENABLED='0', COLLECTION_ON_VISIT='0', PYTHONUNBUFFERED='1')
     commands = {
-        'web': [sys.executable, '-m', 'gunicorn', 'app:app', '--bind', f'{host}:{port}',
+        'web': [sys.executable, '-m', 'gunicorn', 'samstag.web.wsgi:app', '--bind', f'{host}:{port}',
                 '--workers', str(workers), '--timeout', '60'],
-        'collection': [sys.executable, str(ROOT/'collection_worker.py'), '--interval', str(interval)],
+        'collection': [sys.executable, '-m', 'samstag.collection.worker', '--interval', str(interval)],
     }
     return env, commands, grace
 
@@ -104,7 +104,7 @@ def main():
                           'web_workers':int(env.get('WEB_WORKERS', '2')), 'stop_grace_seconds':grace}))
         return 0
     os.environ.update(env)
-    import db
+    from samstag.storage import sqlite as db
     Path(env['SAMSTAG_DB']).parent.mkdir(parents=True, exist_ok=True)
     db.init_db()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s: %(message)s')

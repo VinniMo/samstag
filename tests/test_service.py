@@ -11,6 +11,20 @@ from run_service import runtime_settings, supervise
 
 
 class ServiceTest(unittest.TestCase):
+    def test_packaged_config_keeps_default_database_at_project_root(self):
+        project_root = Path(__file__).resolve().parents[1]
+        environment = os.environ.copy()
+        environment.pop("SAMSTAG_DB", None)
+        result = subprocess.run(
+            [sys.executable, "-c", "from samstag.config import config; print(config.DB_PATH)"],
+            cwd=project_root,
+            env=environment,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(Path(result.stdout.strip()), project_root / "events.db")
+
     def test_importing_packaged_factory_does_not_initialize_database(self):
         with tempfile.TemporaryDirectory() as tmp:
             database = Path(tmp) / "import-only.sqlite3"
@@ -31,12 +45,14 @@ class ServiceTest(unittest.TestCase):
             env,commands,grace=runtime_settings({'SAMSTAG_DB':tmp+'/shared.sqlite3','DEMO_ENABLED':'1','FLASK_DEBUG':'1'})
             self.assertEqual([env[k] for k in ['DEMO_ENABLED','FLASK_DEBUG','COLLECTION_ON_VISIT']],['0','0','0'])
             self.assertEqual(set(commands),{'web','collection'})
+            self.assertIn('samstag.web.wsgi:app', commands['web'])
+            self.assertEqual(commands['collection'][1:3], ['-m', 'samstag.collection.worker'])
             self.assertIn('--interval',commands['collection'])
 
     def test_visit_refresh_is_disabled_with_managed_worker(self):
-        import app
-        with patch.object(app,'config',COLLECTION_ON_VISIT=False),patch.object(app.db,'last_scrape_time') as read:
-            app.maybe_refresh_from_scraper()
+        from samstag.web import routes
+        with patch.object(routes,'config',COLLECTION_ON_VISIT=False),patch.object(routes.db,'last_scrape_time') as read:
+            routes.maybe_refresh_from_scraper()
         read.assert_not_called()
 
     def test_child_failure_stops_the_sibling_process(self):

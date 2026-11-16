@@ -1,11 +1,14 @@
-"""Local collection / review, using SAMSTAG_DB (no Render integration)."""
+"""Local collection and review CLI using SAMSTAG_DB."""
 import argparse
 import json
 
-import db
-import scraper
-from config import config
-from source_registry import SOURCES
+from samstag.config import config
+from samstag.domain.agenda import TZ
+from samstag.storage import sqlite as db
+
+from . import runner as scraper
+from .registry import SOURCES
+from .report import coverage, duplicate_candidates
 
 
 def main():
@@ -33,8 +36,6 @@ def main():
     elif args.command == "report":
         from collections import Counter
         from datetime import datetime
-        from agenda import TZ
-        from collection_report import coverage, duplicate_candidates
         enabled_urls = {s["canal"] for s in SOURCES if s["enabled"]}
         statuses = db.source_status()
         print(json.dumps({"generated_at":datetime.now(TZ).isoformat(),

@@ -587,3 +587,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Template et ressources déplacés sous `samstag/` avec chemins Flask explicites ; empreintes du logo et des polices inchangées.
 - Trente-six tests ciblés, `make check` (162 tests), `make report` et les 85 E2E multi-navigateurs/mobile réussissent.
 - Aucun appel aux sources, base réelle, VPS, Render ou production modifiés. Suite : publier R4–R5, puis R6. Preuve : `docs/audits/REORGANISATION_R5_WEB_2026-11-16.md`.
+
+## 16 novembre 2026 — R6, finalisation locale
+
+- Configuration, CLI, rapport, santé, familles d’adaptateurs et données de démonstration utilisent désormais leurs chemins dans `samstag/`; scripts, tests, fixture E2E et préparation Infomaniak ont été migrés.
+- Les anciens relais Python applicatifs de la racine ont été supprimés. Le chemin SQLite par défaut reste `events.db` à la racine et les nouveaux tests empêchent sa dérive ainsi que le retour des anciens points d’entrée.
+- `make check` réussit avec 162 tests ; `make report`, les aides CLI/worker, la vérification de configuration du service et le démarrage HTTP local sont valides. `/api/health` répond 200 et les 85 E2E multi-navigateurs/mobile réussissent.
+- Aucun appel de source, base réelle, VPS, Render ou production modifiés. Les sous-lots R4–R6 restent locaux ; leur publication GitHub et toute livraison R7 nécessitent les autorisations correspondantes. Preuve : `docs/audits/REORGANISATION_R6_FINALISATION_2026-11-16.md`.

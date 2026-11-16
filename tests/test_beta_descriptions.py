@@ -1,6 +1,6 @@
 import unittest
 from bs4 import BeautifulSoup
-from expanded_adapters import parse_pulloff,parse_breche
+from samstag.collection.adapters.expanded import parse_breche, parse_pulloff
 
 class DescriptionTest(unittest.TestCase):
     def test_pulloff_does_not_mix_neighbour_exhibition(self):

@@ -5,12 +5,13 @@ from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
-from agenda import TZ
-from collection_quality import assess, venue_for
-from expanded_adapters import collect_grange, parse_pulloff
-from programme_adapters import collect_programme
+from samstag.collection.adapters.expanded import collect_grange, parse_pulloff
+from samstag.collection.adapters import programme
+from samstag.collection.adapters.programme import collect_programme
+from samstag.collection.registry import active_sources
+from samstag.domain.agenda import TZ
+from samstag.domain.quality import assess, venue_for
 from samstag.collection.adapters.vidy import parse_vidy, confirm_vidy, vidy_kind
-from source_registry import active_sources
 
 
 def soup(html):
@@ -37,12 +38,11 @@ def vidy_detail(sessions, genres=('Théâtre',)):
 
 
 class ProgrammeTest(unittest.TestCase):
-    def test_vidy_legacy_imports_share_the_packaged_implementation(self):
-        import programme_adapters as legacy
+    def test_programme_dispatch_uses_the_named_vidy_adapter(self):
         from samstag.collection.adapters import vidy
-        self.assertIs(legacy.parse_vidy, vidy.parse_vidy)
-        self.assertIs(legacy.confirm_vidy, vidy.confirm_vidy)
-        self.assertIs(legacy.VIDY_ROOMS, vidy.VIDY_ROOMS)
+        self.assertIs(programme.parse_vidy, vidy.parse_vidy)
+        self.assertIs(programme.confirm_vidy, vidy.confirm_vidy)
+        self.assertIs(programme.VIDY_ROOMS, vidy.VIDY_ROOMS)
 
     def test_dispatch_confirms_daytime_session_using_the_packaged_reader(self):
         class Clock(datetime):
@@ -89,7 +89,7 @@ class ProgrammeTest(unittest.TestCase):
             self.assertEqual(assess(result.events[0], 'https://www.vidy.ch/fr/calendrier/', now)['status'], expected)
 
     def test_vidy_failed_detail_cannot_publish_an_unconfirmed_calendar_row(self):
-        from scraper import FetchError
+        from samstag.collection.http import FetchError
         result=parse_vidy(vidy_page([vidy_row()]),'https://www.vidy.ch/fr/calendrier/')
         result=confirm_vidy(result,Mock(side_effect=FetchError('synthetic outage')),datetime(2026,10,17,tzinfo=TZ))
         self.assertFalse(result.events[0]['detail_confirmed'])

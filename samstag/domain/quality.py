@@ -5,8 +5,8 @@ from datetime import datetime, timedelta
 from urllib.parse import urlparse
 
 from .agenda import TZ, fold
-from config import config
-from source_registry import VENUES, SOURCES, source_for
+from samstag.collection.registry import VENUES, SOURCES, source_for
+from samstag.config import config
 
 MUNICIPALITIES = {"lausanne", "pully", "prilly", "renens", "ecublens", "chavannes pres renens",
                   "crissier", "bussigny", "saint sulpice", "st sulpice", "epalinges", "le mont sur lausanne"}

@@ -18,7 +18,7 @@ except ImportError:  # Direct execution from this directory.
 
 
 ROOT_FILES = {"requirements.lock", "requirements.txt"}
-RUNTIME_PREFIXES = ("data/", "samstag/", "static/", "templates/")
+RUNTIME_PREFIXES = ("data/", "samstag/")
 DEPLOY_FILES = {
     "deploy/infomaniak/backup.py",
     "deploy/infomaniak/restore_check.py",

@@ -3,7 +3,7 @@ from unittest.mock import Mock
 
 from bs4 import BeautifulSoup
 
-from expanded_adapters import collect_expanded, parse_breche, parse_oblo
+from samstag.collection.adapters.expanded import collect_expanded, parse_breche, parse_oblo
 from samstag.collection.adapters.breche import parse_breche as packaged_parse_breche
 from samstag.collection.adapters.oblo import parse_oblo as packaged_parse_oblo
 

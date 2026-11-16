@@ -5,9 +5,10 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from agenda import fold
-from bar_adapters import base_event
-from venue_adapters import clock, dotted_day, set_start, text
+from samstag.domain.agenda import fold
+
+from .bars import base_event
+from .venues import clock, dotted_day, set_start, text
 
 
 def parse_jumeaux(soup, url):

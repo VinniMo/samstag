@@ -4,9 +4,10 @@ import re
 from datetime import date, timedelta
 from urllib.parse import urljoin, urlparse
 
-from agenda import fold
-from bar_adapters import base_event
-from venue_adapters import MONTHS, clock, set_start, text
+from samstag.domain.agenda import fold
+
+from .bars import base_event
+from .venues import MONTHS, clock, set_start, text
 
 
 def parse_bellevaux(soup, url):

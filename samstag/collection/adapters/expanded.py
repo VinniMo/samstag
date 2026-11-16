@@ -1,4 +1,4 @@
-"""Additional official programmes, read without executing remote JavaScript.
+"""Additional official programme dispatch without remote JavaScript.
 
 Dates come from explicit programme fields, never publication timestamps.
 Missing times remain missing and are kept out of the public programme.
@@ -8,9 +8,10 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import fold
-from config import config
-from collection_result import CollectionResult
+from samstag.config import config
+from samstag.domain.agenda import fold
+
+from ..result import CollectionResult
 
 
 # Compatibility import during the incremental package migration. The dispatch

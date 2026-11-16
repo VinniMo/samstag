@@ -1,8 +1,9 @@
-"""Application configuration loaded from environment variables."""
+"""Samstag configuration loaded from environment variables."""
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -19,7 +20,7 @@ class Config:
 
     DB_PATH: str = os.environ.get(
         "SAMSTAG_DB",
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "events.db"),
+        str(Path(__file__).resolve().parent.parent / "events.db"),
     )
 
     SCRAPE_INTERVAL_SECONDS: int = int(os.environ.get("SCRAPE_INTERVAL", "3600"))
@@ -90,7 +91,7 @@ class Config:
     @property
     def SCRAPE_SOURCES(self) -> tuple[str, ...]:
         """Qualified channels from the consolidated nightlife inventory."""
-        from source_registry import active_sources
+        from samstag.collection.registry import active_sources
         return tuple(row["canal"] for row in active_sources())
 
     CATEGORIES: tuple[str, ...] = (

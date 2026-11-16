@@ -1,7 +1,7 @@
 """Official programme cards for Folklor."""
 from urllib.parse import urljoin
 
-from venue_adapters import clock, dotted_day, set_start, text
+from .venues import clock, dotted_day, set_start, text
 
 from .common import event_at
 

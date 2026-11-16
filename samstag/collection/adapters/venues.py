@@ -1,9 +1,9 @@
-"""Site-specific readers, based on inspected public programme pages."""
+"""Venue dispatch and shared parsing helpers."""
 import re
 from datetime import date, datetime, time, timezone
 from urllib.parse import urlparse
 
-from agenda import TZ
+from samstag.domain.agenda import TZ
 
 MONTHS = {name: index for index, name in enumerate([
     "janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"], 1)}

@@ -4,10 +4,10 @@ import json
 import re
 from datetime import datetime, time, timedelta
 
-from agenda import TZ, fold
+from samstag.domain.agenda import TZ, fold
 
 from .bars import base_event
-from venue_adapters import clock, dotted_day, metadata, set_start, text
+from .venues import clock, dotted_day, metadata, set_start, text
 
 
 def parse_tourisme(soup, url):

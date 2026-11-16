@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
-from config import config
+from samstag.config import config
 from samstag.storage import sqlite as db
 
 from .http import FetchError, _fetch
@@ -55,11 +55,11 @@ def scrape_one(url: str) -> tuple[list[dict], str] | CollectionResult:
         return parse_ics(text, url), "ical"
 
     soup = BeautifulSoup(text, "lxml")
-    from venue_adapters import collect_venue
-    from bar_adapters import collect_bar
-    from hango_adapter import collect_hango
-    from expanded_adapters import collect_expanded
-    from programme_adapters import collect_programme
+    from .adapters.bars import collect_bar
+    from .adapters.expanded import collect_expanded
+    from .adapters.hango import collect_hango
+    from .adapters.programme import collect_programme
+    from .adapters.venues import collect_venue
     try:
         specialized = collect_programme(url, soup, _fetch)
         if specialized is None:
@@ -94,7 +94,7 @@ def scrape_one(url: str) -> tuple[list[dict], str] | CollectionResult:
             if structured:
                 found.extend(structured)
             elif (urlparse(link).hostname or "").endswith("lausanne-tourisme.ch"):
-                from venue_adapters import parse_tourisme
+                from .adapters.tourisme import parse_tourisme
                 try:
                     event = parse_tourisme(page, link)
                     if event:
@@ -112,8 +112,8 @@ def scrape_one(url: str) -> tuple[list[dict], str] | CollectionResult:
 
 def scrape_sources(sources: Iterable[str] | None = None, run_id: str | None = None) -> list[dict]:
     """Scrape every source URL and return a deduplicated list of events."""
-    from collection_quality import assess
-    from source_registry import source_for
+    from samstag.domain.quality import assess
+    from .registry import source_for
     sources = tuple(dict.fromkeys(config.SCRAPE_SOURCES if sources is None else sources))
     aggregated: dict[str, dict] = {}
     own_run = run_id is None

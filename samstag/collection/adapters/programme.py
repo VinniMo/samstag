@@ -1,15 +1,16 @@
-"""Public programmes inspected in October 2026; incomplete facts stay in review."""
+"""Public programme dispatch; incomplete facts stay in review."""
 import json
 import re
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import fold, TZ
-from bar_adapters import base_event
-from collection_result import CollectionResult
-from config import config
-from venue_adapters import dotted_day
+from samstag.config import config
+from samstag.domain.agenda import TZ, fold
+
+from ..result import CollectionResult
+from .bars import base_event
+from .venues import dotted_day
 
 
 # Compatibility imports during the incremental package migration.
@@ -24,7 +25,7 @@ def collect_programme(url, soup, fetch):
     if host == 'app.hango.ch' and urlparse(url).path.startswith('/venues/'):
         # Follow only public event cards on the configured venue page. This
         # reader uses no widget key or private endpoint.
-        from scraper import _normalize_jsonld, _jsonld_items, _is_event
+        from ..parsers.jsonld import _is_event, _jsonld_items, _normalize_jsonld
         targets = list(dict.fromkeys(urljoin(url, a['href']) for a in soup.select('a[href]')
                                      if re.fullmatch(r'/events/[^/]+', urlparse(a['href']).path)
                                      and urlparse(urljoin(url, a['href'])).hostname == host))

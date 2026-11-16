@@ -6,7 +6,7 @@ import json
 import unittest
 from unittest import mock
 
-import scraper
+from samstag.collection import runner as scraper
 
 LISTING = """<html><body>
 <a href="/fr/evenement/midweek-jazz-jam/">Midweek Jazz Jam</a>

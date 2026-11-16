@@ -1,4 +1,4 @@
-"""Demonstration dataset for Lausanne Samstag.
+"""Fictional demonstration dataset for Samstag.
 
 Every event here is fictional. It is used only when live collection returns
 nothing (offline previews, sandboxes, CI) and the interface labels it as

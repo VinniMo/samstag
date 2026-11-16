@@ -1,7 +1,7 @@
 """HTTP client for programme sources."""
 import requests
 
-from config import config
+from samstag.config import config
 
 
 class FetchError(Exception):

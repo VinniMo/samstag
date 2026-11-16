@@ -7,10 +7,11 @@ from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import TZ
-from collection_quality import normalized
-from collection_result import CollectionResult
-from source_registry import VENUES, source_for
+from samstag.domain.agenda import TZ
+from samstag.domain.quality import normalized
+
+from ..registry import VENUES, source_for
+from ..result import CollectionResult
 
 from .bars import base_event
 

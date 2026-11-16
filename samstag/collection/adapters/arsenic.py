@@ -4,8 +4,9 @@ import re
 from datetime import datetime
 from html import unescape
 
-from agenda import fold
-from venue_adapters import set_start
+from samstag.domain.agenda import fold
+
+from .venues import set_start
 
 from .common import event_at
 

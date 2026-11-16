@@ -4,9 +4,9 @@ from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
-from hango_adapter import collect_hango, parse_events
+from samstag.collection.adapters.hango import collect_hango, parse_events
 from samstag.collection.adapters.hango import collect_hango as packaged_collect_hango, parse_events as packaged_parse_events
-from source_registry import VENUES, source_for
+from samstag.collection.registry import VENUES, source_for
 
 SOURCE = source_for("https://etoileblanche.ch/")
 VENUE = next(v for v in VENUES if v["id"] == "B007")

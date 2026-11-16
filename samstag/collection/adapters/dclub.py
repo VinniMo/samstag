@@ -8,11 +8,12 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import TZ, fold
-from bar_adapters import base_event
-from collection_result import CollectionResult
-from config import config
-from venue_adapters import MONTHS, clock, set_start, text
+from samstag.config import config
+from samstag.domain.agenda import TZ, fold
+
+from ..result import CollectionResult
+from .bars import base_event
+from .venues import MONTHS, clock, set_start, text
 
 log = logging.getLogger(__name__)
 

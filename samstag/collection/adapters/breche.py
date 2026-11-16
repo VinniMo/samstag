@@ -2,8 +2,9 @@
 
 import re
 
-from venue_adapters import clock, dotted_day, set_start, text
-from agenda import fold
+from samstag.domain.agenda import fold
+
+from .venues import clock, dotted_day, set_start, text
 from .common import event_at
 
 

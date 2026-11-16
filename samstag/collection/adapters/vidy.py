@@ -9,11 +9,12 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
-from agenda import fold, TZ
-from bar_adapters import base_event
-from collection_result import CollectionResult
-from config import config
-from venue_adapters import set_start, clock
+from samstag.config import config
+from samstag.domain.agenda import TZ, fold
+
+from ..result import CollectionResult
+from .bars import base_event
+from .venues import clock, set_start
 
 
 VIDY_ROOMS = {'Salle 17, Le Pavillon', 'Salle 64, Charles Apothéloz',
@@ -52,7 +53,7 @@ def vidy_blocks(soup):
 
 
 def confirm_vidy(result, fetch, now=None):
-    from scraper import FetchError
+    from ..http import FetchError
     now = now or datetime.now(TZ)
     eligible = []
     for event in result.events:
@@ -82,7 +83,7 @@ def confirm_vidy(result, fetch, now=None):
             # Some single screenings publish the session only in the header,
             # rather than duplicating it in the ticket schedule section.
             if not sessions:
-                from expanded_adapters import french_day
+                from .common import french_day
                 label = BeautifulSoup(meta.get('dates') or '', 'lxml').get_text(' ', strip=True)
                 match = re.fullmatch(r'Le\s+(\d{1,2}(?:er)?\s+\w+\s+\d{4})\s*•\s*(\d{1,2}:\d{2})', label, re.I)
                 day = french_day(match[1]) if match else None

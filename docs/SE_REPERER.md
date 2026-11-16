@@ -13,7 +13,7 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 | `data/` | listes des lieux, bars et sources | pour savoir ce qui est recensé |
 | `samstag/templates/` et `samstag/static/` | page, textes, styles, images et interactions | pour comprendre l’interface |
 | `samstag/collection/adapters/` | collecteurs déjà réorganisés, de Vidy aux agrégateurs | pour trouver leur implémentation |
-| fichiers Python à la racine | reste du moteur, migration progressive | pour les modifications techniques |
+| lanceurs Python à la racine | supervision et outils d’exploitation | pour démarrer ou administrer le service |
 | `tests/` | vérifications du moteur | pour contrôler les règles et collecteurs |
 | `e2e/` | parcours automatiques dans un navigateur | pour vérifier l’utilisation du site |
 | `deploy/infomaniak/` | installation et exploitation du serveur | lors d’une livraison autorisée |
@@ -21,16 +21,16 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 
 ## Les fichiers techniques, en langage simple
 
-- `samstag/web/app.py` crée l'application sans effet de bord à l'import ; `routes.py`, `feedback.py` et `wsgi.py` séparent routes, retours et instance servie. `app.py` reste le point d'entrée historique compatible.
-- `samstag/domain/agenda.py` classe les sorties par période, avec `agenda.py` comme import historique compatible.
+- `samstag/web/app.py` crée l'application sans effet de bord à l'import ; `routes.py`, `feedback.py` et `wsgi.py` séparent routes, retours et instance servie.
+- `samstag/domain/agenda.py` classe les sorties par période.
 - `samstag/collection/runner.py` organise la collecte. Le dossier `adapters/` contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
-- `samstag/domain/quality.py` vérifie si une sortie peut être publiée ; `collection_quality.py` reste l'import historique compatible.
-- `samstag/storage/sqlite.py` conserve les données ; `db.py` reste l'import historique compatible. `samstag/collection/registry.py` lit les registres de `data/`.
-- `samstag/collection/worker.py` répète la collecte. La commande `collection_worker.py` reste disponible et `run_service.py` supervise le site et le worker.
-- `samstag/web/feedback.py` et `feedback_cli.py` gèrent les retours des utilisateurs ; `feedback.py` reste l'import historique compatible.
+- `samstag/domain/quality.py` vérifie si une sortie peut être publiée.
+- `samstag/storage/sqlite.py` conserve les données ; `samstag/collection/registry.py` lit les registres de `data/`.
+- `samstag/collection/worker.py` répète la collecte ; `run_service.py` supervise le site et le worker via leurs points d'entrée empaquetés.
+- `samstag/web/feedback.py` et `feedback_cli.py` gèrent les retours des utilisateurs.
 - `PRODUCT.md` décrit le produit ; `DESIGN.md` documente son apparence ; `AGENTS.md` donne les consignes de travail.
 
-Les noms techniques historiques sont conservés pour éviter de casser le fonctionnement. Les lecteurs, les outils de collecte, le domaine, le stockage et le web ont été déplacés jusqu'à R5 ; les anciens modules gardent temporairement les imports compatibles.
+Les lecteurs, les outils de collecte, le domaine, le stockage, la configuration et le web sont maintenant dans le paquet `samstag`. Les anciens relais Python de la racine ont été retirés en R6 après migration de leurs consommateurs.
 
 ## Dossiers masqués : généralement rien à faire
 
@@ -49,7 +49,7 @@ Les sauvegardes serveur ne sont pas gérées depuis ce guide. Voir [Exploitation
 
 ## La vision d’ensemble proposée
 
-Le rangement documentaire est en place. Le paquet `samstag/` contient maintenant les couches collection, domaine, stockage et web jusqu'à R5.
+Le rangement documentaire est en place. Le paquet `samstag/` contient les couches configuration, collection, domaine, stockage et web après R6.
 
 ```text
 Samstag/
@@ -66,7 +66,7 @@ Samstag/
 │   ├── PASSATION_PROJET.md ← journal des sessions
 │   ├── audits/           ← constats et mesures datés
 │   └── archives/         ← anciens bilans et diagnostics
-├── samstag/              ← créé ; plusieurs lecteurs nommés déjà déplacés
+├── samstag/              ← paquet applicatif et points d’entrée courants
 │   ├── web/              ← pages et API
 │   ├── collection/       ← moteur et collecteurs par source
 │   ├── domain/           ← règles des événements et périodes
@@ -80,6 +80,6 @@ Samstag/
 └── .artifacts/           ← résultats temporaires, ignorés par Git
 ```
 
-Les trois étapes conseillées : rendre la documentation lisible, nettoyer seulement ce qui est confirmé inutile, puis réorganiser progressivement le code avec des tests à chaque déplacement. La réorganisation a atteint R5 localement.
+Les trois étapes conseillées étaient : rendre la documentation lisible, nettoyer seulement ce qui est confirmé inutile, puis réorganiser progressivement le code avec des tests à chaque déplacement. La réorganisation locale R0–R6 est terminée.
 
-Le [plan d’action de réorganisation du code](PLAN_REORGANISATION_CODE.md) détaille le troisième point : étapes R0 à R7, fichiers à déplacer, tests et livraison séparée. R6 doit maintenant faire adopter les nouveaux chemins aux commandes et retirer les relais devenus inutiles.
+Le [plan d’action de réorganisation du code](PLAN_REORGANISATION_CODE.md) détaille le troisième point : étapes R0 à R7, fichiers déplacés, tests et livraison séparée. R7 reste une livraison distincte, soumise à autorisation explicite.

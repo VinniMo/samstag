@@ -3,15 +3,15 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-import app
-import db
+from samstag.storage import sqlite as db
+from samstag.web.app import create_app
 
 class FeedbackTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.patch = patch.object(db, 'DB_PATH', str(Path(self.tmp.name)/'feedback.sqlite3'))
         self.patch.start()
-        self.web = app.create_app()
+        self.web = create_app()
         self.web.config['TESTING'] = True
         self.client = self.web.test_client()
         self.token = self.client.get('/api/feedback/token').json['token']

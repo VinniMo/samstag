@@ -8,6 +8,8 @@ from pathlib import Path
 from flask import Flask
 from flask_cors import CORS
 
+from samstag.config import config
+
 from .feedback import feedback, init_feedback
 from .routes import bootstrap_database, register_routes
 
@@ -45,3 +47,12 @@ def create_app() -> Flask:
     app.register_blueprint(feedback)
     register_routes(app)
     return app
+
+
+def main() -> None:
+    """Run the local development server."""
+    create_app().run(host=config.HOST, port=config.PORT, debug=config.DEBUG)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,9 +1,10 @@
-"""Actionable collection health, separate from web-process availability."""
+"""Actionable collection health, separate from web availability."""
 import time
 from collections import Counter
 
-import db
-from source_registry import SOURCES, active_sources
+from samstag.storage import sqlite as db
+
+from .registry import SOURCES, active_sources
 
 
 def health(now=None):

@@ -1,7 +1,7 @@
 """Regressions from the official Cat Power page inspected for the beta."""
 import unittest
 from bs4 import BeautifulSoup
-from venue_adapters import parse_docks
+from samstag.collection.adapters.venues import parse_docks
 
 class DocksBetaTest(unittest.TestCase):
     def page(self, alert='', prose=''):

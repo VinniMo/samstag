@@ -6,8 +6,8 @@ import json
 import time
 from pathlib import Path
 
-import db
-from collection_health import health
+from samstag.collection.health import health
+from samstag.storage import sqlite as db
 from deploy.infomaniak.backup import DEFAULT_BACKUP_DIR
 
 SOURCE_WARNING_SECONDS = 18 * 3600

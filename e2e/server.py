@@ -22,11 +22,12 @@ class ProductClock(datetime):
     @classmethod
     def now(cls,tz=None):
         return fixed.astimezone(tz) if tz else fixed.replace(tzinfo=None)
-import agenda,collection_quality
+from samstag.domain import agenda, quality
 agenda.datetime=ProductClock
-collection_quality.datetime=ProductClock
-from app import app
-import db
+quality.datetime=ProductClock
+from samstag.storage import sqlite as db
+from samstag.web.app import create_app
+app = create_app()
 with db.get_conn() as conn:
     for e in snapshot['events']['events']:
         conn.execute('INSERT INTO collection_items(id,payload,status,reason,evidence_urls) VALUES(?,?,?,?,?)',

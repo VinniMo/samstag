@@ -5,7 +5,7 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup, Tag
 
-from config import config
+from samstag.config import config
 from .common import LOCAL_TZ, _gen_id, categorize
 
 
@@ -21,7 +21,7 @@ def _detail_links(soup: BeautifulSoup, page_url: str, pattern: str) -> list[str]
     # Tourism listings are not necessarily chronological. Prefer cards with
     # explicit dates in the current horizon, keeping unknown dates behind them.
     if "lausanne-tourisme.ch" in host:
-        from venue_adapters import dotted_day
+        from ..adapters.venues import dotted_day
         dates = {}
         for anchor in soup.select("a[href]"):
             target = urljoin(page_url, anchor["href"]).split("#")[0]

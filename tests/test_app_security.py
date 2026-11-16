@@ -5,8 +5,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import app
-import db
+from samstag.storage import sqlite as db
+from samstag.web import routes as web_routes
+from samstag.web.app import create_app
 
 
 class ManualRefreshSecurityTest(unittest.TestCase):
@@ -27,12 +28,12 @@ class ManualRefreshSecurityTest(unittest.TestCase):
             "BASIC_AUTH_PASS": "",
         }
         with patch.dict(os.environ, environment):
-            web = app.create_app()
+            web = create_app()
         web.config["TESTING"] = True
         return web.test_client()
 
     def test_manual_refresh_is_disabled_by_default(self):
-        with patch.object(app.scraper, "refresh_database") as refresh:
+        with patch.object(web_routes.scraper, "refresh_database") as refresh:
             client = self.client()
             self.assertEqual(client.post("/api/refresh").status_code, 404)
             self.assertEqual(client.get("/api/refresh").status_code, 405)
@@ -40,7 +41,7 @@ class ManualRefreshSecurityTest(unittest.TestCase):
 
     def test_enabled_route_rejects_missing_short_or_wrong_secret(self):
         valid = "v" * 32
-        with patch.object(app.scraper, "refresh_database") as refresh:
+        with patch.object(web_routes.scraper, "refresh_database") as refresh:
             self.assertEqual(self.client(enabled="1").post("/api/refresh").status_code, 404)
             self.assertEqual(
                 self.client(enabled="1", token="short").post(
@@ -58,7 +59,7 @@ class ManualRefreshSecurityTest(unittest.TestCase):
 
     def test_enabled_route_accepts_only_the_dedicated_secret(self):
         valid = "v" * 32
-        with patch.object(app.scraper, "refresh_database", return_value=3) as refresh:
+        with patch.object(web_routes.scraper, "refresh_database", return_value=3) as refresh:
             response = self.client(enabled="1", token=valid).post(
                 "/api/refresh", headers={"X-Samstag-Refresh-Token": valid}
             )
