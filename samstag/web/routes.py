@@ -9,7 +9,7 @@ import time
 from collections import Counter
 from datetime import datetime
 
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, abort, jsonify, render_template, request, url_for
 
 from samstag.collection import runner as scraper
 from samstag.collection.registry import SOURCES
@@ -20,6 +20,7 @@ from samstag.storage import sqlite as db
 from .demo import build_demo_events
 from .http_delivery import prepare_events_response
 from .public_api import API_VERSION, public_programme
+from .social import event_social_metadata
 
 logging.basicConfig(
     level=logging.INFO,
@@ -122,7 +123,31 @@ def register_routes(app: Flask) -> None:
 
     @app.route("/")
     def index() -> str:
-        return render_template("index.html")
+        return render_template(
+            "index.html",
+            page_title="samstag · Les sorties à Lausanne",
+            page_description="Que faire à Lausanne aujourd’hui, demain ou ce week-end : concerts, soirées, scène, cinéma, expos.",
+            canonical_url=url_for("index", _external=True),
+            social_image="",
+        )
+
+    @app.route("/events/<event_id>")
+    def event_page(event_id: str) -> str:
+        ensure_demo_events()
+        events = db.list_public_events()
+        if config.DEMO_ENABLED and not events:
+            events = [e for e in db.list_all_events() if e["source"] == DEMO_SOURCE]
+        event = next((event for event in events if event.get("id") == event_id), None)
+        if event is None:
+            abort(404)
+        metadata = event_social_metadata(event)
+        return render_template(
+            "index.html",
+            page_title=metadata["title"],
+            page_description=metadata["description"],
+            canonical_url=url_for("event_page", event_id=event_id, _external=True),
+            social_image=metadata["image"],
+        )
 
     @app.route("/api/events")
     def api_events():

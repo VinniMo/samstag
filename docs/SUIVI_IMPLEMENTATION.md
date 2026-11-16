@@ -12,7 +12,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
 | L5 — Architecture interne | Codex | Terminé localement ; R4–R7 non publiés | Publication GitHub et livraison R7 séparées après autorisation | Contrats aux trois frontières, 178 tests et 85 E2E le 16 novembre 2026 |
-| L6 — Produit et performance | Codex | L6.1–L6.5 terminés localement | L6.6 : URL partageables et métadonnées sociales | « Plus tard » −84 % de DOM initial, 189 tests et 95 E2E |
+| L6 — Produit et performance | Codex | L6.1–L6.6 terminés localement | L6.7 : `robots.txt` et sitemap après revue du modèle d’URL | URL événement et métadonnées sociales, 196 tests et 100 E2E |
 
 ## En cours
 
@@ -83,6 +83,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | 2026-11-16 | L6.3 compression et cache HTTP | gzip négocié, `ETag`, `304`, cache 60 s ; 189 tests et 85 E2E | −75,9 % sur réponse fixture ; Nginx et production non modifiés |
 | 2026-11-16 | L6.4 retour sur onglet ancien | Seuil 5 min, actualisation silencieuse, panne bornée ; 189 tests et 90 E2E | Aucun cycle périodique ni collecte déclenchée côté client |
 | 2026-11-16 | L6.5 chargement progressif « Plus tard » | 7 journées par bloc, focus et recherche globale ; 189 tests et 95 E2E | −84 % d'occurrences dans le DOM initial de cette période |
+| 2026-11-16 | L6.6 URL événement et métadonnées sociales | `/events/<id>`, partage, canonique, Open Graph/Twitter et retrait borné ; 196 tests et 100 E2E | Local uniquement ; pas de validation par un robot social réel ni de livraison |
 | 2026-11-10 | L5/R2 Naftule–Boulimie : deux lecteurs et aides minimales extraits | Imports identiques ; six scénarios ciblés ; `make check` avec 139 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
 | 2026-11-10 | L5/R2 Arsenic : lecteur JavaScript public extrait | Import identique ; trois scénarios ciblés ; `make check` avec 142 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
 | 2026-11-10 | L5/R2 Grange–Pulloff : deux lecteurs extraits | Imports identiques ; sept scénarios ciblés ; `make check` avec 143 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |

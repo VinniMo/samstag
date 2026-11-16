@@ -409,7 +409,7 @@
             state.status = 'ready';
             state.loadedAt = Date.now();
             render();
-            openFromHash();
+            openFromLocation();
         } catch (err) {
             if (err.name === 'AbortError') return;
             // A background refresh must not replace a usable programme with an
@@ -486,8 +486,8 @@
             if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
         });
         dialog.addEventListener('close', () => {
-            if (dialog.id === 'event-sheet' && location.hash.startsWith('#e=')) {
-                history.replaceState(null, '', location.pathname + location.search);
+            if (dialog.id === 'event-sheet' && (/^\/events\//.test(location.pathname) || location.hash.startsWith('#e='))) {
+                history.replaceState(null, '', '/');
             }
             const back = returnFocus && document.contains(returnFocus) ? returnFocus : null;
             const id = dialog.dataset.eventId;
@@ -613,24 +613,40 @@
         eventSheet.scrollTop = 0;
     }
 
-    function openEvent(id, trigger = null) {
+    function openEvent(id, trigger = null, updateUrl = true) {
         const evt = state.byId.get(id);
-        if (!evt) return;
+        if (!evt) return false;
         renderEventSheet(evt);
-        if (location.hash !== `#e=${id}`) history.replaceState(null, '', `#e=${encodeURIComponent(id)}`);
+        const path = `/events/${encodeURIComponent(id)}`;
+        if (updateUrl && location.pathname !== path) history.replaceState(null, '', path);
         if (!eventSheet.open) openSheet(eventSheet, trigger);
+        return true;
     }
 
-    function openFromHash() {
+    function openFromLocation() {
+        const path = location.pathname.match(/^\/events\/([^/]+)\/?$/);
+        if (path) {
+            const id = decodeURIComponent(path[1]);
+            if (!state.byId.has(id)) {
+                if (eventSheet.open) eventSheet.close();
+                else history.replaceState(null, '', '/');
+                toast('Cette sortie n’est plus disponible');
+                return;
+            }
+            if (!eventSheet.open || eventSheet.dataset.eventId !== id) openEvent(id, null, false);
+            return;
+        }
         const m = location.hash.match(/^#e=(.+)$/);
         if (m) {
             const id = decodeURIComponent(m[1]);
-            if (!eventSheet.open || eventSheet.dataset.eventId !== id) openEvent(id);
+            if (!eventSheet.open || eventSheet.dataset.eventId !== id) openEvent(id, null, false);
+            return;
         }
+        if (eventSheet.open) eventSheet.close();
     }
 
     async function share(evt) {
-        const url = `${location.origin}${location.pathname}#e=${encodeURIComponent(evt.id)}`;
+        const url = `${location.origin}/events/${encodeURIComponent(evt.id)}`;
         const when = evt.date ? `${dayLabel(evt.date)}${evt.time ? ` · ${evt.time_role === 'doors' ? 'portes à' : 'à'} ${evt.time}` : ''}` : '';
         const text = [evt.title, [when, hasVenue(evt) ? evt.location : ''].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
         if (navigator.share) {
@@ -825,7 +841,8 @@
         if (card) openEvent(card.dataset.id, card);
     });
 
-    window.addEventListener('hashchange', openFromHash);
+    window.addEventListener('hashchange', openFromLocation);
+    window.addEventListener('popstate', openFromLocation);
 
     // ---------- Toast ----------
 

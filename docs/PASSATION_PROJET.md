@@ -1,5 +1,13 @@
 # Lausanne Samstag — dossier de reprise
 
+## 16 novembre 2026 — bilan d’orientation et état du lot L6.6
+
+- Bilan réalisé à partir de l’état courant, des audits et du diff local, sans accès aux sources ni au VPS. Le cap reste pertinent : fiabilité des données d’abord, puis exploitation et expérience de consultation ; le risque principal est le décalage entre la production `b593dc6`, les lots locaux validés jusqu’à L6.5 et le travail L6.6 non commité.
+- Vérifications locales du jour : `make check` réussit avec 196 tests ; la matrice isolée réussit avec 100 E2E. Aucun événement, horaire, adresse ou preuve n’a été modifié.
+- L6.6 est terminé localement : routes `/events/<id>`, métadonnées sociales dérivées du contrat public, partage par URL propre, 404 pour une sortie non publique et fermeture d’une fiche devenue obsolète. Aucune livraison n’est autorisée par ce bilan.
+- Priorités proposées : traiter L6.7 ; publier les lots locaux de façon revue avant toute livraison ; combler ensuite les deux lacunes d’exploitation L4 (copie chiffrée hors VPS et alerte reçue) ; revenir enfin à la couverture réelle, surtout bars et sources sans adaptateur, par lots ciblés. L6.8 accessibilité/mobile précède les améliorations visuelles secondaires.
+- Aucun changement Render, Infomaniak, GitHub ou production. Les fichiers `work/dominus-*.html` restent des travaux locaux non qualifiés et n’entrent pas dans ce bilan.
+
 ## 1er novembre 2026 — bilan demandé des collecteurs
 - Lecture des registres, du worker et de l’audit existant, sans relancer les sources ni accéder au VPS. Bilan communiqué : 39 canaux configurés, 37 actifs, 24 autorisés à publier sous conditions ; cinq canaux actifs sans adaptateur ne constituent pas des collecteurs opérationnels.
 - Fréquence versionnée : passe immédiate au démarrage, puis attente de 3 600 secondes après chaque passe ; rythme commun aux sources actives. Configuration réellement installée non revérifiée par SSH.

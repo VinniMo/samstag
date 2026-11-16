@@ -4,8 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Que faire à Lausanne aujourd’hui, demain ou ce week-end : concerts, soirées, scène, cinéma, expos.">
-    <title>samstag · Les sorties à Lausanne</title>
+    <meta name="description" content="{{ page_description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Samstag">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta name="twitter:card" content="{{ 'summary_large_image' if social_image else 'summary' }}">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    {% if social_image %}<meta property="og:image" content="{{ social_image }}">
+    <meta name="twitter:image" content="{{ social_image }}">{% endif %}
+    <title>{{ page_title }}</title>
 
     <link rel="preload" href="{{ url_for('static', filename='fonts/archivo-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 

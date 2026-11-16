@@ -134,6 +134,22 @@ test('retour sur un onglet ancien : actualisation unique et bornée',async({page
   expect(requests).toBe(3);
 });
 
+test('une sortie retirée à l’actualisation ferme sa fiche devenue obsolète',async({page})=>{
+  await page.addInitScript(()=>{window.__testNow=1_000_000;Date.now=()=>window.__testNow;});
+  await ready(page);await (await findCat(page)).click();
+  const id=await page.locator('#event-sheet').getAttribute('data-event-id');
+  const programme=await page.evaluate(async()=>await (await fetch('/api/events')).json());
+  programme.events=programme.events.filter(event=>event.id!==id);
+  for(const moment of programme.moments){
+    for(const day of moment.days)day.ids=day.ids.filter(eventId=>eventId!==id);
+  }
+  await page.route('**/api/events*',route=>route.fulfill({json:programme}));
+  await page.evaluate(()=>{window.__testNow+=300_001;document.dispatchEvent(new Event('visibilitychange'));});
+  await expect(page.locator('#event-sheet')).toBeHidden();
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('#toast')).toContainText('Cette sortie n’est plus disponible');
+});
+
 test('Plus tard se charge par étapes sans limiter la recherche',async({page})=>{
   await ready(page);
   await page.getByRole('tab',{name:/Plus tard/}).click();
@@ -152,15 +168,16 @@ test('partage avec API native simulée et lien profond',async({page})=>{
   await ready(page);await (await findCat(page)).click();const id=await page.locator('#event-sheet').getAttribute('data-event-id');
   await page.getByRole('button',{name:'Partager',exact:true}).click();
   const payload=await page.evaluate(()=>window.__shared);
-  expect(payload.title).toBe('Cat Power');expect(payload.url).toContain('#e='+id);
+  expect(payload.title).toBe('Cat Power');expect(payload.url).toContain('/events/'+id);
   await page.goto(payload.url);await expect(page.getByRole('dialog',{name:'Cat Power',exact:true})).toBeVisible();
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content','Cat Power · Samstag');
 });
 
 test('partage sans API native : copie du lien',async({page})=>{
   await page.addInitScript(()=>{window.__copied=null;Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__copied=value;}}});});
   await ready(page);await (await findCat(page)).click();await page.getByRole('button',{name:'Partager',exact:true}).click();
   await expect(page.locator('#toast')).toContainText('Lien copié');
-  expect(await page.evaluate(()=>window.__copied)).toContain('#e=');
+  expect(await page.evaluate(()=>window.__copied)).toContain('/events/');
 });
 
 test('aucun débordement horizontal à 320, 390 et 1100 px',async({page})=>{
