@@ -9,8 +9,8 @@
 | Site public | [samstagloz.ch](https://samstagloz.ch) |
 | Production de référence | application Flask sur VPS Infomaniak |
 | Dépôt | `https://github.com/VinniMo/samstag.git` |
-| Branche locale en cours | `codex/l6-3-http-cache-compression` |
-| Dernier commit local validé | `9b942eb`, contrat API publique L6.2 |
+| Branche locale en cours | `codex/l6-4-tab-refresh` |
+| Dernier commit local validé | `cb8619b`, compression et cache L6.3 |
 | Commit déployé vérifié | `b593dc6`, livré et contrôlé le 2 novembre |
 | Autre application | `VinniMo/lausanne-events` / Vercel, hors production Samstag |
 
@@ -63,7 +63,7 @@ Les lots L0 à L3 sont terminés localement. L3 rapproche le cas Mike D vers la 
 
 L4 a livré son sous-lot applicatif le 2 novembre après sauvegarde et restauration isolée. La production exécute `b593dc6` : Nginx et Flask protègent la route administrative, 39 canaux sont visibles, 37 actifs et 23 automatiques. Le premier cycle complet a publié 414 sorties et la version est restée stable sans redémarrage pendant dix minutes. L'ancien dossier `ed42492` reste disponible pour retour arrière. Le calcul des trois fausses alertes découvertes après livraison a été fusionné dans `main` par la PR no 14 au commit `3708ba5`, sans activation ni envoi. La copie externe, la livraison VPS de cette correction et la réception d'une alerte de test restent à réaliser. Voir le [rapport de livraison](audits/L4_LIVRAISON_VPS_2026-11-02.md) et le [plan L4](PLAN_L4_EXPLOITATION.md).
 
-L6.1 à L6.3 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La réponse Flask négocie ensuite gzip, un `ETag` et un cache frais de 60 secondes ; la fixture HTTP passe de 358 488 à 86 228 octets, soit 75,9 % de moins. La prochaine étape locale est L6.4 : actualiser de façon bornée un onglet redevenu visible après une longue inactivité. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
+L6.1 à L6.4 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La réponse Flask négocie ensuite gzip, un `ETag` et un cache frais de 60 secondes ; la fixture HTTP passe de 358 488 à 86 228 octets, soit 75,9 % de moins. Un onglet redevenu visible se rafraîchit silencieusement après cinq minutes, sans boucle ni disparition du programme en cas de panne. La prochaine étape locale est L6.5 : charger progressivement « Plus tard » sans casser la recherche. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
 
 ## Réorganisation locale — 16 novembre 2026
 

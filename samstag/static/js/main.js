@@ -5,6 +5,7 @@
     'use strict';
 
     const API = '/api/events';
+    const REFRESH_AFTER_MS = 5 * 60 * 1000;
     const RUBRIC_STYLES = {
         Concerts: 't1', 'Soirées & clubs': 't2', Scène: 't3',
         Cinéma: 't4', Expos: 't5', Autres: 't6',
@@ -39,6 +40,8 @@
         revealed: new Set(),
         status: 'loading',
         controller: null,
+        loadedAt: 0,
+        lastAttemptAt: 0,
     };
 
     // ---------- Outils ----------
@@ -370,6 +373,7 @@
         state.controller?.abort();
         const controller = new AbortController();
         state.controller = controller;
+        state.lastAttemptAt = Date.now();
         if (!state.data) { state.status = 'loading'; render(); }
         try {
             const url = state.query ? `${API}?search=${encodeURIComponent(state.query)}` : API;
@@ -379,14 +383,30 @@
             state.data = data;
             state.byId = new Map(data.events.map((e) => [e.id, e]));
             state.status = 'ready';
+            state.loadedAt = Date.now();
             render();
             openFromHash();
         } catch (err) {
             if (err.name === 'AbortError') return;
-            state.status = 'error';
-            render();
+            // A background refresh must not replace a usable programme with an
+            // error screen. Initial-load and explicit-retry failures still do.
+            if (!state.data) {
+                state.status = 'error';
+                render();
+            }
         }
     }
+
+    function refreshIfStale() {
+        if (document.visibilityState !== 'visible' || !state.data) return;
+        const lastActivity = Math.max(state.loadedAt, state.lastAttemptAt);
+        if (Date.now() - lastActivity >= REFRESH_AFTER_MS) load();
+    }
+
+    document.addEventListener('visibilitychange', refreshIfStale);
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) refreshIfStale();
+    });
 
     // ---------- Recherche ----------
 

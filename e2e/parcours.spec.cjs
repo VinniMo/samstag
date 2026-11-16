@@ -111,6 +111,29 @@ test('panne de programme : récupération après Réessayer',async({page})=>{
   expect(await page.locator('#panel [data-id]').count()).toBeGreaterThan(0);
 });
 
+test('retour sur un onglet ancien : actualisation unique et bornée',async({page})=>{
+  await page.addInitScript(()=>{window.__testNow=1_000_000;Date.now=()=>window.__testNow;});
+  let requests=0;
+  page.on('request',request=>{if(new URL(request.url()).pathname==='/api/events')requests+=1;});
+  await ready(page);
+  expect(requests).toBe(1);
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForTimeout(100);
+  expect(requests).toBe(1);
+  await page.evaluate(()=>{window.__testNow+=300_001;document.dispatchEvent(new Event('visibilitychange'));});
+  await expect.poll(()=>requests).toBe(2);
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForTimeout(100);
+  expect(requests).toBe(2);
+  await page.route('**/api/events',route=>route.abort());
+  await page.evaluate(()=>{window.__testNow+=300_001;document.dispatchEvent(new Event('visibilitychange'));});
+  await expect.poll(()=>requests).toBe(3);
+  expect(await page.locator('#panel [data-id]').count()).toBeGreaterThan(0);
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await page.waitForTimeout(100);
+  expect(requests).toBe(3);
+});
+
 test('partage avec API native simulée et lien profond',async({page})=>{
   await page.addInitScript(()=>{window.__shared=null;Object.defineProperty(navigator,'share',{configurable:true,value:async value=>{window.__shared=value;}});});
   await ready(page);await (await findCat(page)).click();const id=await page.locator('#event-sheet').getAttribute('data-event-id');

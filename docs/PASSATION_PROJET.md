@@ -644,3 +644,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Chaque représentation reçoit un `ETag`; une revalidation identique répond `304` sans corps. Le cache public est frais 60 secondes et peut servir au plus cinq minutes pendant revalidation.
 - Sur la réponse Flask réelle de la fixture v1 (368 événements), le transfert passe de 358 488 à 86 228 octets, soit 272 260 octets et 75,9 % de moins. Le corps décompressé est identique ; le `304` transfère zéro octet.
 - Cinq tests dédiés, `make check` avec 189 tests et les 85 E2E multi-navigateurs/mobile réussissent. Aucun Nginx, appel source, base publique, VPS, Render ou production modifiés. Suite locale : L6.4, rafraîchissement borné d'un onglet ancien. Preuve : `docs/audits/L6_3_COMPRESSION_CACHE_2026-11-16.md`.
+
+## 16 novembre 2026 — L6.4, rafraîchissement d'un onglet ancien
+
+- Au retour visible d'un onglet, l'interface recharge le programme seulement si cinq minutes se sont écoulées depuis le dernier succès ou la dernière tentative. Le retour depuis le cache de navigation suit la même règle.
+- Le programme existant reste affiché pendant l'actualisation et après une panne. Une tentative échouée est elle aussi horodatée pour éviter une boucle ; le premier chargement et « Réessayer » restent inchangés.
+- Le scénario dédié passe sur Chromium puis la matrice complète réussit 90 E2E sur cinq profils. `make check` reste vert avec 189 tests.
+- Aucun appel aux sources, collecte, base publique, VPS, Render ou production modifiés. Suite locale : L6.5, chargement progressif de « Plus tard ». Preuve : `docs/audits/L6_4_RAFRAICHISSEMENT_ONGLET_2026-11-16.md`.
