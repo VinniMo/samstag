@@ -134,6 +134,19 @@ test('retour sur un onglet ancien : actualisation unique et bornée',async({page
   expect(requests).toBe(3);
 });
 
+test('Plus tard se charge par étapes sans limiter la recherche',async({page})=>{
+  await ready(page);
+  await page.getByRole('tab',{name:/Plus tard/}).click();
+  await expect(page.locator('#panel .day')).toHaveCount(7);
+  const more=page.getByRole('button',{name:'Afficher 7 dates suivantes',exact:true});
+  await expect(more).toBeVisible();
+  await more.click();
+  await expect(page.locator('#panel .day')).toHaveCount(14);
+  await expect(page.locator('#panel .day').nth(7).locator('h2')).toBeFocused();
+  await (await findCat(page)).click();
+  await expect(page.getByRole('dialog',{name:'Cat Power',exact:true})).toBeVisible();
+});
+
 test('partage avec API native simulée et lien profond',async({page})=>{
   await page.addInitScript(()=>{window.__shared=null;Object.defineProperty(navigator,'share',{configurable:true,value:async value=>{window.__shared=value;}});});
   await ready(page);await (await findCat(page)).click();const id=await page.locator('#event-sheet').getAttribute('data-event-id');

@@ -187,7 +187,7 @@ Inclure les événements diurnes dans les catégories déjà admises, à Lausann
 - [x] `L6.2` Définir un contrat API public allégé, distinct des preuves internes. Version 1 documentée, données techniques exclues et poids JSON compact réduit de 41,7 % sur la fixture publique.
 - [x] `L6.3` Mesurer puis activer la compression et une stratégie de cache adaptée. Gzip borné, `ETag`, revalidation `304` et cache frais de 60 secondes ; réponse fixture réduite de 75,9 %.
 - [x] `L6.4` Actualiser les données au retour sur un onglet ancien, avec fréquence bornée. Seuil de cinq minutes, rechargement silencieux et panne sans boucle.
-- [ ] `L6.5` Paginer ou charger progressivement « Plus tard » sans casser la recherche.
+- [x] `L6.5` Paginer ou charger progressivement « Plus tard » sans casser la recherche. Sept journées par bloc, focus conservé et recherche globale sur toutes les dates.
 - [ ] `L6.6` Créer des URL événement partageables avec métadonnées sociales.
 - [ ] `L6.7` Ajouter `robots.txt` et un sitemap après validation du modèle d’URL.
 - [ ] `L6.8` Réaliser un audit mobile, zoom, clavier et lecteur d’écran avec correctifs bornés.

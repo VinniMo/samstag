@@ -651,3 +651,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Le programme existant reste affiché pendant l'actualisation et après une panne. Une tentative échouée est elle aussi horodatée pour éviter une boucle ; le premier chargement et « Réessayer » restent inchangés.
 - Le scénario dédié passe sur Chromium puis la matrice complète réussit 90 E2E sur cinq profils. `make check` reste vert avec 189 tests.
 - Aucun appel aux sources, collecte, base publique, VPS, Render ou production modifiés. Suite locale : L6.5, chargement progressif de « Plus tard ». Preuve : `docs/audits/L6_4_RAFRAICHISSEMENT_ONGLET_2026-11-16.md`.
+
+## 16 novembre 2026 — L6.5, chargement progressif de « Plus tard »
+
+- La fixture contient 70 journées et 348 occurrences dans « Plus tard ». Sept journées, soit 56 occurrences, sont rendues initialement ; le DOM initial de cette période contient ainsi 84 % d'occurrences en moins.
+- Chaque action ajoute sept journées et place le focus sur le premier nouveau titre. Les compteurs restent globaux et la recherche continue de parcourir les 70 journées.
+- Le scénario ciblé puis `make check` avec 189 tests et la matrice complète de 95 E2E réussissent.
+- Aucun appel aux sources, collecte, base publique, VPS, Render ou production modifiés. Suite locale : L6.6, URL partageables et métadonnées sociales. Preuve : `docs/audits/L6_5_CHARGEMENT_PROGRESSIF_2026-11-16.md`.

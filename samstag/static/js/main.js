@@ -6,6 +6,7 @@
 
     const API = '/api/events';
     const REFRESH_AFTER_MS = 5 * 60 * 1000;
+    const LATER_DAY_BATCH = 7;
     const RUBRIC_STYLES = {
         Concerts: 't1', 'Soirées & clubs': 't2', Scène: 't3',
         Cinéma: 't4', Expos: 't5', Autres: 't6',
@@ -42,6 +43,7 @@
         controller: null,
         loadedAt: 0,
         lastAttemptAt: 0,
+        laterDaysVisible: LATER_DAY_BATCH,
     };
 
     // ---------- Outils ----------
@@ -319,7 +321,12 @@
             ? searchDays()
             : state.data.moments.find((m) => m.key === state.moment).days;
         const views = blocks.map(dayView);
-        const visible = views.filter((v) => v.shown.length > 0);
+        const allVisible = views.filter((v) => v.shown.length > 0);
+        const progressiveLater = !searching && state.moment === 'later';
+        const visible = progressiveLater
+            ? allVisible.slice(0, state.laterDaysVisible)
+            : allVisible;
+        const remainingDays = allVisible.length - visible.length;
         const totalMasked = views.reduce((n, v) => n + v.masked, 0);
         const rawCount = blocks.reduce((n, b) => n + b.ids.length, 0);
 
@@ -333,8 +340,25 @@
                 h('button', { type: 'button', class: 'text-btn', onclick: () => closeSearch(true) }, 'Effacer'));
         }
 
-        panel.replaceChildren(...(visible.length ? visible.map(renderDay) : [renderEmpty(totalMasked, rawCount)]));
+        const content = visible.length ? visible.map(renderDay) : [renderEmpty(totalMasked, rawCount)];
+        if (remainingDays > 0) {
+            const nextCount = Math.min(LATER_DAY_BATCH, remainingDays);
+            content.push(h('div', { class: 'state-actions load-more' },
+                actionBtn(`Afficher ${nextCount} date${nextCount > 1 ? 's' : ''} suivante${nextCount > 1 ? 's' : ''}`,
+                    () => showMoreLater(visible.length), true)));
+        }
+        panel.replaceChildren(...content);
         updateFooter();
+    }
+
+    function showMoreLater(previousCount) {
+        state.laterDaysVisible += LATER_DAY_BATCH;
+        render();
+        const nextHeading = panel.querySelectorAll('.day h2')[previousCount];
+        if (nextHeading) {
+            nextHeading.setAttribute('tabindex', '-1');
+            nextHeading.focus();
+        }
     }
 
     function updateFooter() {
