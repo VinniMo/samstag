@@ -462,11 +462,7 @@
         const next = new Date(start); next.setDate(next.getDate() + 1);
         // An overnight club occurrence is different from a multi-day programme.
         // Require the stored end instant and local date; never infer a closing time.
-        const endInstant = evt.end_at ? new Date(evt.end_at) : null;
-        const endHour = endInstant && !Number.isNaN(endInstant.getTime())
-            ? Number(new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', hour: 'numeric', hourCycle: 'h23' }).formatToParts(endInstant).find(part => part.type === 'hour').value) : null;
-        const overnight = evt.event_kind === 'ClubNight' && end && next.getTime() === end.getTime()
-            && endHour !== null && endHour < 12;
+        const overnight = evt.overnight === true && end && next.getTime() === end.getTime();
         const multi = end && evt.end_date !== evt.date;
         const dates = multi && !overnight
             ? `Du ${shortFmt.format(start)} au ${shortFmt.format(end)}` : dayLabel(evt.date);

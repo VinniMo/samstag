@@ -630,3 +630,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Les interfaces historiques restent des dictionnaires. Aucun champ par défaut n'est inventé et la forme du JSON public reste l'événement aplati avec `evidence_urls`.
 - Huit tests dédiés, 44 scénarios ciblés, `make check` avec 178 tests et les 85 E2E multi-navigateurs/mobile réussissent. L'instantané E2E isolé contient 355 événements.
 - `L5.1` à `L5.8` sont maintenant terminés localement. Aucun appel aux sources, base publique, VPS, Render ou production modifiés. Publication GitHub et livraison R7 restent séparées. Suite autonome : L6.2, contrat API public allégé. Preuve : `docs/audits/L5_7_CONTRATS_DONNEES_2026-11-16.md`.
+
+## 16 novembre 2026 — L6.2, contrat API publique
+
+- `/api/events` expose désormais un contrat v1 par liste positive. Identifiant et titre sont obligatoires ; les références des périodes vers les événements sont contrôlées avant sérialisation.
+- Preuves, source, adaptateur, fraîcheur, identifiants techniques et drapeaux éditoriaux restent en stockage interne. L'interface reçoit `overnight`, fait d'affichage dérivé côté serveur, sans `event_kind` ni `end_at`.
+- Sur la fixture publique de 368 événements, le JSON compact passe de 578 939 à 337 377 octets, soit 241 562 octets et 41,7 % de moins avant compression.
+- Six tests dédiés, `make check` avec 184 tests et les 85 E2E multi-navigateurs/mobile réussissent. Aucun appel source, base publique, VPS, Render ou production modifiés. Suite locale : L6.3, mesure et stratégie de compression/cache. Preuve : `docs/audits/L6_2_CONTRAT_API_PUBLIQUE_2026-11-16.md`.

@@ -22,6 +22,7 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 ## Les fichiers techniques, en langage simple
 
 - `samstag/web/app.py` crée l'application sans effet de bord à l'import ; `routes.py`, `feedback.py` et `wsgi.py` séparent routes, retours et instance servie.
+- `samstag/web/public_api.py` projette les faits d'affichage de l'API v1 ; `docs/API_PUBLIQUE.md` en décrit le contrat sans exposer les preuves internes.
 - `samstag/domain/agenda.py` classe les sorties par période.
 - `samstag/collection/runner.py` organise la collecte. `adapters/registry.py` relie chaque source spécialisée à sa famille ; le reste du dossier contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
 - `samstag/domain/quality.py` vérifie si une sortie peut être publiée ; `samstag/domain/contracts.py` valide les trois formes échangées entre lecteurs, qualité, stockage et API.

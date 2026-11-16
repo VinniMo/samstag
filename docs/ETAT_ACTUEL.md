@@ -1,6 +1,6 @@
 # État actuel de Samstag
 
-**Référence mise à jour le 9 novembre 2026.** Ce document est le point d’entrée pour reprendre le projet. La passation conserve l’historique détaillé ; ce fichier décrit uniquement l’état courant vérifié ou explicitement limité.
+**Référence mise à jour le 16 novembre 2026.** Ce document est le point d’entrée pour reprendre le projet. La passation conserve l’historique détaillé ; ce fichier décrit uniquement l’état courant vérifié ou explicitement limité.
 
 ## Références
 
@@ -9,8 +9,8 @@
 | Site public | [samstagloz.ch](https://samstagloz.ch) |
 | Production de référence | application Flask sur VPS Infomaniak |
 | Dépôt | `https://github.com/VinniMo/samstag.git` |
-| Branche locale auditée | `codex/l4-vps-readonly-audit` |
-| HEAD de départ | `5722569`, fusion de la PR L4 A–C |
+| Branche locale en cours | `codex/l6-2-public-api-contract` |
+| Dernier commit local validé | `3f83fa2`, clôture locale L5.7 |
 | Commit déployé vérifié | `b593dc6`, livré et contrôlé le 2 novembre |
 | Autre application | `VinniMo/lausanne-events` / Vercel, hors production Samstag |
 
@@ -26,12 +26,12 @@ Les mesures détaillées sont dans [audits/AUDIT_2026-11-01.md](audits/AUDIT_202
 
 L’application est un monolithe Flask/Python avec interface HTML/CSS/JavaScript et persistance SQLite. Les lecteurs de sources alimentent des observations, une décision qualité et des éléments publiables. Gunicorn sert l’application derrière Nginx ; la collecte planifiée est documentée avec systemd.
 
-Les responsabilités sont encore concentrées dans quelques gros modules. Leur séparation progressive est prévue au lot L5, après stabilisation de l’environnement, des diagnostics et des données.
+Les responsabilités sont séparées dans le paquet `samstag` : web, domaine, stockage versionné, collecte, lecteurs et configuration. L5.1 à L5.8 sont terminés localement ; les lots non fusionnés et leur livraison restent séparés.
 
 ## Fonctions présentes
 
 - navigation par périodes, catégories et recherche ;
-- fiches détaillées et liens vers les preuves officielles ;
+- fiches détaillées et liens publics officiels, avec preuves conservées en interne ;
 - préférences locales de thèmes et lieux ;
 - partage et collecte de retours ;
 - diagnostics de santé et de sources ;
@@ -43,7 +43,7 @@ Bars, clubs, concerts, spectacles et cinéma ; Lausanne et communes immédiateme
 
 ## Validation disponible
 
-- 107 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
+- 184 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
 - 85 parcours E2E réussis sur cinq profils avec la base isolée et syntaxe JavaScript contrôlée ;
 - trois registres JSON validés par schéma, unicité et références croisées ;
 - CSS et JavaScript publics identiques aux fichiers locaux par empreinte ;
@@ -63,8 +63,8 @@ Les lots L0 à L3 sont terminés localement. L3 rapproche le cas Mike D vers la 
 
 L4 a livré son sous-lot applicatif le 2 novembre après sauvegarde et restauration isolée. La production exécute `b593dc6` : Nginx et Flask protègent la route administrative, 39 canaux sont visibles, 37 actifs et 23 automatiques. Le premier cycle complet a publié 414 sorties et la version est restée stable sans redémarrage pendant dix minutes. L'ancien dossier `ed42492` reste disponible pour retour arrière. Le calcul des trois fausses alertes découvertes après livraison a été fusionné dans `main` par la PR no 14 au commit `3708ba5`, sans activation ni envoi. La copie externe, la livraison VPS de cette correction et la réception d'une alerte de test restent à réaliser. Voir le [rapport de livraison](audits/L4_LIVRAISON_VPS_2026-11-02.md) et le [plan L4](PLAN_L4_EXPLOITATION.md).
 
-Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
+L6.1 et L6.2 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La prochaine étape locale est L6.3 : mesurer la réponse HTTP, puis définir compression et cache sans modifier la fraîcheur métier. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
 
 ## Réorganisation locale — 16 novembre 2026
 
-R2, R3 et les règles de programme R4 sont fusionnés par les PR no 25 à 27. La fin de R4, R5 et R6 est validée localement : qualité, stockage SQLite sans changement de schéma, application web, configuration, collecte, commandes et modèle Infomaniak utilisent le paquet `samstag`. Les anciens relais racine ont été retirés. `make check` réussit avec 162 tests, le serveur local répond sur `/api/health` et la matrice complète passe 85 E2E. La préparation R7 a produit et vérifié une archive du commit R6, puis validé sauvegarde, restauration et lecture applicative sur une base isolée. Suite : publier les cinq sous-lots locaux après autorisation GitHub. La livraison VPS, les contrôles publics et le prochain cycle de collecte nécessitent une autorisation de production distincte ; aucun VPS ou Render n'a été modifié. Voir le [plan de réorganisation](PLAN_REORGANISATION_CODE.md).
+R2, R3 et les règles de programme R4 sont fusionnés par les PR no 25 à 27. La fin de R4, R5, R6, la préparation R7 et L5.5 à L5.7 sont validées localement : qualité, stockage SQLite et migrations, application web, configuration, collecte, commandes, contrats de données et modèle Infomaniak utilisent le paquet `samstag`. Les anciens relais racine ont été retirés. `make check` réussit avec 184 tests et la matrice complète passe 85 E2E après L6.2. La préparation R7 a produit et vérifié une archive du commit R6, puis validé sauvegarde, restauration et lecture applicative sur une base isolée. La publication GitHub attend une autorisation explicite distincte. La livraison VPS, les contrôles publics et le prochain cycle de collecte nécessitent une autorisation de production séparée ; aucun VPS ou Render n'a été modifié. Voir le [plan de réorganisation](PLAN_REORGANISATION_CODE.md).

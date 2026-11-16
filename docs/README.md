@@ -18,6 +18,7 @@ Commencer par [Se repérer](SE_REPERER.md), [État actuel](ETAT_ACTUEL.md) ou [C
 | [JOURNAL_LIVRAISON_MODELE.md](JOURNAL_LIVRAISON_MODELE.md) | preuve à remplir pour chaque livraison autorisée |
 | [POLITIQUE_ALERTES_ET_DONNEES.md](POLITIQUE_ALERTES_ET_DONNEES.md) | seuils d'alerte, copie externe et conservation des retours |
 | [DEVELOPPEMENT.md](DEVELOPPEMENT.md) | environnement local, commandes, verrous et CI |
+| [API_PUBLIQUE.md](API_PUBLIQUE.md) | contrat versionné de `/api/events` et séparation des preuves internes |
 | [PREUVES_ET_ARCHIVES.md](PREUVES_ET_ARCHIVES.md) | preuves présentes, externes ou absentes |
 | [PASSATION_PROJET.md](PASSATION_PROJET.md) | journal chronologique de reprise |
 | [audits/AUDIT_2026-11-01.md](audits/AUDIT_2026-11-01.md) | audit technique et public détaillé |
