@@ -163,10 +163,10 @@ Le [plan détaillé de réorganisation](PLAN_REORGANISATION_CODE.md) découpe ce
 4. `L5.4` Déplacer les lecteurs dans `collection/adapters/` avec un module nommé par source ou format.
 5. `L5.5` Remplacer le dispatch conditionnel par un registre explicite d’adaptateurs.
 6. `L5.6` Ajouter des migrations SQLite versionnées et testées sur une copie isolée.
-7. `L5.7` Définir des objets de contrat pour événement brut, décision qualité et occurrence publique.
+7. `L5.7` Définir des objets de contrat pour événement brut, décision qualité et occurrence publique. **Terminé localement.**
 8. `L5.8` Séparer l’instance WSGI des effets de bord d’initialisation.
 
-État au 16 novembre 2026 : `L5.1` à `L5.6` et `L5.8` sont terminés localement. Le registre explicite relie 29 sources configurées à cinq familles d’adaptateurs. Le schéma SQLite est découpé en cinq migrations transactionnelles, avec adoption des bases existantes, refus des versions futures et retour arrière par sauvegarde restaurée. `L5.7` reste le dernier lot fonctionnel d’architecture.
+État au 16 novembre 2026 : `L5.1` à `L5.8` sont terminés localement. Le registre explicite relie 29 sources configurées à cinq familles d’adaptateurs. Le schéma SQLite est découpé en cinq migrations transactionnelles, avec adoption des bases existantes, refus des versions futures et retour arrière par sauvegarde restaurée. Trois contrats immuables valident désormais l'événement brut, la décision qualité et l'occurrence publique aux frontières du domaine, sans modifier les dictionnaires ni le JSON public. Publication GitHub et livraison R7 restent séparées et soumises aux autorisations requises.
 
 ### Critères de fin
 

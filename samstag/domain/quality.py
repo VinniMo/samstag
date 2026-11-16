@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from urllib.parse import urlparse
 
 from .agenda import TZ, fold
+from .contracts import QualityDecision, RawEvent
 from samstag.collection.registry import VENUES, SOURCES, source_for
 from samstag.config import config
 
@@ -47,7 +48,7 @@ def occurrence_id(event):
 
 def assess(raw, source, now=None):
     now = now or datetime.now(TZ)
-    event = dict(raw)
+    event = RawEvent.from_mapping(raw).to_dict()
     event["source_url"] = source
     event["checked_at"] = now.isoformat()
     venue = venue_for(event.get("location", ""))
@@ -55,7 +56,9 @@ def assess(raw, source, now=None):
     event["id"] = occurrence_id(event)
 
     def decision(status, reason):
-        return {"event": event, "status": status, "reason": reason}
+        return QualityDecision(
+            event=RawEvent.from_mapping(event), status=status, reason=reason
+        ).to_dict()
 
     if "buzz club" in normalized(event.get("location", "")):
         return decision("excluded", "excluded_venue")
@@ -139,6 +142,7 @@ def assess(raw, source, now=None):
 
 def publicly_visible(item, now=None):
     """Only reviewed, recently checked records can enter the public API."""
+    item = QualityDecision.from_mapping(item).to_dict()
     if item["status"] != "approved":
         return False
     now = now or datetime.now(TZ)

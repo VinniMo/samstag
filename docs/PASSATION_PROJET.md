@@ -623,3 +623,10 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - Exercice sur une copie de la mesure L6.1 : version 0 → 5, 947 éléments et 958 observations inchangés, intégrité `ok`. La sauvegarde préalable restaurée revient à la version 0 avec mêmes comptages, taille et empreinte.
 - Commande d’inspection sans écriture et option `--apply` documentées. Le retour arrière restaure code et sauvegarde compatibles ; aucune pseudo-rétrogradation destructive.
 - 43 tests ciblés, `make check` avec 170 tests et 17 E2E Chromium réussissent. Aucune base réelle, VPS, Render ou production modifiés. Suite locale L5 : contrats de données L5.7. Preuve : `docs/audits/L5_6_MIGRATIONS_SQLITE_2026-11-16.md`.
+
+## 16 novembre 2026 — L5.7, contrats de données
+
+- Trois contrats immuables valident les événements bruts, décisions qualité et occurrences publiques aux frontières des lecteurs, du domaine, de SQLite et de l'API. Les copies sont défensives, les champs additionnels restent conservés et les statuts inconnus sont refusés.
+- Les interfaces historiques restent des dictionnaires. Aucun champ par défaut n'est inventé et la forme du JSON public reste l'événement aplati avec `evidence_urls`.
+- Huit tests dédiés, 44 scénarios ciblés, `make check` avec 178 tests et les 85 E2E multi-navigateurs/mobile réussissent. L'instantané E2E isolé contient 355 événements.
+- `L5.1` à `L5.8` sont maintenant terminés localement. Aucun appel aux sources, base publique, VPS, Render ou production modifiés. Publication GitHub et livraison R7 restent séparées. Suite autonome : L6.2, contrat API public allégé. Preuve : `docs/audits/L5_7_CONTRATS_DONNEES_2026-11-16.md`.

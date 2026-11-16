@@ -24,8 +24,8 @@ Commencez par le [README principal](../README.md). Pour suivre le projet au quot
 - `samstag/web/app.py` crée l'application sans effet de bord à l'import ; `routes.py`, `feedback.py` et `wsgi.py` séparent routes, retours et instance servie.
 - `samstag/domain/agenda.py` classe les sorties par période.
 - `samstag/collection/runner.py` organise la collecte. `adapters/registry.py` relie chaque source spécialisée à sa famille ; le reste du dossier contient les lecteurs nommés et `parsers/` les lecteurs génériques JSON-LD, iCalendar et HTML.
-- `samstag/domain/quality.py` vérifie si une sortie peut être publiée.
-- `samstag/storage/sqlite.py` conserve les données ; `samstag/collection/registry.py` lit les registres de `data/`.
+- `samstag/domain/quality.py` vérifie si une sortie peut être publiée ; `samstag/domain/contracts.py` valide les trois formes échangées entre lecteurs, qualité, stockage et API.
+- `samstag/storage/sqlite.py` conserve les données ; `samstag/storage/migrations.py` versionne son schéma ; `samstag/collection/registry.py` lit les registres de `data/`.
 - `samstag/collection/worker.py` répète la collecte ; `run_service.py` supervise le site et le worker via leurs points d'entrée empaquetés.
 - `samstag/web/feedback.py` et `feedback_cli.py` gèrent les retours des utilisateurs.
 - `PRODUCT.md` décrit le produit ; `DESIGN.md` documente son apparence ; `AGENTS.md` donne les consignes de travail.
@@ -80,6 +80,6 @@ Samstag/
 └── .artifacts/           ← résultats temporaires, ignorés par Git
 ```
 
-Les trois étapes conseillées étaient : rendre la documentation lisible, nettoyer seulement ce qui est confirmé inutile, puis réorganiser progressivement le code avec des tests à chaque déplacement. La réorganisation locale R0–R6 est terminée.
+Les trois étapes conseillées étaient : rendre la documentation lisible, nettoyer seulement ce qui est confirmé inutile, puis réorganiser progressivement le code avec des tests à chaque déplacement. La réorganisation et les lots fonctionnels L5 sont terminés localement.
 
 Le [plan d’action de réorganisation du code](PLAN_REORGANISATION_CODE.md) détaille le troisième point : étapes R0 à R7, fichiers déplacés, tests et livraison séparée. R7 reste une livraison distincte, soumise à autorisation explicite.

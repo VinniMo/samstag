@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from typing import Iterator
 
 from samstag.config import config
+from samstag.domain.contracts import PublicOccurrence, QualityDecision, RawEvent
 from .migrations import SCHEMA, migrate_connection
 
 DB_PATH = config.DB_PATH
@@ -250,6 +251,7 @@ def clear_events() -> None:
 def stage_collection(item: dict) -> None:
     """Store each source's evidence and select the most authoritative fresh one."""
     from samstag.collection.registry import source_for
+    item = QualityDecision.from_mapping(item).to_dict()
     event = item["event"]
     with get_conn() as conn:
         conn.execute("""INSERT INTO collection_observations VALUES(?,?,?,?,?,?)
@@ -296,8 +298,12 @@ def stage_collection(item: dict) -> None:
 def collection_items() -> list[dict]:
     with get_conn() as conn:
         rows = conn.execute("SELECT * FROM collection_items ORDER BY id").fetchall()
-    return [{"event": json.loads(r["payload"]), "status": r["status"], "reason": r["reason"],
-             "evidence_urls": json.loads(r["evidence_urls"])} for r in rows]
+    return [QualityDecision(
+        event=RawEvent.from_mapping(json.loads(r["payload"])),
+        status=r["status"],
+        reason=r["reason"],
+        evidence_urls=tuple(json.loads(r["evidence_urls"])),
+    ).to_dict() for r in rows]
 
 
 def duplicate_matches(active_only: bool = True) -> list[dict]:
@@ -427,7 +433,7 @@ def list_public_events() -> list[dict]:
         for url in extra_evidence.get(event_id, []):
             if url not in evidence:
                 evidence.append(url)
-        result.append({**item["event"], "evidence_urls": evidence})
+        result.append(PublicOccurrence.from_parts(item["event"], evidence).to_dict())
     return result
 
 

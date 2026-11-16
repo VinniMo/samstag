@@ -11,7 +11,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L2 — Diagnostics collecte | Codex | Terminé | Maintenir le tableau lors des évolutions de lecteurs | 114 tests et contrôle MAD ciblé du 2 novembre 2026 |
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
-| L5 — Architecture interne | Codex | R2–R3 et agenda fusionnés ; R4–R7, L5.5–L5.6 terminés/préparés localement | L5.7 contrats de données ; publication séparée après autorisation | Migration réelle isolée, 170 tests et 17 E2E Chromium le 16 novembre 2026 |
+| L5 — Architecture interne | Codex | Terminé localement ; R4–R7 non publiés | Publication GitHub et livraison R7 séparées après autorisation | Contrats aux trois frontières, 178 tests et 85 E2E le 16 novembre 2026 |
 | L6 — Produit et performance | Codex | L6.1 terminé localement | Préparer L6.2, contrat API public allégé ; livraison diurne séparée | 67 sorties diurnes sur base isolée, 162 tests et 85 E2E le 16 novembre 2026 |
 
 ## En cours
@@ -29,6 +29,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 - [x] Migrer les scripts, tests et modèle Infomaniak vers le paquet, puis retirer les relais racine R6.
 - [x] Remplacer la chaîne de dispatch par un registre explicite des adaptateurs L5.5.
 - [x] Versionner et tester les migrations SQLite transactionnelles L5.6 avec sauvegarde et restauration.
+- [x] Valider les événements bruts, décisions qualité et occurrences publiques par des contrats immuables L5.7.
 
 ## Bloqué ou soumis à décision
 
@@ -77,6 +78,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | 2026-11-02 | Correction locale des alertes partielles | Vidy, Lausanne Tourisme et Château ne sont plus « jamais réussis » après accès/analyse corrects ; erreurs réelles conservées ; 134 tests | Aucun VPS, message ou activation ; livraison et alerte reçue restent à faire |
 | 2026-11-09 | Revue locale de la correction des alertes partielles | Diff contrôlé ; 7 tests ciblés et `make check` avec 134 tests, registres et JavaScript valides | Branche non publiée ; aucun VPS, message ou mécanisme d'alerte activé |
 | 2026-11-09 | L5/R2 CityClub : lecteur extrait dans le paquet | Import historique identique ; champs et erreurs sur fixtures ; `make check` avec 136 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
+| 2026-11-16 | L5.7 contrats de données et clôture locale L5 | Contrats défensifs aux frontières domaine/stockage/API ; `make check` avec 178 tests ; 85 E2E sur cinq profils | JSON public inchangé ; aucun site, base publique, VPS, Render ou production modifiés |
 | 2026-11-10 | L5/R2 Naftule–Boulimie : deux lecteurs et aides minimales extraits | Imports identiques ; six scénarios ciblés ; `make check` avec 139 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
 | 2026-11-10 | L5/R2 Arsenic : lecteur JavaScript public extrait | Import identique ; trois scénarios ciblés ; `make check` avec 142 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
 | 2026-11-10 | L5/R2 Grange–Pulloff : deux lecteurs extraits | Imports identiques ; sept scénarios ciblés ; `make check` avec 143 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
