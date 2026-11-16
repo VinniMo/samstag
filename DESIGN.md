@@ -8,10 +8,14 @@ colors:
   muted: "#5b5a57"
   dot: "#c4c0b7"
   line: "#dedad1"
-  fluo: "#ff2e88"
+  accent: "#243bdb"
   yellow: "#ffe500"
-  rose-ink: "#a3004f"
-  rose-pale: "#ffd9ea"
+  concert: "#a3004f"
+  cinema: "#244bc0"
+  expos: "#176449"
+  other: "#f5a54b"
+  media-dark: "#2b2a2e"
+  ink-soft: "#333333"
 typography:
   headline:
     fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
@@ -66,8 +70,8 @@ spacing:
   gap-md: "14px"
 components:
   bar:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
     padding: "10px 16px"
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -103,9 +107,9 @@ components:
     padding: "2px 0 9px"
   tab-selected:
     textColor: "{colors.ink}"
-  tag-rose:
-    backgroundColor: "{colors.rose-pale}"
-    textColor: "{colors.rose-ink}"
+  tag-concert:
+    backgroundColor: "{colors.concert}"
+    textColor: "{colors.paper}"
     typography: "{typography.tag}"
     rounded: "{rounded.none}"
     padding: "3px 9px 4px"
@@ -117,6 +121,24 @@ components:
     padding: "3px 9px 4px"
   tag-yellow:
     backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.none}"
+    padding: "3px 9px 4px"
+  tag-cinema:
+    backgroundColor: "{colors.cinema}"
+    textColor: "{colors.paper}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.none}"
+    padding: "3px 9px 4px"
+  tag-expos:
+    backgroundColor: "{colors.expos}"
+    textColor: "{colors.paper}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.none}"
+    padding: "3px 9px 4px"
+  tag-other:
+    backgroundColor: "{colors.other}"
     textColor: "{colors.ink}"
     typography: "{typography.tag}"
     rounded: "{rounded.none}"
@@ -149,52 +171,59 @@ components:
     padding: "8px 8px 8px 16px"
 ---
 
-# Design System: Lausanne Samstag
+# Design System: Samstag
 
 ## Overview
 
 **Creative North Star: "Le programme imprimé du soir"**
 
-Lausanne Samstag se lit comme une feuille de programme qu'on aurait ramassée à l'entrée d'une salle : fond papier clair, encre noire, une liste horaire serrée, et quelques étiquettes de couleur collées de travers pour dire de quoi on parle. Rien n'est vitrine. La page répond à « que faire ce soir ? » par des lignes heure | titre | lieu, groupées par jour puis par rubrique, avec une densité de lecture et non d'affiche.
+Samstag se lit comme une feuille de programme qu'on aurait ramassée à l'entrée d'une salle : fond papier clair, encre noire, une liste horaire serrée, et quelques étiquettes de couleur collées de travers pour dire de quoi on parle. Rien n'est vitrine. La page répond à « que faire ce soir ? » par des lignes heure | titre | lieu, groupées par jour puis par rubrique, avec une densité de lecture et non d'affiche.
 
-La couleur ne remplit jamais une surface de contenu : elle tient dans des étiquettes, un soulignement d'onglet, un mot du logo. Le noir porte la structure (barre du haut, filets de 1,5px, pastilles à bord noir), le jaune signale l'état actif ou la gratuité, le rose identifie la marque. Une seule famille, Archivo, à des tailles de lecture ; la hiérarchie vient de la graisse (400 à 800), pas de la taille.
+La couleur ne remplit jamais une surface de contenu : elle tient dans des étiquettes, un soulignement d'onglet et le dernier « a » du logo. Le noir porte la structure (filets de 1,5px, pastilles à bord noir), le jaune signale l'état actif ou la gratuité, le bleu outremer identifie la marque et chaque rubrique conserve sa couleur franche. Une seule famille, Archivo, à des tailles de lecture ; la hiérarchie vient de la graisse (400 à 800), pas de la taille.
 
-Rejets confirmés par l'utilisateur : bandeaux de couleur pleine largeur dans le contenu, très grands chiffres ou titres, la police Anton, texte noir sur rose fluo, mode sombre par défaut.
+Rejets confirmés par l'utilisateur : bandeaux de couleur pleine largeur dans le contenu, très grands chiffres ou titres, la police Anton, mode sombre par défaut.
 
 **Key Characteristics:**
-- Fond clair #f6f4ef par défaut, encre #151515, barre noire en tête.
+- Fond clair #f6f4ef par défaut, encre #151515, en-tête papier et accent bleu.
 - Archivo seule, de 12px à 24px, graisses 400 à 800.
-- Étiquettes de rubrique inclinées (-1.5°) en trois styles fixes.
+- Étiquettes de rubrique inclinées (-1.5°) dans six identités fixes.
 - Filets pointillés entre les lignes, traits pleins 1.5px pour la structure.
 - Formes carrées pour les contenus, pilules pour les actions.
 
 ## Colors
 
-Une palette papier-encre, réchauffée d'un gris sable, relevée par deux couleurs vives utilisées en petites surfaces seulement.
+Une palette papier-encre, réchauffée d'un gris sable, relevée par un accent de marque et six identités de rubrique utilisées en petites surfaces seulement.
 
 ### Primary
-- **Rose Samstag** (fluo): le mot « Samstag » dans la barre noire, le soulignement de 4px de l'onglet actif, le curseur du champ de recherche, l'anneau de focus du sélecteur Liste/Affiches. Toujours sur noir ou en trait ; jamais en fond sous du texte.
+- **Bleu Samstag** (accent): le dernier « a » en miroir du logo, le soulignement de 4px de l'onglet actif, le curseur du champ de recherche et l'anneau de focus du sélecteur Liste/Affiches.
 
 ### Secondary
-- **Jaune Affiche** (yellow): état actif des pastilles de filtre, étiquette « GRATUIT », survol des boutons secondaires, sélection de texte, heure posée sur l'image d'une affiche, anneau de focus dans la barre noire. Le jaune dit « actif » ou « gratuit », rien d'autre.
+- **Jaune Affiche** (yellow): état actif des pastilles de filtre, étiquette « GRATUIT », survol des boutons secondaires, sélection de texte et heure posée sur l'image d'une affiche. Il participe aussi aux identités Soirées & clubs et Scène.
 
-### Tertiary
-- **Rose Encre** (rose-ink) sur **Rose Pâle** (rose-pale): le premier style d'étiquette de rubrique ; le rose encre seul nomme aussi le genre sous le nom du lieu dans une affiche typographique.
+### Rubriques
+- **Concerts** (concert): magenta et texte papier.
+- **Soirées & clubs**: encre et texte jaune.
+- **Scène**: jaune et texte encre.
+- **Cinéma** (cinema): bleu et texte papier.
+- **Expos** (expos): vert et texte papier.
+- **Autres** (other): orange et texte encre.
 
 ### Neutral
 - **Sable Clair** (ground): fond de page, de la barre d'onglets collante, des panneaux bas.
-- **Papier** (paper): champs, tuiles d'affiche, encart de première visite, survol des lignes ; aussi le texte et les bords blancs dans la barre noire.
-- **Encre** (ink): texte, barre du haut, bords 1.5px, bouton principal, toast, deuxième style d'étiquette.
+- **Papier** (paper): en-tête, champs, tuiles d'affiche, encart de première visite, survol des lignes et texte inversé.
+- **Encre** (ink): texte, bords 1.5px, bouton principal, toast et identité Soirées & clubs.
 - **Gris Note** (muted): détails, comptes, prix, onglets inactifs, textes d'aide (contraste suffisant sur le fond sable).
 - **Pointillé** (dot): filets pointillés de 1px entre lignes et faits de la fiche, poignée du panneau, barre de défilement.
 - **Filet** (line): blocs de chargement (squelette).
+- **Fond média** (media-dark): repli sombre derrière les visuels.
+- **Encre adoucie** (ink-soft): survol du bouton principal.
 
 ### Named Rules
-**La règle de l'étiquette.** La couleur vive vit dans des étiquettes, des traits et un mot ; aucune surface de contenu, aucune bande pleine largeur n'est peinte en rose ou en jaune. La seule bande pleine largeur est la barre noire du haut.
+**La règle de l'étiquette.** La couleur vive vit dans des étiquettes, des traits et le logo ; aucune surface de contenu ni bande pleine largeur n'est peinte avec une couleur de rubrique.
 
-**La règle du rose sur noir.** Le rose fluo ne reçoit jamais de texte noir ; il se pose sur l'encre (logo) ou s'emploie comme trait.
+**La règle de l'accent.** Le bleu de marque reste réservé au logo et aux traits d'état ; il ne remplace pas les identités de rubrique.
 
-**La règle du clair par défaut.** Le fond est clair ; le noir ne couvre que la barre, le bouton principal, le toast et l'étiquette encre.
+**La règle du clair par défaut.** Le fond et l'en-tête sont clairs ; le noir ne couvre que le bouton principal, le toast et l'étiquette Soirées & clubs.
 
 ## Typography
 
@@ -221,7 +250,7 @@ Une palette papier-encre, réchauffée d'un gris sable, relevée par deux couleu
 
 ## Layout
 
-Colonne unique centrée de 880px maximum (wrap), gouttière de 16px sur mobile et 24px dès 720px. La page empile : barre noire, recherche repliable, onglets collants (Ce soir · Demain · Week-end · Plus tard, avec compte), rangée de filtres avec le sélecteur Liste/Affiches poussé à droite, puis les jours, chacun découpé en rubriques.
+Colonne unique centrée de 880px maximum (wrap), gouttière de 16px sur mobile et 24px dès 720px. La page empile : en-tête papier, recherche repliable, onglets collants (Ce soir · Demain · Week-end · Plus tard, avec compte), rangée de filtres avec le sélecteur Liste/Affiches poussé à droite, puis les jours, chacun découpé en rubriques.
 
 Vue Liste : chaque événement est une ligne en grille de trois colonnes, heure (50px, 58px dès 720px) | titre et détail | lieu et prix alignés à droite (40vw max sur mobile, 220px dès 720px), padding vertical de 9px, séparée par un filet pointillé.
 
@@ -259,7 +288,7 @@ Des pilules franches à bord d'encre, lisibles au pouce.
 - **Primary:** fond encre, texte blanc (« Valider », « Enregistrer », « Partager »). Survol : encre adoucie.
 - **Secondary:** fond papier, texte encre ; survol en jaune.
 - **Text button:** texte souligné (offset 3px), 600 à 14px, pour les actions secondaires (« Pas maintenant », « Masquer ce lieu », « Fermer »).
-- **Focus:** anneau d'encre de 2.5px, décalé de 2px ; jaune dans la barre noire.
+- **Focus:** anneau d'encre de 2.5px, décalé de 2px ; accent bleu dans l'en-tête et le sélecteur segmenté.
 
 ### Chips
 - **Style:** pilule 32px, bord encre 1.5px, 600 à 13px, fond transparent ; survol papier.
@@ -280,7 +309,7 @@ Des pilules franches à bord d'encre, lisibles au pouce.
 - **Onglets:** collants en haut, sur fond sable avec un trait d'encre dessous ; 700 à 15px, gris au repos, encre et soulignement rose de 4px quand sélectionnés ; compte en 500 à 12px. Défilement horizontal sans barre visible.
 
 ### Étiquette de rubrique (signature)
-Petite étiquette carrée, 800 à 14px, padding 3px 9px 4px, inclinée de -1.5°, suivie du compte en gris. Trois styles attribués dans l'ordre fixe des rubriques : rose encre sur rose pâle, jaune sur encre, encre sur jaune. Les mêmes styles reviennent dans la fiche (13px) et, à l'état choisi, dans les choix de « Mes goûts » ; un choix non retenu devient papier, texte gris, bord pointillé.
+Petite étiquette carrée, 800 à 14px, padding 3px 9px 4px, inclinée de -1.5°. Six identités sont attribuées par nom de rubrique : magenta/papier, encre/jaune, jaune/encre, bleu/papier, vert/papier et orange/encre. Les mêmes styles reviennent dans la fiche (13px) et, à l'état choisi, dans les choix de « Mes goûts » ; un choix non retenu devient papier, texte gris, bord pointillé.
 
 ### Étiquette « GRATUIT »
 Bloc jaune, texte encre 700 à 12.5px (12px dans une tuile), majuscules, droit, aligné sous le lieu. Un prix inconnu s'écrit « Prix n. c. » en gris : jamais de valeur inventée.
@@ -294,19 +323,18 @@ Pilule encre arrondie à 10px, texte blanc 600 à 14px, action en jaune soulign�
 ## Do's and Don'ts
 
 ### Do:
-- **Do** garder le fond clair #f6f4ef par défaut et la barre noire avec « Samstag » en #ff2e88.
+- **Do** garder le fond clair #f6f4ef et l'en-tête papier avec le logo noir et bleu #243bdb.
 - **Do** écrire tout en Archivo, entre 12px et 24px, et hiérarchiser par la graisse (400 à 800).
-- **Do** signaler chaque rubrique par une étiquette inclinée de -1.5° dans l'un des trois styles : #a3004f sur #ffd9ea, #ffe500 sur #151515, #151515 sur #ffe500.
+- **Do** signaler chaque rubrique par son identité fixe : #a3004f, noir/jaune, jaune/noir, #244bc0, #176449 ou #f5a54b.
 - **Do** marquer la gratuité par l'étiquette jaune « GRATUIT », et l'absence de donnée par « n. c. » en gris.
 - **Do** tracer les structures en encre 1.5px et séparer les lignes par un pointillé de 1px.
-- **Do** réserver le jaune à l'état actif et à la gratuité, le rose fluo au logo et aux traits d'état.
+- **Do** réserver le jaune à l'état actif, à la gratuité et aux identités Soirées & clubs/Scène ; réserver le bleu #243bdb aux accents de marque.
 - **Do** utiliser les chiffres tabulaires pour heures, comptes et prix.
 
 ### Don't:
-- **Don't** peindre de bande de couleur pleine largeur dans le contenu ; la barre noire du haut est la seule bande.
+- **Don't** peindre de bande de couleur pleine largeur dans le contenu.
 - **Don't** utiliser de très grands chiffres ni de titres au-delà de 24px.
 - **Don't** utiliser la police Anton, ni une seconde famille.
-- **Don't** poser du texte noir sur le rose fluo #ff2e88.
 - **Don't** passer en mode sombre par défaut.
 - **Don't** incliner autre chose que les étiquettes, ni arrondir les étiquettes et tuiles.
 - **Don't** ajouter de surtitre ou d'étiquette décorative au-dessus d'un titre : une étiquette nomme une rubrique, un état ou une donnée.
@@ -332,7 +360,7 @@ Pilule encre arrondie à 10px, texte blanc 600 à 14px, action en jaune soulign�
 
 Le nom public devient **samstag**. Logo approuvé : minuscules grasses, dernier a en miroir bleu outremer, autres lettres noires. Asset raster transparent `samstag/static/brand/samstag.png` issu de la référence approuvée par ImageGen (pas encore vectorisé). La police Archivo du contenu reste inchangée.
 
-En-tête papier blanc et commandes noires pour accueillir ce logo ; signature « Les sorties à Lausanne » en 11 px (10 px sous 370 px). Le bleu #243bdb remplace les anciens accents de marque roses pour onglet actif, curseur et focus. Les couleurs propres aux catégories, le jaune des sélections et le fond papier existant sont conservés. Ces règles remplacent les mentions historiques de barre noire et de marque rose ci-dessus.
+En-tête papier blanc et commandes noires pour accueillir ce logo ; signature « Les sorties à Lausanne » en 11 px (10 px sous 370 px). Le bleu #243bdb remplace les anciens accents de marque roses pour onglet actif, curseur et focus. Les couleurs propres aux catégories, le jaune des sélections et le fond papier existant sont conservés. Le contrat de tokens en tête de document intègre cette décision.
 
 Textes de personnalisation courts et orientés action ; éviter les précisions de stockage local dans les consignes courantes.
 

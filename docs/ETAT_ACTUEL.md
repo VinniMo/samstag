@@ -9,8 +9,8 @@
 | Site public | [samstagloz.ch](https://samstagloz.ch) |
 | Production de référence | application Flask sur VPS Infomaniak |
 | Dépôt | `https://github.com/VinniMo/samstag.git` |
-| Branche locale en cours | `codex/l6-8-accessibility-audit` |
-| Dernier lot local validé | L6.8, audit et correctifs d'accessibilité bornés |
+| Branche locale en cours | `codex/l6-9-design-tokens` |
+| Dernier lot local validé | L6.9, contrat de tokens synchronisé sans changement visuel |
 | Commit déployé vérifié | `b593dc6`, livré et contrôlé le 2 novembre |
 | Autre application | `VinniMo/lausanne-events` / Vercel, hors production Samstag |
 
@@ -43,13 +43,13 @@ Bars, clubs, concerts, spectacles et cinéma ; Lausanne et communes immédiateme
 
 ## Validation disponible
 
-- 198 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
+- 200 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
 - 115 parcours E2E réussis sur cinq profils avec la base isolée et syntaxe JavaScript contrôlée ;
 - trois registres JSON validés par schéma, unicité et références croisées ;
 - CSS et JavaScript publics identiques aux fichiers locaux par empreinte ;
 - réponses publiques et comptages archivés dans l’audit.
 
-Python 3.12 est la référence reproductible. Les commandes `make setup`, `dev`, `test`, `e2e`, `check` et `report` utilisent un environnement local protégé. Le workflow GitHub est actif. Le 2 novembre, le service, HTTPS, la session, le cookie sécurisé, la sauvegarde quotidienne et une restauration distante isolée ont été contrôlés. Aucune observation sur 24 heures ni audit mobile complet n'a été réalisé.
+Python 3.12 est la référence reproductible. Les commandes `make setup`, `dev`, `test`, `e2e`, `check` et `report` utilisent un environnement local protégé. Le workflow GitHub est actif. Le 2 novembre, le service, HTTPS, la session, le cookie sécurisé, la sauvegarde quotidienne et une restauration distante isolée ont été contrôlés. Aucun test sur téléphone physique ni observation sur 24 heures n'a été réalisé.
 
 ## Points restant à traiter
 
@@ -63,7 +63,7 @@ Les lots L0 à L3 sont terminés localement. L3 rapproche le cas Mike D vers la 
 
 L4 a livré son sous-lot applicatif le 2 novembre après sauvegarde et restauration isolée. La production exécute `b593dc6` : Nginx et Flask protègent la route administrative, 39 canaux sont visibles, 37 actifs et 23 automatiques. Le premier cycle complet a publié 414 sorties et la version est restée stable sans redémarrage pendant dix minutes. L'ancien dossier `ed42492` reste disponible pour retour arrière. Le calcul des trois fausses alertes découvertes après livraison a été fusionné dans `main` par la PR no 14 au commit `3708ba5`, sans activation ni envoi. La copie externe, la livraison VPS de cette correction et la réception d'une alerte de test restent à réaliser. Voir le [rapport de livraison](audits/L4_LIVRAISON_VPS_2026-11-02.md) et le [plan L4](PLAN_L4_EXPLOITATION.md).
 
-L6.1 à L6.8 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La réponse Flask négocie ensuite gzip, un `ETag` et un cache frais de 60 secondes ; la fixture HTTP passe de 358 488 à 86 228 octets, soit 75,9 % de moins. Un onglet redevenu visible se rafraîchit silencieusement après cinq minutes. « Plus tard » rend sept journées par bloc, soit 84 % d'occurrences en moins dans son DOM initial, sans limiter la recherche. Chaque sortie publique possède une URL `/events/<id>` avec métadonnées sociales issues des seuls faits publiés. `robots.txt` autorise les pages, écarte `/api/` de l'indexation et déclare un sitemap limité aux sorties publiques. L'audit L6.8 a renforcé les annonces de recherche, les cibles tactiles larges, la sémantique des affiches et la validation des animations réduites, sans refonte. La prochaine étape locale est L6.9 : synchroniser les tokens documentés avec les couleurs approuvées. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
+L6.1 à L6.9 sont terminés localement. Le contrat v1 de `/api/events` sépare les faits d'affichage des preuves et données techniques, avec une réduction de 41,7 % du JSON compact sur la fixture publique. La réponse Flask négocie ensuite gzip, un `ETag` et un cache frais de 60 secondes ; la fixture HTTP passe de 358 488 à 86 228 octets, soit 75,9 % de moins. Un onglet redevenu visible se rafraîchit silencieusement après cinq minutes. « Plus tard » rend sept journées par bloc, soit 84 % d'occurrences en moins dans son DOM initial, sans limiter la recherche. Chaque sortie publique possède une URL `/events/<id>` avec métadonnées sociales issues des seuls faits publiés. `robots.txt` autorise les pages, écarte `/api/` de l'indexation et déclare un sitemap limité aux sorties publiques. L'audit L6.8 a renforcé les annonces de recherche, les cibles tactiles larges, la sémantique des affiches et la validation des animations réduites, sans refonte. L6.9 aligne désormais le contrat de `DESIGN.md` et les variables CSS sur l'identité bleue et les six couleurs de rubrique approuvées, à valeurs visuelles constantes. Les opérations restantes portent sur L4/R7 et requièrent une autorisation distincte pour GitHub ou le VPS. Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
 
 ## Réorganisation locale — 16 novembre 2026
 

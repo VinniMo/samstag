@@ -12,7 +12,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
 | L5 — Architecture interne | Codex | Terminé localement ; R4–R7 non publiés | Publication GitHub et livraison R7 séparées après autorisation | Contrats aux trois frontières, 178 tests et 85 E2E le 16 novembre 2026 |
-| L6 — Produit et performance | Codex | L6.1–L6.8 terminés localement | L6.9 : synchroniser les tokens avec les couleurs approuvées | Audit accessibilité corrigé, 198 tests et 115 E2E |
+| L6 — Produit et performance | Codex | Terminé localement | Préparer une livraison séparée après autorisation | Contrat de tokens aligné, 200 tests et 5 E2E ciblés |
 
 ## En cours
 
@@ -86,6 +86,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | 2026-11-16 | L6.6 URL événement et métadonnées sociales | `/events/<id>`, partage, canonique, Open Graph/Twitter et retrait borné ; 196 tests et 100 E2E | Local uniquement ; pas de validation par un robot social réel ni de livraison |
 | 2026-11-16 | L6.7 découverte par les robots | `robots.txt`, sitemap XML, déduplication et échappement ; 198 tests | Accueil et sorties publiques uniquement ; aucune soumission à un moteur ni livraison |
 | 2026-11-16 | L6.8 accessibilité et adaptation | Annonces de recherche, `aria-busy`, cibles tactiles 44 px, image décorative et animations réduites ; 198 tests et 115 E2E | Score 16/20 → 18/20 ; dette de tokens réservée à L6.9 |
+| 2026-11-16 | L6.9 contrat de tokens | `DESIGN.md` et CSS alignés sur 14 couleurs nommées ; 200 tests et 5 E2E ciblés | Valeurs visuelles inchangées ; aucune livraison, aucun accès distant |
 | 2026-11-10 | L5/R2 Naftule–Boulimie : deux lecteurs et aides minimales extraits | Imports identiques ; six scénarios ciblés ; `make check` avec 139 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
 | 2026-11-10 | L5/R2 Arsenic : lecteur JavaScript public extrait | Import identique ; trois scénarios ciblés ; `make check` avec 142 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |
 | 2026-11-10 | L5/R2 Grange–Pulloff : deux lecteurs extraits | Imports identiques ; sept scénarios ciblés ; `make check` avec 143 tests | Aucun site réel, VPS, base ou comportement fonctionnel modifié |

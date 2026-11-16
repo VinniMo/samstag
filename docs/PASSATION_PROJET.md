@@ -1,5 +1,12 @@
 # Lausanne Samstag — dossier de reprise
 
+## 16 novembre 2026 — L6.9, contrat de tokens et clôture locale de L6
+
+- `DESIGN.md` décrit maintenant l'identité approuvée du 22 octobre : en-tête papier, accent bleu `#243bdb` et six couleurs fixes de rubrique. Les mentions actives de l'ancienne barre noire et de l'accent rose ont été retirées ; l'historique daté reste conservé.
+- Les mêmes 14 couleurs nommées alimentent le contrat documentaire et `:root`. Les rubriques, le repli média et le survol du bouton principal utilisent des variables ; les valeurs visuelles sont strictement inchangées.
+- Un test de contrat vérifie la parité document/CSS et l'emploi des tokens par les six rubriques. `make check` réussit avec 200 tests ; le parcours des préférences réussit sur cinq profils navigateur.
+- L6.1 à L6.9 sont terminés localement. Les travaux restants concernent la publication/livraison R7 et les preuves externes L4 ; GitHub et le VPS exigent une autorisation distincte. Aucun accès distant, Render ou production pendant ce lot.
+
 ## 16 novembre 2026 — L6.8, audit et correctifs d'accessibilité
 
 - Audit technique mobile, zoom, clavier, lecteur d'écran, performance, thème et intégrité : score initial 16/20, puis 18/20 après correctifs bornés. Le design et les faits événementiels sont inchangés.
