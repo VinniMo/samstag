@@ -72,6 +72,12 @@ def parse_tacos(text, page_url, evidence_url):
     return events
 
 
+def tacos_identity(event):
+    """Match an entry repeated by Taco's two feeds with a label prefix."""
+    title = re.sub(r"^(concert|theatre)\s*:\s*", "", fold(event.get("title", "")))
+    return event.get("date", ""), event.get("time", ""), title
+
+
 def parse_captain(text, page_url, evidence_url):
     rows = json.loads(text)
     if not isinstance(rows, list):
@@ -110,13 +116,19 @@ def collect_bar(url, soup, fetch):
     host = urlparse(url).hostname
     if host == "tacos-bar.ch":
         events = []
+        identities = set()
         scripts = [urljoin(url, s["src"]) for s in soup.select("script[src]")
                    if urlparse(urljoin(url, s["src"])).hostname == host
                    and urlparse(s["src"]).path.rsplit("/", 1)[-1] in {"events-data.js", "events-extra.php"}]
         if not scripts:
             raise ValueError("Fichiers publics du calendrier absents")
         for script in scripts:
-            events.extend(parse_tacos(fetch(script), url, script))
+            for event in parse_tacos(fetch(script), url, script):
+                identity = tacos_identity(event)
+                if identity in identities:
+                    continue
+                identities.add(identity)
+                events.append(event)
         return events, "public-calendar (JSON5, sans exécution JS)"
     if host == "captaincook.ch":
         if not re.search(r'fetch\([\s]*["\']events\.php["\']', str(soup)):

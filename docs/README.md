@@ -6,6 +6,7 @@ Commencer par [Se repérer](SE_REPERER.md), [État actuel](ETAT_ACTUEL.md) ou [C
 
 | Document | Usage |
 |---|---|
+| [METHODE_DE_TRAVAIL.md](METHODE_DE_TRAVAIL.md) | guide pratique pour cadrer les sessions, vérifier les résultats et terminer une version |
 | [SE_REPERER.md](SE_REPERER.md) | carte du dossier et règles de rangement |
 | [COLLECTEURS.md](COLLECTEURS.md) | lieux couverts, fréquence, état et limites |
 | [ETAT_ACTUEL.md](ETAT_ACTUEL.md) | état courant, limites et prochaine étape |

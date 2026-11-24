@@ -19,6 +19,8 @@ log = logging.getLogger(__name__)
 
 
 def parse_dclub(soup, url):
+    if soup.select_one(".row[data-ymd]"):
+        return _parse_current_programme(soup, url)
     events = []
     for card in soup.select(".event[data-date][data-place]"):
         places = json.loads(card["data-place"])
@@ -56,6 +58,56 @@ def parse_dclub(soup, url):
     return events
 
 
+def _parse_current_programme(soup, url):
+    """Read the dated rows introduced by the official site's new agenda.
+
+    JSON-LD labels every row MusicEvent and omits some rows. Use the visible
+    styles and rooms instead, preserving doors semantics for live shows.
+    """
+    from ..parsers.jsonld import _extract_jsonld_events
+
+    structured = {row["url"]: row for row in _extract_jsonld_events(soup, url)}
+    events = []
+    for card in soup.select(".row[data-ymd]"):
+        main = card.select_one("a.row-link[href]")
+        title = (main.get("aria-label", "").strip() if main else "") or text(card, ".row-sub") or text(card, ".row-title")
+        if not main or not title:
+            continue
+        detail = urljoin(url, main["href"])
+        if urlparse(detail).hostname != urlparse(url).hostname or not urlparse(detail).path.startswith("/soiree/"):
+            continue
+        event = base_event(title, detail, url)
+        rooms = list(dict.fromkeys(n.get("alt", "") for n in card.select(".row-date img.venue")))
+        styles = [fold(n.get_text(" ", strip=True)) for n in card.select(".badge.style")]
+        locations = {("D! Club",): "D! Club", ("ABC",): "Bar Club Abc"}
+        event.update(location=locations.get(tuple(rooms), " / ".join(rooms)),
+                     municipality="Lausanne", time_role="doors", source_event_key=detail,
+                     adapter="dclub-rows-v3", source_room=rooms, source_styles=styles)
+        if styles and all(s in {"electronique", "urbain", "soiree a theme"} for s in styles):
+            event.update(event_kind="ClubNight", category="Clubbing")
+        elif styles == ["humour"]:
+            event.update(event_kind="ComedyEvent", category="Humour")
+        elif styles == ["concert"]:
+            event.update(event_kind="MusicEvent", category="Musique")
+        try:
+            day = datetime.strptime(card["data-ymd"], "%Y%m%d").date()
+            event["date"] = day.isoformat()
+        except ValueError:
+            day = None
+        set_start(event, day, clock(text(card, ".row-time")))
+        metadata = structured.get(detail, {})
+        for key in ("description", "image", "event_status"):
+            if metadata.get(key):
+                event[key] = metadata[key]
+        if metadata.get("start_at") and metadata.get("start_at") != event.get("start_at"):
+            event["schedule_conflict"] = True
+        image = card.select_one(".row-thumb img[src]")
+        if image:
+            event["image"] = urljoin(url, image["src"])
+        events.append(event)
+    return events
+
+
 def collect_dclub(soup, url, fetch):
     """Keep doors distinct; qualify concerts only with an explicit artistic time."""
     rows = parse_dclub(soup, url)
@@ -64,6 +116,10 @@ def collect_dclub(soup, url, fetch):
     today = datetime.now(TZ).date()
     for event in rows:
         if event.get("event_kind") != "MusicEvent":
+            continue
+        if event.get("adapter") == "dclub-rows-v3":
+            # The legacy #room / registration confirmation path does not apply
+            # to the new site. Live doors remain in review until verified.
             continue
         day = date.fromisoformat(event["date"]) if event.get("date") else None
         if not day or not today <= day <= today + timedelta(days=config.COLLECTION_HORIZON_DAYS):
@@ -112,4 +168,6 @@ def collect_dclub(soup, url, fetch):
         except Exception as exc:
             log.warning("D! concert detail failed %s: %s", event["url"], exc)
             partial = True
-    return CollectionResult(rows, "dclub-official-programme-v2 (concerts confirmés, portes distinctes)", partial=partial)
+    method = ("dclub-rows-v3 (portes distinctes, lieux multiples en revue)" if soup.select_one(".row[data-ymd]")
+              else "dclub-official-programme-v2 (concerts confirmés, portes distinctes)")
+    return CollectionResult(rows, method, partial=partial)

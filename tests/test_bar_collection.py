@@ -86,6 +86,13 @@ class AdapterTest(unittest.TestCase):
         self.assertNotIn("end_at", row)
         self.assertEqual(quality.assess(row,"https://tacos-bar.ch/events",NOW)["reason"], "unverified_end_time")
 
+    def test_tacos_identity_matches_prefixed_duplicate_only_at_same_time(self):
+        base = {"title": "Shelter Escape", "date": "2026-12-12", "time": "21:30"}
+        prefixed = {**base, "title": "CONCERT: Shelter Escape"}
+        later = {**prefixed, "time": "22:30"}
+        self.assertEqual(bar_adapters.tacos_identity(base), bar_adapters.tacos_identity(prefixed))
+        self.assertNotEqual(bar_adapters.tacos_identity(base), bar_adapters.tacos_identity(later))
+
     def test_json5_without_execution_or_recurring_promotions(self):
         text = """window.TACOS_EVENTS = [ // dated event
           {date:'2026-10-17',time:'21:00',end:'02:00',title:'Test',tag:'Live',},

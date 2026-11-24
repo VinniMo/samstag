@@ -1,5 +1,64 @@
 # Lausanne Samstag — dossier de reprise
 
+## 24 novembre 2026 — réduction explicite du périmètre de clôture
+
+- Décision utilisateur : ne pas réaliser le lot de correction Naftule/Romandie proposé après D! Club et Bellevaux. Ces deux sources restent documentées comme limites connues et ne bloquent plus la clôture de la V1.
+- La comparaison de réception, la validation JavaScript/E2E, la reconstruction du candidat, la livraison autorisée, les contrôles d’exploitation et l’observation de 72 heures restent à faire.
+- Aucun code applicatif, source distante, GitHub, VPS, Render ou production modifié pendant cette décision de périmètre.
+
+## 24 novembre 2026 — réception locale finale et doublons Taco’s
+
+- Rejeu final des 109 captures officielles sans réseau : 657 fiches regroupées, 187 sorties publiables et aucun doublon certain restant selon titre normalisé, lieu, date et heure.
+- Un chevauchement entre les deux flux Taco’s publiait trois sorties en double quand `CONCERT:` ou `THÉATRE:` préfixait le même titre. Déduplication désormais bornée à date, heure et titre normalisé identiques ; 24 tests ciblés réussis.
+- Échantillon de 30 occurrences réparties entre 14 sources : aucun défaut critique de date, heure, lieu, annulation ou doublon certain après correction. L’objectif de 90 % n’est pas revendiqué ; Naftule et Romandie restent les limites non bloquantes explicitement acceptées.
+- Validation locale finale : 205 tests Python, registres et syntaxe JavaScript réussis ; matrice complète de 115 E2E réussie sur cinq profils. Rapport : `docs/audits/RECEPTION_V1_FINALE_2026-11-24.md`.
+- À ce point du journal, aucun accès GitHub, VPS, Render ou changement de production ; candidat final encore à committer, archiver, publier et livrer.
+
+## 23 novembre 2026 — réception V1, première passe réelle et corrections 1/2
+
+- L’utilisateur a exécuté l’utilitaire avec son accès réseau normal. Les résultats sont présents dans `.artifacts/reception-v1-20261123T225535455663/` : 15 sources accessibles, 109 réponses conservées dont toutes les empreintes ont été vérifiées, 718 lignes brutes, 637 fiches regroupées et 175 sorties publiables. Le champ `observations` de l’utilitaire est un compteur après regroupement, pas la somme brute des lecteurs.
+- Premier lot de correction borné à D! Club et Bellevaux. D! Club utilise désormais des lignes `.row[data-ymd]` : lecteur adapté sans confondre artistes et titre, en conservant heures de portes, annulations et lieux multiples en revue. Bellevaux résout les jours abrégés uniquement dans sa semaine explicitement datée et sans ambiguïté. Aucun registre, lieu ou drapeau automatique changé.
+- Rejeu sans réseau des mêmes 15 sources, sur une autre base et à l’instant initial : 664 fiches regroupées, 190 sorties publiables (+13 D! Club, +2 Bellevaux), autres compteurs inchangés. D! Club : 23 annonces nommées retrouvées, dont dix restent en revue pour lieu ABC/multisalles ; Bellevaux : cinq séances lues, dont trois déjà commencées et deux futures. Ce n’est ni une mesure de production ni la réception exhaustive sur 28 jours.
+- Validation : 36 tests ciblés, puis 204 tests Python réussis ; sept tests ciblés supplémentaires réussis après le seul changement de libellé du diagnostic. Registres valides et diff sans erreurs d’espaces. Pas de JavaScript/E2E relancé, Node.js reste à résoudre.
+- Rapport : `docs/audits/RECEPTION_V1_CORRECTIONS_1_2026-11-23.md`. Modifications applicatives locales non commitées ; `26b7b31` et son archive ne les contiennent pas. Captures/base originales préservées ; rejeu sous `.artifacts/reception-v1-corrected-2026-11-23-validated/`.
+- Point d’arrêt du lot : une session de correction sur deux consommée. Suite proposée : Naftule (121 lignes brutes, zéro publiable, débuts absents) et Romandie (concerts insuffisamment classés/qualifiés), sur captures existantes. Comparaison officielle des 15 sources sur 28 jours et échantillon de 30 occurrences restent ouverts. Aucun nouvel appel réseau, publication GitHub ou déploiement Infomaniak/Render pendant cette correction.
+
+## 23 novembre 2026 — réception V1, passe isolée bloquée par le réseau
+
+- Accord utilisateur pour appliquer la méthode et avancer ; questions à poser une par une. Lot engagé : mesure des 15 sources prioritaires, sans correction ni livraison.
+- Une seule passe sur base neuve `.artifacts/reception-v1-2026-11-23/collection.sqlite3`, horizon 90 jours : 15 échecs DNS immédiats, aucune page lue et aucune analyse exécutée. Aucune couverture ni total actuel déductible ; les zéros ne prouvent pas des programmes vides. Diagnostics et périmètre conservés, passe `02672275dc794014b89816de796819db`.
+- Contrôle indépendant par l’outil web : programmes officiels D! Club et Bellevaux accessibles et non vides. Pas de HTML brut reçu par Python, pas de reproduction d’un défaut de lecteur et pas d’injection manuelle d’événements.
+- Utilitaire local `scripts/measure_reception_v1.py` préparé pour reprise avec réseau : 15 sources seulement, nouvelle base isolée, captures UTF-8 avec empreintes et journaux, code 2 en cas de passe dégradée. Mode sans réseau `--dry-run` validé ; parcours connecté non validé. Rapport : `docs/audits/RECEPTION_V1_MESURE_2026-11-23.md`.
+- Point d’arrêt : accès réseau nécessaire avant comparaison officielle sur 28 jours et échantillon de 30 occurrences. Aucune session de correction consommée ; Node.js reste à résoudre avant livraison. Aucun code applicatif, registre, design, base publique, GitHub, VPS ou Render modifié.
+
+## 23 novembre 2026 — guide de méthode de travail
+
+- Demande utilisateur : formaliser une méthode réutilisable de développement, appliquée à Samstag avant son utilisation dans les prochains lots. Guide proposé dans `docs/METHODE_DE_TRAVAIL.md`, relié à l’index documentaire.
+- Méthode : résultat utilisateur et critères de réception avant les tâches, un chantier actif, fiche de session, preuves adaptées, distinction local/vérifié/publié/livré/observé et bilan court. Le guide s’appuie sur le plan de clôture existant ; aucune nouvelle réorganisation ni nouvelle condition de réception ajoutée.
+- Lecture des documents locaux seulement : la séparation technique existe déjà dans la documentation, tandis que couverture réelle et livraison restent à prouver. Étape suivante inchangée : mesure isolée des 15 sources sur la fenêtre de réception, non lancée par cette demande méthodologique. Node.js reste à résoudre avant validation finale.
+- Documentation uniquement ; aucun test applicatif relancé, appel de source, accès distant, commit, publication ou déploiement. Modifications préexistantes de la passation, des documents de clôture/réception et de `work/` préservées.
+
+## 23 novembre 2026 — clôture V1 engagée, étape 1 locale
+
+- Accord utilisateur pour avancer par étapes, priorité à la collecte régulière et fiable et à l'usage ; insatisfaction visuelle exprimée mais design reporté. Liste de réception fixée à 15 sources, dont D! Club et Bellevaux malgré leurs zéros à vérifier ; les 39 canaux sont classés sans changer le registre. Détail : `docs/RECEPTION_V1.md`.
+- Candidat applicatif `26b7b312eb52d840e28bc9016befe2cd929f4745`, 17 commits au-dessus du main local. Archive reconstruite depuis ce commit : 79 fichiers d'exécution, 80 empreintes internes valides ; SHA-256 `8a633b234b5db8ad6545ac141dbad88073939ac697b9d6f6eee63575553d3961`. Elle devra être reconstruite si l'étape 2 corrige le code.
+- `make test` : 200 tests réussis ; registres valides. Archive extraite : six routes publiques répondent 200, POST administratif désactivé répond 404, base temporaire intègre en version 5. `make check` est bloqué par Node.js absent du PATH ; résolution du runtime fourni également en échec. Pas de nouvelle vérification JavaScript/E2E revendiquée.
+- Aucun appel réel aux sources ni accès GitHub/VPS/Render, aucune base publique modifiée. Prochain lot : étape 2, passe isolée et comparaison officielle sur 28 jours pour les sources prioritaires ; corrections bornées à deux sessions. Node.js reste à résoudre avant livraison. Parcours mobile puis essai proposé avec cinq personnes, sans contact effectué.
+
+## 23 novembre 2026 — proposition de clôture V1
+
+- À la demande d'un plan pour finir le projet, rédaction de `docs/PLAN_CLOTURE_V1.md` : figer les sources prioritaires et le candidat, mesurer la couverture réelle, livrer et sécuriser, puis observer 72 heures avant clôture.
+- Proposition uniquement, sans acceptation présumée : environ 12 à 15 sources prioritaires couvrant les catégories du projet, comparaison officielle sur 28 jours, objectif de couverture proposé de 90 % des occurrences vérifiables et contrôle d'au moins 30 occurrences. Les sources complémentaires fiables restent conservées ; les limites sont explicites.
+- Budget indicatif de trois à cinq sessions, dont au maximum deux sessions de corrections de collecte, puis observation. Pas de nouveau chantier de design ou d'architecture. Prochaine session proposée : fixer la liste nominative et le candidat exact, sans campagne générale ni déploiement.
+- Lecture des documents et diagnostics existants seulement ; aucune nouvelle collecte, aucun test applicatif relancé, aucun accès distant ni changement de production. Les modifications déjà présentes dans la passation et le répertoire `work/` sont préservées.
+
+## 23 novembre 2026 — point de situation sans modification applicative
+
+- Relecture de l’état courant, du suivi d’implémentation et de la préparation R7. La branche locale `codex/l6-9-design-tokens` contient 17 commits de plus que `main` et aucun commit divergent de `main` ; L5 et L6 restent terminés localement mais non publiés ni livrés.
+- Vérification locale du jour : `make check` réussit avec 200 tests Python, 39 sources, 159 lieux et 28 bars validés par les registres, ainsi que la syntaxe JavaScript valide. Aucun collecteur réel n’a été relancé.
+- Le dernier état de production prouvé reste celui documenté au commit `b593dc6`. Une tentative de contrôle public en lecture seule de l’accueil et des API n’a pas abouti depuis l’outil web utilisé ; elle ne permet pas de conclure à une panne du site ni d’actualiser les comptages de production.
+- Priorité inchangée : revue puis publication des 17 commits locaux, livraison VPS R7 avec sauvegarde et retour arrière, puis clôture L4 (copie chiffrée hors VPS et réception d’une alerte de test). Chacune de ces opérations demande une autorisation distincte. Aucun accès VPS, GitHub, Render ou changement de production pendant ce point.
+
 ## 16 novembre 2026 — L6.9, contrat de tokens et clôture locale de L6
 
 - `DESIGN.md` décrit maintenant l'identité approuvée du 22 octobre : en-tête papier, accent bleu `#243bdb` et six couleurs fixes de rubrique. Les mentions actives de l'ancienne barre noire et de l'accent rose ont été retirées ; l'historique daté reste conservé.
@@ -28,7 +87,7 @@
 - Vérifications locales du jour : `make check` réussit avec 196 tests ; la matrice isolée réussit avec 100 E2E. Aucun événement, horaire, adresse ou preuve n’a été modifié.
 - L6.6 est terminé localement : routes `/events/<id>`, métadonnées sociales dérivées du contrat public, partage par URL propre, 404 pour une sortie non publique et fermeture d’une fiche devenue obsolète. Aucune livraison n’est autorisée par ce bilan.
 - Priorités proposées : traiter L6.7 ; publier les lots locaux de façon revue avant toute livraison ; combler ensuite les deux lacunes d’exploitation L4 (copie chiffrée hors VPS et alerte reçue) ; revenir enfin à la couverture réelle, surtout bars et sources sans adaptateur, par lots ciblés. L6.8 accessibilité/mobile précède les améliorations visuelles secondaires.
-- Aucun changement Render, Infomaniak, GitHub ou production. Les fichiers `work/dominus-*.html` restent des travaux locaux non qualifiés et n’entrent pas dans ce bilan.
+- Aucun changement Render, Infomaniak, GitHub ou production pendant ce bilan.
 
 ## 1er novembre 2026 — bilan demandé des collecteurs
 - Lecture des registres, du worker et de l’audit existant, sans relancer les sources ni accéder au VPS. Bilan communiqué : 39 canaux configurés, 37 actifs, 24 autorisés à publier sous conditions ; cinq canaux actifs sans adaptateur ne constituent pas des collecteurs opérationnels.
