@@ -1,5 +1,14 @@
 # Lausanne Samstag — dossier de reprise
 
+## 25 novembre 2026 — V1 livrée, contrôlée et sous observation
+
+- La V1 du commit `ec58b1089ff9c6a41be0f0749b7098497ee15b70` est en production sur le VPS Infomaniak depuis le 24 novembre à 17:05:56 Europe/Zurich. La branche `origin/codex/l6-9-design-tokens` est publiée ; la branche principale distante n'a pas été modifiée. `work/` reste non suivi et exclu.
+- Validation avant livraison : 205 tests Python, registres et syntaxe JavaScript réussis ; 115 E2E réussis sur Chromium, Firefox, WebKit et deux profils mobiles. Archive livrée : 79 fichiers d'exécution, 80 empreintes internes valides, SHA-256 `7f3733e6db32553af41639463795c0f8022571ce6e590d990a6bc7f8f1ef3c69`.
+- Livraison atomique avec sauvegarde SQLite intègre, restauration isolée vérifiée et ancienne application conservée sous `/opt/samstag/rollback/app-20261124T160425Z-b593dc6`. Service actif, zéro redémarrage, aucune entrée de journal au niveau avertissement ou supérieur ; Cockpit Immobilier et Render non modifiés.
+- Deux cycles automatiques observés, chacun sur 37 sources. Le cycle du 25 novembre de 09:28 à 09:29 publie 250 sorties. L'état `degraded` vient uniquement de MAD `SRC_L004`, incident connu non automatique.
+- Une ancienne fiche Taco's encore fraîche a été classée `superseded` après sauvegarde ciblée, sans supprimer sa preuve. Contrôle public final : six routes HTTP 200, zéro doublon certain et aucune occurrence Buzz Club, Satellite ou bibliothèque.
+- Observation automatique en lecture seule active jusqu'au 27 novembre à 17:06 (`observation-v1-samstag-72-h`). Restent ouverts : son bilan final, la copie chiffrée hors VPS bloquée avant transfert en attente d'autorisation explicite sur la base potentiellement sensible, et l'alerte reçue impossible à tester sans fournisseur/destinataire privé. Rapport : `docs/audits/V1_LIVRAISON_VPS_2026-11-24.md`.
+
 ## 24 novembre 2026 — réduction explicite du périmètre de clôture
 
 - Décision utilisateur : ne pas réaliser le lot de correction Naftule/Romandie proposé après D! Club et Bellevaux. Ces deux sources restent documentées comme limites connues et ne bloquent plus la clôture de la V1.
