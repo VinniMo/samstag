@@ -2,6 +2,17 @@
 
 Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPLEMENTATION.md). Il doit rester court. Les détails techniques appartiennent aux PR, audits et documents de validation.
 
+## Priorités actives — 20 décembre 2026
+
+| Travail | État | Prochain résultat |
+|---|---|---|
+| GO 0 | Audit et règles documentés sur branche dédiée | PR, CI ; fusion après résolution A0 |
+| A0 | Bloqué — main déclenche deux déploiements Render | Accord explicite et vérification du découplage |
+| A1 | Prêt — audit qualité GET, sans collecte | Rapport et incident prioritaire |
+| A2–A7 | À faire suivant priorité et dépendances | Voir plan priorisé et critères de fin |
+
+**Mesure GO 0 :** 230 événements publics, 37/37 sources contrôlées (17 ok, 16 limitées, 4 erreurs), CI main verte. Pas de preuve de version VPS actuelle. Les tableaux ci-dessous retracent les lots historiques ; le tableau actif ci-dessus et ETAT_ACTUEL gouvernent les prochaines sessions.
+
 ## État global
 
 | Lot | Responsable | État | Prochaine action | Dernière preuve |
@@ -11,7 +22,7 @@ Ce fichier est le tableau de bord humain du [plan d’implémentation](PLAN_IMPL
 | L2 — Diagnostics collecte | Codex | Terminé | Maintenir le tableau lors des évolutions de lecteurs | 114 tests et contrôle MAD ciblé du 2 novembre 2026 |
 | L3 — Qualité et doublons | Codex | Terminé | Maintenir les règles et preuves lors des évolutions | Taco's contrôlé à la source et 119 tests le 2 novembre 2026 |
 | L4 — Exploitation | Codex | En cours | Préparer séparément la livraison VPS de la correction fusionnée ; autorisation requise | PR no 14 fusionnée au commit `3708ba5` le 9 novembre 2026 |
-| L5 — Architecture interne | Codex | R2–R3 fusionnés, R4 en cours localement | Publier agenda, puis qualité et stockage | 159 tests le 16 novembre 2026 |
+| L5 — Architecture interne | Codex | R0–R3 et R4 agenda fusionnés | R4 qualité et stockage, après chantiers de fiabilité | 159 tests le 16 novembre 2026 |
 | L6 — Produit et performance | À attribuer | À faire | Livrer et mesurer la couverture diurne (`L6.1`) | Décision utilisateur du 1er novembre 2026 |
 
 ## En cours

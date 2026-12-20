@@ -567,3 +567,9 @@ Choix transmis depuis la checklist interactive, sans remarque libre :
 - `agenda.py` déplacé dans `samstag/domain/agenda.py` ; le relais historique partage le même état de module et conserve les remplacements d'horloge.
 - Onze tests ciblés, comparaison AST et `make check` réussissent avec 159 tests, registres et JavaScript valides.
 - Aucun appel réel, base, interface, VPS, Render ou production modifiés. Suite : R4 règles de qualité, puis stockage. Preuve : `docs/audits/REORGANISATION_R4_AGENDA_2026-11-16.md`.
+
+## 20 décembre 2026 — GO 0, Samstag Autonomous Development
+- Audit GitHub main `adc75f0` (PR #27), CI push #43836686022 réussie ; PR #4–6 historiques en brouillon. Références documentaires existantes conservées, mandat autonome et ordre d'exécution A0–A7 ajoutés.
+- Santé publique GET : 230 événements publics, 37/37 actifs contrôlés (39 configurés) ; 17 ok, 16 limited, 1 access_error (Lausanne Tourisme), 3 parse_error (MAD non automatique, CityClub, Oblò).
+- Workspace Render confirmé ; deux services gratuits actifs sur main autoDeploy=commit, previews off, derniers déploiements live à adc75f0 le 16 novembre. Aucune fusion main ni modification Render ou Infomaniak ; l'effet de déploiement doit être résolu avant toute fusion autonome.
+- Aucun test local, SSH, collecte, dépense, suppression de données ni changement applicatif. Prochaine tâche A1 : audit qualité public en lecture seule ; A0 reste bloqué par autorisation. La CI de branche devra être contrôlée via PR.
