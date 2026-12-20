@@ -1,70 +1,27 @@
 # État actuel de Samstag
 
-**Référence mise à jour le 9 novembre 2026.** Ce document est le point d’entrée pour reprendre le projet. La passation conserve l’historique détaillé ; ce fichier décrit uniquement l’état courant vérifié ou explicitement limité.
+**Référence auditée le 20 décembre 2026 (GO 0).** Point d'entrée permanent. Voir [plan priorisé](PLAN_IMPLEMENTATION.md), [suivi](SUIVI_IMPLEMENTATION.md), [mandat](../AGENTS.md) et [passation](PASSATION_PROJET.md).
 
-## Références
+## Vérifié lors de GO 0
 
-| Élément | Valeur |
-|---|---|
-| Site public | [samstagloz.ch](https://samstagloz.ch) |
-| Production de référence | application Flask sur VPS Infomaniak |
-| Dépôt | `https://github.com/VinniMo/samstag.git` |
-| Branche locale auditée | `codex/l4-vps-readonly-audit` |
-| HEAD de départ | `5722569`, fusion de la PR L4 A–C |
-| Commit déployé vérifié | `b593dc6`, livré et contrôlé le 2 novembre |
-| Autre application | `VinniMo/lausanne-events` / Vercel, hors production Samstag |
+- Dépôt [VinniMo/samstag](https://github.com/VinniMo/samstag), main de départ `adc75f0fe9748f06b32c4dbab028580179107297` (PR #27, R4 agenda, 16 novembre), [CI verte](https://github.com/VinniMo/samstag/actions/runs/43836686022). 159 tests dans le dernier rapport historique ; pas de réexécution locale dans GO 0.
+- Production de référence : Flask/Python, SQLite, VPS Infomaniak (architecture documentée). Version réellement déployée non recontrôlée : dernier commit VPS vérifié `b593dc6` le 2 novembre. Ne pas confondre main et production.
+- [API publique de santé](https://samstagloz.ch/api/health) consultée en lecture seule le 20 décembre : état degraded ; 230 événements publics, 39 sources configurées dont 37 actives, 37/37 contrôlées ; 17 ok, 16 limited, 1 access_error (Lausanne Tourisme), 3 parse_error (MAD, CityClub, Oblò). Le MAD reste non automatique. Six canaux signalés needs_adapter (Le Montriond, Ta Cave, Café du Simplon, The Great Escape, Le Pavillon, La Bossette). Les limitations de couverture ne sont pas des pannes. 8 198 éléments en base ne sont pas 8 198 événements publics.
+- Render : workspace confirmé, deux web services gratuits, samstag et lausanne-cultura, tous deux non suspendus, reliés à ce dépôt/main avec autoDeploy=commit et previews off. Dernier deploy live pour chacun : adc75f0 (16 novembre). Aucun accès secret, changement Render ou paiement. **Ne pas fusionner dans main tant que le déclenchement Render n'est pas résolu/autorisé.**
+- PR ouvertes historiques #4, #5, #6, brouillons d'octobre ; ne pas fusionner sans comparaison et décision. Aucune automatisation ChatGPT Samstag active identifiée à ce contrôle. La CI est opérationnelle mais ne développe pas de code ; le worker de collecte tourne indépendamment (état public de passe observé). L'exécution autonome nécessite des sessions déclenchées et un accès GitHub effectif.
 
-## Instantané public contrôlé
+## Action suivante
 
-Le 1er novembre 2026, les API publiques ont renvoyé 322 événements, 19 lieux représentés et 2 675 éléments de collecte. La configuration publique comprenait 39 sources, dont 37 actives et 24 autorisées à publier sous conditions. Le code local en autorise désormais 23 après la désactivation automatique du MAD.
+**A1 — Audit qualité des événements en lecture seule.** Réutiliser la santé ci-dessus ; relever /api/events et /api/sources et mesurer dates, lieux, preuves, fraîcheur et doublons probables. Prioriser un lecteur en erreur, avec fixture et tests. Pas de relance de collecte. A0 (découplage Render) est bloquant pour toute fusion main, pas pour un audit ou une PR.
 
-La santé déclarée était dégradée : 23 sources `ok`, 5 `partial`, 5 `needs_adapter`, 3 `empty` et 1 `error` pour le MAD. Ces états sont provisoires : l’inventaire ne prouve pas le bon fonctionnement d’un lecteur et les drapeaux v3 demandent encore validation.
+## Périmètre et architecture
 
-Les mesures détaillées sont dans [audits/AUDIT_2026-11-01.md](audits/AUDIT_2026-11-01.md) et [audits/2026-11-01-mesures.json](audits/2026-11-01-mesures.json).
+Agenda des bars, clubs, concerts, spectacles et cinéma de Lausanne et environs immédiats, plusieurs semaines, diurne inclus selon décision actée. Instagram reporté ; Buzz Club, Satellite et bibliothèques exclus. Ne rien inventer. Préserver design et preuves. Flask et SQLite, Gunicorn/Nginx, collecte et sauvegarde via systemd documentées. Autre application VinniMo/lausanne-events / Vercel hors périmètre.
 
-## Architecture active
+## Travaux historiques à préserver
 
-L’application est un monolithe Flask/Python avec interface HTML/CSS/JavaScript et persistance SQLite. Les lecteurs de sources alimentent des observations, une décision qualité et des éléments publiables. Gunicorn sert l’application derrière Nginx ; la collecte planifiée est documentée avec systemd.
+L0–L3 réalisés avec environnement local/CI, diagnostics, qualité et dédoublonnage prudents (preuves conservées). L4 : sous-lot livré le 2 novembre avec sauvegarde et restauration isolée, 414 sorties alors ; correction des fausses alertes fusionnée par PR #14 (`3708ba5`), livraison et activation non vérifiées. Copie hors VPS non prouvée. L5 : R0–R3 et R4 agenda fusionnés, R4 qualité/stockage et suite restent à faire. L6.1 diurne testé localement, livraison et couverture réelle à vérifier. Voir les audits du [2 novembre](audits/L4_LIVRAISON_VPS_2026-11-02.md), [1er novembre](audits/AUDIT_2026-11-01.md) et le [plan de réorganisation](PLAN_REORGANISATION_CODE.md).
 
-Les responsabilités sont encore concentrées dans quelques gros modules. Leur séparation progressive est prévue au lot L5, après stabilisation de l’environnement, des diagnostics et des données.
+## Validation et limites
 
-## Fonctions présentes
-
-- navigation par périodes, catégories et recherche ;
-- fiches détaillées et liens vers les preuves officielles ;
-- préférences locales de thèmes et lieux ;
-- partage et collecte de retours ;
-- diagnostics de santé et de sources ;
-- conservation des observations de collecte.
-
-## Périmètre et règles actives
-
-Bars, clubs, concerts, spectacles et cinéma ; Lausanne et communes immédiatement voisines ; plusieurs semaines de programme. Décision du 1er novembre : inclure les événements diurnes dans les catégories déjà admises (tâche `L6.1` : code local adapté et testé ; livraison et mesure réelle de couverture à faire). Instagram est reporté. Buzz Club, Satellite et les bibliothèques sont exclus. Une annonce de location de salle sans événement public est rejetée. Aucune information manquante ne doit être inventée.
-
-## Validation disponible
-
-- 107 tests Python réussis sous Python 3.12 avec les dépendances verrouillées ;
-- 85 parcours E2E réussis sur cinq profils avec la base isolée et syntaxe JavaScript contrôlée ;
-- trois registres JSON validés par schéma, unicité et références croisées ;
-- CSS et JavaScript publics identiques aux fichiers locaux par empreinte ;
-- réponses publiques et comptages archivés dans l’audit.
-
-Python 3.12 est la référence reproductible. Les commandes `make setup`, `dev`, `test`, `e2e`, `check` et `report` utilisent un environnement local protégé. Le workflow GitHub est actif. Le 2 novembre, le service, HTTPS, la session, le cookie sécurisé, la sauvegarde quotidienne et une restauration distante isolée ont été contrôlés. Aucune observation sur 24 heures ni audit mobile complet n'a été réalisé.
-
-## Points restant à traiter
-
-- le MAD reste suivi mais sa publication automatique locale est désactivée tant que ses fiches liées sont illisibles ;
-- la sauvegarde locale et la restauration isolée sont prouvées, mais la copie hors VPS ne l'est pas encore ;
-- le calcul des trois fausses alertes est corrigé, revu et fusionné dans `main` ; aucun envoi n'est activé et cette correction n'est pas encore livrée sur le VPS.
-
-## Prochaine étape
-
-Les lots L0 à L3 sont terminés localement. L3 rapproche le cas Mike D vers la fiche officielle sur une base isolée, conserve toutes les preuves et laisse les cas ambigus séparés. Le contrôle ciblé de Taco's confirme que l'horaire 20:26 est explicitement publié par la source officielle ; aucune correction n'est nécessaire.
-
-L4 a livré son sous-lot applicatif le 2 novembre après sauvegarde et restauration isolée. La production exécute `b593dc6` : Nginx et Flask protègent la route administrative, 39 canaux sont visibles, 37 actifs et 23 automatiques. Le premier cycle complet a publié 414 sorties et la version est restée stable sans redémarrage pendant dix minutes. L'ancien dossier `ed42492` reste disponible pour retour arrière. Le calcul des trois fausses alertes découvertes après livraison a été fusionné dans `main` par la PR no 14 au commit `3708ba5`, sans activation ni envoi. La copie externe, la livraison VPS de cette correction et la réception d'une alerte de test restent à réaliser. Voir le [rapport de livraison](audits/L4_LIVRAISON_VPS_2026-11-02.md) et le [plan L4](PLAN_L4_EXPLOITATION.md).
-
-Le détail et les critères de fin se trouvent dans [PLAN_IMPLEMENTATION.md](PLAN_IMPLEMENTATION.md). Le statut court se trouve dans [SUIVI_IMPLEMENTATION.md](SUIVI_IMPLEMENTATION.md).
-
-## Réorganisation locale — 16 novembre 2026
-
-R2 et R3 sont fusionnés par les PR no 25 et 26. R4 a commencé localement : les règles de programme vivent dans `samstag/domain/agenda.py` avec import historique compatible. `make check` réussit avec 159 tests, registres et JavaScript valides. Suite : règles de qualité puis stockage SQLite, selon le [plan de réorganisation](PLAN_REORGANISATION_CODE.md).
+Python 3.12, make setup/check/e2e/report, CI checks + E2E Chromium sur base isolée. Aucun test live, SSH, collecte réelle, contrôle de sauvegarde distante, audit exhaustif des événements ou déploiement pendant GO 0. Les données publiques sont un instantané ; la couverture et la fraîcheur détaillées restent à auditer.
