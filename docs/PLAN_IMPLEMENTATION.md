@@ -15,6 +15,24 @@ Ce plan découle de l’[audit du 1er novembre](audits/AUDIT_2026-11-01.md). Il 
 6. Render reste hors périmètre. Toute intervention sur la production Infomaniak nécessite l’autorisation applicable et un retour arrière préparé.
 7. Un canal inventorié, un lecteur fonctionnel et une source autorisée à publier sont trois états différents.
 
+
+## Ordre d'exécution actif — GO 0 (20 décembre 2026)
+
+Ce tableau pilote la finalisation du produit ; les lots L0–L6 et leur historique ci-dessous restent la référence technique. Toujours commencer par le premier travail actionnable ; traiter un seul sous-lot par exécution autonome. Aucune fusion/déploiement ne contourne AGENTS.md.
+
+| Priorité / identifiant | Travail | Critère de fin | État initial |
+|---|---|---|---|
+| P0 / A0 | Découpler main des deux anciens services Render (accord préalable), vérifier leur état et le réglage autoDeploy | Les fusions ne déclenchent plus de déploiement Render non autorisé, ou accord explicite documenté pour l'effet | Bloqué par accord ; PR possibles |
+| P0 / A1 (L2/L3) | Audit qualité public GET seul : santé, événements, sources, fraîcheur, dates, lieux, preuves, doublons probables ; distinguer compteurs et limites | Rapport daté, chiffres reproductibles, anomalies et correctif prioritaire ; aucune modification de données | Prêt, prochaine mission |
+| P1 / A2 (L2) | Diagnostiquer et réparer un lecteur à la fois : Lausanne Tourisme (accès), CityClub, Oblò, MAD (non automatique) ; prioriser régressions reproductibles | Fixture réelle autorisée ; erreur expliquée ; tests de succès/échec ; pas de publication automatique forcée | 4 incidents au 20/12 |
+| P1 / A3 (L4) | Préparer la livraison infomaniak de la correction de fraîcheur des alertes et des corrections prêtes ; confirmer version réellement en place | CI verte, paquet et rollback prêts ; livraison uniquement autorisée, contrôle public et prochaine passe | Correctif L4 déjà sur main, livraison non vérifiée |
+| P1 / A4 (L4) | Sauvegarde hors VPS et alertes, selon politique existante | RPO/RTO mesurés, restauration isolée, test d'alerte reçu ; accord sur accès, destination et activation | Non prouvé |
+| P2 / A5 (L2/L3/L6) | Améliorer couverture des bars, cinéma et programmes diurnes ; résoudre les anomalies mesurées, pas de quota de sources fictif | Échantillon de preuves officielles, couverture mesurée et aucune régression de qualité | À prioriser sur audit A1 |
+| P3 / A6 (L5) | Reprendre R4 qualité/stockage et R5–R7 uniquement si utile à la fiabilité ou à la livraison | Compatibilité et tests ; changements structurels séparés | R0–R3 et R4 agenda fusionnés ; reste à faire |
+| P3 / A7 (L6) | Finaliser l'expérience publique et mesurer mobile/performance, sans refonte | E2E, vérification mobile et parcours principaux, données fiables | Après stabilisation |
+
+Critères proposés de bêta fiable : aucune erreur silencieuse ; 100 % des actifs diagnostiqués par passe ; 100 % des fiches publiées avec date, lieu et preuve source vérifiables (heure inconnue admise si affichée comme telle) ; aucun doublon certain dans l'échantillon ; fraîcheur conforme aux seuils existants ; suivi de 7 jours sans incident majeur non traité, restauration et procédure d'alerte éprouvées. Les objectifs ne sont pas des mesures acquises. Préférer des corrections de collecte à une réorganisation esthétique.
+
 ## Vue d’ensemble
 
 | Lot | Résultat recherché | Dépend de | État |
